@@ -19,7 +19,7 @@
     },
     {
       "src": "/og.png",
-      "sizes": "1280x720",
+      "sizes": "1200x630",
       "type": "image/png",
       "purpose": "any"
     }

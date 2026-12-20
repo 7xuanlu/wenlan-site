@@ -11,6 +11,7 @@ import { SoftwareApplicationData } from "@/components/software-application-data"
 export function AboutPage({ locale, release = WENLAN_RELEASE }: { locale: Locale; release?: WenlanRelease }) {
   const dictionary = getCoreContent(locale);
   const source = dictionary.about.content;
+  const headline = dictionary.home.content.redesign.hero.headline;
   const content = {
     ...source,
     hero: { ...source.hero, statusItems: source.hero.statusItems.map(item => item.replaceAll("{release}", release.tag)) },
@@ -122,11 +123,11 @@ export function AboutPage({ locale, release = WENLAN_RELEASE }: { locale: Locale
                 <p className="mb-4 font-mono text-[11px] tracking-[0.3em] text-[var(--o-warm)]/80 uppercase">
                   {content.hero.eyebrow}
                 </p>
-                <h1 className={`warm-glow max-w-full break-words font-serif leading-[1.05] font-medium [overflow-wrap:anywhere] sm:text-7xl ${locale === "en" ? "text-5xl" : "text-4xl"}`}>
+                <h1 className="warm-glow max-w-full break-words font-serif text-5xl leading-[1.05] font-medium [overflow-wrap:anywhere] max-sm:[&:lang(zh)]:text-4xl sm:text-7xl">
                   {locale === "en" ? content.hero.title : (
                     <>
-                      <span className="block">{content.hero.title.replace(/共用一個大腦。|共用一个大脑。/u, "")}</span>
-                      <span className="block whitespace-nowrap">{locale === "zh-TW" ? "共用一個大腦。" : "共用一个大脑。"}</span>
+                      <span className="block">{headline.pre}</span>
+                      <span className="block whitespace-nowrap">{headline.emphasis}{headline.post}</span>
                     </>
                   )}
                 </h1>
