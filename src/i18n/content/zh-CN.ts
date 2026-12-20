@@ -11,12 +11,12 @@ export const zhCNContent = {
   },
   home: {
     status: "translated",
-    sourceHash: "88267a9a614c63ec2f2a282269cb9bb1ee487ca9d0ec0ee7fb89ea22fdc7f5e8",
+    sourceHash: "4601abc1b539e0eeb3fa0d3ec74111a924179a8ff7f76a4721a5f3d92559e21c",
     content: {
       seo: {
         title: "文澜 Wenlan｜开源的 AI 记忆、技能和知识库，个人和团队都能用",
         description:
-          "文澜 Wenlan：会自己更新的做事手册，每个 AI 工具都用。文档、技能和规则，你和 AI 工具都照着做，而且会保持最新。开源免费的 AI 记忆、技能和知识库，每份文档都附出处，个人和团队都能用。",
+          "文澜 Wenlan · 让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。",
       },
       nav: {
         schemaName: "Wenlan 文澜网站导航",
@@ -550,10 +550,9 @@ export const zhCNContent = {
       },
       redesign: {
         hero: {
-          eyebrow: "会自己更新的做事手册，每个 AI 工具都用。",
-          headline: { pre: "文档、技能和规则，你和 AI 工具都照着做，", emphasis: "而且会保持最新", post: "" },
-          description:
-            "笔记和知识都能放进来，每份文档都附出处。",
+          eyebrow: "",
+          headline: { pre: "你、团队和智能体", emphasis: "共用一个大脑。", post: "" },
+          description: "让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。",
           worksWithLabel: "可搭配",
         },
         fit: {
@@ -1014,12 +1013,12 @@ export const zhCNContent = {
   },
   about: {
     status: "translated",
-    sourceHash: "96260418db88790f593926b8eda0b5e8e1a149cd9510cb022b221f9e128aa1b7",
+    sourceHash: "840fc8559f644a80ac77b9b3e11e9132ce3784815b9cdbb1e75f42f15c16c673",
     content: {
       seo: {
         title: "关于文澜 Wenlan：开源的 AI 记忆、技能和知识库",
         description:
-          "Wenlan 是开源、会自己更新的做事手册，每个 AI 工具都用：文档、技能和规则，你和 AI 工具都照着做，而且会保持最新。个人和团队都能用，支持 Windows、macOS 与 Linux，免费下载。",
+          "让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。",
       },
       breadcrumbs: {
         home: "Wenlan",
@@ -1027,9 +1026,9 @@ export const zhCNContent = {
       },
       hero: {
         eyebrow: "关于",
-        title: "会自己更新的做事手册，每个 AI 工具都用。",
+        title: "你、团队和智能体共用一个大脑。",
         description:
-          "文档、技能和规则，你和 AI 工具都照着做，而且会保持最新。每份文档都附出处。Wenlan 和你已在用的 AI 工具配合使用。开源，个人和团队都能用。",
+          "让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。",
         statusLabel: "项目状态",
         statusItems: ["版本 {release}", "支持 macOS、Linux、Windows", "开源许可：Apache-2.0 + AGPL-3.0", "Qi-Xuan Lu 构建"],
       },
@@ -1040,7 +1039,8 @@ export const zhCNContent = {
           title: "为什么 Wenlan 存在",
           paragraphs: [
             "AI 工作常把重要决定、经验和做法留在旧对话里，换一个工具就得从头来。",
-            "Wenlan 是你的 AI 工具共用的地方：它们把内容存进来、保持更新，也从这里做事。你留在原来用的工具就行。每个页面都连到出处，保存前 Wenlan 会检查每句引用的出处是否支持那句话。每处改动你都看得到、能撤销。",
+            "Wenlan 是你的 AI 工具共用的地方：它们把内容存进来、保持更新，也从这里做事。你留在原来用的工具就行。来源变更时，Wenlan 会提醒你检查引用它的页面。每处改动你都看得到、能撤销。",
+            "文澜 Wenlan 是 Notion 文档与 Wiki 的免费开源替代方案，在你的电脑上运行。团队和智能体共用同一个知识库。",
           ],
         },
         {
@@ -1131,7 +1131,7 @@ export const zhCNContent = {
       schema: {
         name: "关于 Wenlan",
         description:
-          "Wenlan 是开源、会自己更新的做事手册，每个 AI 工具都用，由 Qi-Xuan Lu 构建。",
+          "让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。",
       },
     },
   },
@@ -1203,7 +1203,7 @@ export const zhCNContent = {
   },
   docs: {
     status: "translated",
-    sourceHash: "490a273588f7b8f7636524da16f98a2cf52df533a133e18f99b07583984123b4",
+    sourceHash: "805067272ae6a995495ef4b5a191302520e64f40f54c1c4fe8018e52d8771612",
     content: {
       seo: {
         title: "文澜 Wenlan 文档：安装、工作流程与参考",
@@ -1218,7 +1218,7 @@ export const zhCNContent = {
         eyebrow: "文档",
         title: "开始使用 Wenlan。",
         description:
-          "把你的 AI 工具接上 Wenlan，存下一个决定，再把它找回来。页面都附出处，每处改动你都看得到。",
+          "连接 AI 工具，保持文档最新、同步规则和技能，并把笔记整理成可追溯来源的页面。先存下一个决定，再把它找回来。",
       },
       intro: {
         eyebrow: "从这里开始",

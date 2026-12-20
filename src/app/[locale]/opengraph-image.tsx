@@ -5,7 +5,7 @@ import { OgTemplate, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og-template";
 
 // One static alt serves both zh-TW and zh-CN, so it cannot be Traditional
 // Chinese. Every other OG alt on the site is English too.
-export const alt = "Wenlan. Your AI-native knowledge base.";
+export const alt = "Wenlan. One brain for you, your team, and your agents.";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -15,13 +15,13 @@ const copy: Record<
 > = {
   "zh-TW": {
     eyebrow: "Wenlan 文瀾",
-    title: "你的 AI 原生知識庫",
-    description: "文瀾把文件與決策整理成附來源的筆記，你的 AI 下次接著用。",
+    title: "你、團隊與 AI 代理共用一個大腦。",
+    description: "讓文件保持最新，把規則和技能同步到 AI 代理讀取的檔案。把筆記和記憶整理成可追溯來源的頁面，在下次對話中沿用先前的成果。",
   },
   "zh-CN": {
     eyebrow: "Wenlan 文澜",
-    title: "你的 AI 原生知识库",
-    description: "文澜把文档和决策整理成带来源的笔记，你的 AI 下次接着用。",
+    title: "你、团队和智能体共用一个大脑。",
+    description: "让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。",
   },
 };
 

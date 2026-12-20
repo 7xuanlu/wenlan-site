@@ -2549,9 +2549,9 @@ test("home SEO copy and hero present the studio positioning in all locales", asy
   );
   assert.equal(
     content.enContent.home.content.seo.description,
-    "The living playbook for every AI tool: docs, skills and rules you and your AI tools both work from, kept current. Open-source AI memory, skills and knowledge base with sources.",
+    "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
   );
-  assert.equal(content.enContent.home.content.redesign.hero.eyebrow, "The living playbook for every AI tool.");
+  assert.equal(content.enContent.home.content.redesign.hero.eyebrow, "");
   assert.deepEqual(
     [
       content.enContent.home.content.redesign.hero.headline.pre,
@@ -2559,9 +2559,9 @@ test("home SEO copy and hero present the studio positioning in all locales", asy
       content.enContent.home.content.redesign.hero.description,
     ],
     [
-      "Docs, skills and rules you and your AI tools both work from,",
-      "kept current",
-      "Bring your notes and knowledge. Every doc cites its sources.",
+      "One brain for you,",
+      "your team, and your agents.",
+      "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
     ],
   );
 
@@ -2571,10 +2571,10 @@ test("home SEO copy and hero present the studio positioning in all locales", asy
       sourceBacked: "有來源依據",
       staleHomePhrase: /活個人知識庫|AI-native/,
       hero: {
-        eyebrow: /^會自己更新的做事手冊，每個 AI 工具都用。$/,
-        pre: /^文件、技能和規則，你和 AI 工具都照著做，$/,
-        emphasis: /而且會保持最新/,
-        description: "筆記和知識都能放進來，每份文件都附出處。",
+        eyebrow: /^$/,
+        pre: /^你、團隊與 AI 代理$/,
+        emphasis: /共用一個大腦。/,
+        description: "讓文件保持最新，把規則和技能同步到 AI 代理讀取的檔案。把筆記和記憶整理成可追溯來源的頁面，在下次對話中沿用先前的成果。",
       },
     },
     "zh-CN": {
@@ -2582,10 +2582,10 @@ test("home SEO copy and hero present the studio positioning in all locales", asy
       sourceBacked: "有来源依据",
       staleHomePhrase: /活个人知识库|AI-native/,
       hero: {
-        eyebrow: /^会自己更新的做事手册，每个 AI 工具都用。$/,
-        pre: /^文档、技能和规则，你和 AI 工具都照着做，$/,
-        emphasis: /而且会保持最新/,
-        description: "笔记和知识都能放进来，每份文档都附出处。",
+        eyebrow: /^$/,
+        pre: /^你、团队和智能体$/,
+        emphasis: /共用一个大脑。/,
+        description: "让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。",
       },
     },
   };
@@ -2597,7 +2597,7 @@ test("home SEO copy and hero present the studio positioning in all locales", asy
     assert.match(home.seo.title, new RegExp(`^${localeExpected.name} Wenlan｜`), `${locale}.home.seo.title.brand`);
     assert.match(home.seo.title, /知識庫|知识库/, `${locale}.home.seo.title`);
     assert.match(home.seo.title, /開源的 AI 記憶、技能和知識庫|开源的 AI 记忆、技能和知识库/, `${locale}.home.seo.title.category`);
-    assert.match(home.seo.description, /個人和團隊都能用|个人和团队都能用/, `${locale}.home.seo.description`);
+    assert.match(home.seo.description, /你的團隊|团队|AI 代理|智能体/, `${locale}.home.seo.description`);
     assert.match(home.seo.description, new RegExp(localeExpected.name), `${locale}.home.seo.description.name`);
     assert.match(home.redesign.hero.eyebrow, localeExpected.hero.eyebrow, `${locale}.home.hero.category`);
     assert.match(home.redesign.hero.headline.pre, localeExpected.hero.pre, `${locale}.home.hero.knowledge`);
@@ -2615,8 +2615,8 @@ test("Chinese hero names docs, skills and rules and setup begins with a concrete
     const dictionary = content.localizedContentByLocale[locale];
 
     assert.match(
-      dictionary.home.content.redesign.hero.headline.pre,
-      /文件、技能和規則|文档、技能和规则/,
+      dictionary.home.content.redesign.hero.description,
+      /規則和技能|规则和技能/,
       `${locale}.home.hero.description.benefit`,
     );
     assert.match(
@@ -2822,7 +2822,7 @@ test("English core content records the current SEO title and description subset"
   );
   assert.equal(
     content.enContent.home.content.seo.description,
-    "The living playbook for every AI tool: docs, skills and rules you and your AI tools both work from, kept current. Open-source AI memory, skills and knowledge base with sources.",
+    "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
   );
   assert.equal(
     content.enContent.about.content.seo.title,
