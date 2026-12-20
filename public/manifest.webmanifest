@@ -1,7 +1,7 @@
 {
   "name": "Wenlan",
   "short_name": "Wenlan",
-  "description": "The living playbook for every AI tool. Docs, skills and rules kept current. Open source, for you and your team; also an LLM wiki for AI work.",
+  "description": "One brain for you, your team, and your agents. Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

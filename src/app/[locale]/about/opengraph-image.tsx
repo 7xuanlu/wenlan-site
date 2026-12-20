@@ -14,11 +14,11 @@ const copy: Record<
 > = {
   "zh-TW": {
     eyebrow: "關於",
-    title: "會自己更新的做事手冊。",
+    title: "你、團隊與 AI 代理共用一個大腦。",
   },
   "zh-CN": {
     eyebrow: "关于",
-    title: "会自己更新的做事手册。",
+    title: "你、团队和智能体共用一个大脑。",
   },
 };
 

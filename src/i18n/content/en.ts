@@ -16,7 +16,7 @@ export const enContent = {
       seo: {
         title: "Wenlan | Open-Source AI Memory, Skills and Knowledge Base",
         description:
-          "The living playbook for every AI tool: docs, skills and rules you and your AI tools both work from, kept current. Open-source AI memory, skills and knowledge base with sources.",
+          "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
       },
       nav: {
         schemaName: "Wenlan site navigation",
@@ -555,10 +555,9 @@ export const enContent = {
       },
       redesign: {
         hero: {
-          eyebrow: "The living playbook for every AI tool.",
-          headline: { pre: "Docs, skills and rules you and your AI tools both work from,", emphasis: "kept current", post: "" },
-          description:
-            "Bring your notes and knowledge. Every doc cites its sources.",
+          eyebrow: "",
+          headline: { pre: "", emphasis: "One brain for you, your team, and your agents.", post: "" },
+          description: "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
           worksWithLabel: "Works with",
         },
         fit: {
@@ -1024,7 +1023,7 @@ export const enContent = {
       seo: {
         title: "About Wenlan: Open-Source, Local-First Project",
         description:
-          "Wenlan is the open-source living playbook for every AI tool: docs, skills and rules you and your AI tools both work from, kept current. For you and your team.",
+          "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
       },
       breadcrumbs: {
         home: "Wenlan",
@@ -1032,9 +1031,9 @@ export const enContent = {
       },
       hero: {
         eyebrow: "About",
-        title: "The living playbook for every AI tool.",
+        title: "One brain for you, your team, and your agents.",
         description:
-          "Docs, skills and rules you and your AI tools both work from, kept current. Every doc cites its sources. Wenlan works alongside the AI tools you already use. Open source, for you and your team.",
+          "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
         statusLabel: "Project status",
         statusItems: ["{release}", "macOS, Linux, Windows", "Apache-2.0 + AGPL-3.0", "Built by Qi-Xuan Lu"],
       },
@@ -1045,7 +1044,8 @@ export const enContent = {
           title: "Why Wenlan exists",
           paragraphs: [
             "AI work leaves useful decisions, lessons, and know-how buried in old chats, and each tool starts from zero.",
-            "Wenlan is the shared place your AI tools fill, keep current, and work from. You stay in the tool you already use. Every page links to its sources, and Wenlan checks that each cited source supports its sentence before saving. You see every change and can undo it.",
+            "Wenlan is the shared place your AI tools fill, keep current, and work from. You stay in the tool you already use. When a source changes, Wenlan flags the pages that cite it so you can review the change. You see every change and can undo it.",
+            "Wenlan is a free, open-source alternative to Notion for docs and wikis. It runs on your computer and gives your team and AI agents a shared knowledge base.",
           ],
         },
         {
@@ -1136,7 +1136,7 @@ export const enContent = {
       schema: {
         name: "About Wenlan",
         description:
-          "Wenlan is the open-source living playbook for every AI tool, built by Qi-Xuan Lu.",
+          "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
       },
     },
   },
@@ -1223,7 +1223,7 @@ export const enContent = {
         eyebrow: "Docs",
         title: "Start using Wenlan.",
         description:
-          "Connect your AI tools to Wenlan, then save one decision and find it again. Pages carry their sources, and you see every change.",
+          "Connect your AI tools to keep docs up to date, sync rules and skills, and turn notes into source-backed pages. Start by saving one decision and finding it again.",
       },
       intro: {
         eyebrow: "Start here",

@@ -123,7 +123,7 @@ export function HomePage({ locale, release }: { locale: Locale; release?: Wenlan
             <h1 id="home-heading" className={`home-hero-title animate-fade-up motion-reduce:animate-none font-sans font-medium tracking-tight break-words text-balance ${locale === "en" ? "home-hero-title--en" : "home-hero-title--cjk"}`}>
               {redesign.hero.headline.pre ? <span className={locale === "en" ? "inline" : "block"}>{redesign.hero.headline.pre}</span> : null}
               {locale === "en" && redesign.hero.headline.pre ? " " : null}
-              <span className={`${locale === "en" ? "inline whitespace-nowrap" : redesign.hero.headline.pre ? "block" : "inline"} text-[var(--o-warm)]`}>{redesign.hero.headline.emphasis}</span>
+              <span className={`${locale === "en" ? "inline" : redesign.hero.headline.pre ? "block" : "inline"} text-[var(--o-warm)]`}>{redesign.hero.headline.emphasis}</span>
               {redesign.hero.headline.post}
             </h1>
             <p className="home-hero-description mx-auto max-w-2xl text-balance text-[var(--o-text-secondary)]">

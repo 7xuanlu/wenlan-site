@@ -268,21 +268,9 @@ const oldClaims = {
 
 test("hero names the studio and describes knowledge that can be revised without an accuracy guarantee", () => {
   const expected = {
-    en: {
-      eyebrow: "The living playbook for every AI tool.",
-      headline: ["Docs, skills and rules you and your AI tools both work from,", "kept current"],
-      description: "Bring your notes and knowledge. Every doc cites its sources.",
-    },
-    "zh-TW": {
-      eyebrow: "會自己更新的做事手冊，每個 AI 工具都用。",
-      headline: ["文件、技能和規則，你和 AI 工具都照著做，", "而且會保持最新"],
-      description: "筆記和知識都能放進來，每份文件都附出處。",
-    },
-    "zh-CN": {
-      eyebrow: "会自己更新的做事手册，每个 AI 工具都用。",
-      headline: ["文档、技能和规则，你和 AI 工具都照着做，", "而且会保持最新"],
-      description: "笔记和知识都能放进来，每份文档都附出处。",
-    },
+    en: { eyebrow: "", headline: ["", "One brain for you, your team, and your agents."], description: "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions." },
+    "zh-TW": { eyebrow: "", headline: ["", "你、團隊與 AI 代理共用一個大腦。"], description: "讓文件保持最新，把規則和技能同步到 AI 代理讀取的檔案。把筆記和記憶整理成可追溯來源的頁面，在下次對話中沿用先前的成果。" },
+    "zh-CN": { eyebrow: "", headline: ["", "你、团队和智能体共用一个大脑。"], description: "让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。" },
   };
   for (const [locale, dictionary] of Object.entries(dictionaryByLocale)) {
     const hero = dictionary.home.content.redesign.hero;
@@ -320,8 +308,8 @@ test("homepage copy makes bounded claims and describes fair alternatives in ever
     // Approved concise hero explains the wiki mechanism, not only the pain.
     assert.equal(home.redesign.hero.description.split(/\s+/).filter(Boolean).length <= 40, true);
     // The approved studio description names the licence instead of the Obsidian phrase.
-    assert.match(home.seo.description, /open[- ]source|開源|开源/i);
-    assert.match(home.seo.description, /Wenlan|文瀾|文澜|AI/);
+    assert.match(home.seo.title, /Open-Source|開源|开源/i);
+    assert.match(home.seo.description, /agents|AI 代理|智能体/i);
     // Obsidian connections can write accepted changes since v0.20.1; never call them read-only.
     assert.doesNotMatch(home.seo.description, /read-only|without changing|唯讀|只读|保留原文/i);
     assert.doesNotMatch(

@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/locales";
 
 export const storyCopyByLocale = {
   en: {
-    heroDescription: "Bring your notes and knowledge. Every doc cites its sources.",
+    heroDescription: "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
     heroTrust: ["Free", "Open source", "For you and your team"],
     heroPrimaryCta: "Download the desktop app",
     heroSecondaryCta: "Connect from your AI tool",
@@ -42,7 +42,7 @@ export const storyCopyByLocale = {
     moreTechnical: "Retrieval tests and methodology",
   },
   "zh-TW": {
-    heroDescription: "筆記和知識都能放進來，每份文件都附出處。",
+    heroDescription: "讓文件保持最新，把規則和技能同步到 AI 代理讀取的檔案。把筆記和記憶整理成可追溯來源的頁面，在下次對話中沿用先前的成果。",
     heroTrust: ["免費", "開源", "個人和團隊都能用"],
     heroPrimaryCta: "下載桌面版",
     heroSecondaryCta: "從你的 AI 工具連上",
@@ -82,7 +82,7 @@ export const storyCopyByLocale = {
     moreTechnical: "檢索評測與測試範圍",
   },
   "zh-CN": {
-    heroDescription: "笔记和知识都能放进来，每份文档都附出处。",
+    heroDescription: "让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。",
     heroTrust: ["免费", "开源", "个人和团队都能用"],
     heroPrimaryCta: "下载桌面版",
     heroSecondaryCta: "从你的 AI 工具连接",

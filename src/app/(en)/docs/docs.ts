@@ -3400,7 +3400,7 @@ export const docPages: DocPage[] = [
     author: DEFAULT_AUTHOR,
     readingTime: "4 min read",
     summary: [
-      "Wenlan is the living playbook for every AI tool. Your AI tools capture what they learn, sources ground each doc, and it also works as an LLM wiki for AI work across clients and sessions.",
+      "Wenlan gives you, your team, and your agents a shared knowledge base. Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
       "Use this page when you need the short answer, then follow the linked docs for setup, data, packages, troubleshooting, or project scope.",
     ],
     sections: [
