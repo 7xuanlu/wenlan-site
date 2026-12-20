@@ -11,7 +11,7 @@ export const zhCNContent = {
   },
   home: {
     status: "translated",
-    sourceHash: "c4d0d6c9a03944c59e9bee407285b234ef594637ca65739d9d5dc87192c5d481",
+    sourceHash: "4601abc1b539e0eeb3fa0d3ec74111a924179a8ff7f76a4721a5f3d92559e21c",
     content: {
       seo: {
         title: "文澜 Wenlan｜开源的 AI 记忆、技能和知识库，个人和团队都能用",
@@ -551,7 +551,7 @@ export const zhCNContent = {
       redesign: {
         hero: {
           eyebrow: "",
-          headline: { pre: "", emphasis: "你、团队和智能体共用一个大脑。", post: "" },
+          headline: { pre: "你、团队和智能体", emphasis: "共用一个大脑。", post: "" },
           description: "让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。",
           worksWithLabel: "可搭配",
         },

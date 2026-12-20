@@ -15,7 +15,7 @@ export default async function Image() {
           </div>
         }
         description="Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions."
-        titleSize={52}
+        titleSize={44}
       />
     );
 }

@@ -556,7 +556,7 @@ export const enContent = {
       redesign: {
         hero: {
           eyebrow: "",
-          headline: { pre: "", emphasis: "One brain for you, your team, and your agents.", post: "" },
+          headline: { pre: "One brain for you,", emphasis: "your team, and your agents.", post: "" },
           description: "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
           worksWithLabel: "Works with",
         },

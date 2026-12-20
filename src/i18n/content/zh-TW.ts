@@ -11,7 +11,7 @@ export const zhTWContent = {
   },
   home: {
     status: "translated",
-    sourceHash: "c4d0d6c9a03944c59e9bee407285b234ef594637ca65739d9d5dc87192c5d481",
+    sourceHash: "4601abc1b539e0eeb3fa0d3ec74111a924179a8ff7f76a4721a5f3d92559e21c",
     content: {
       seo: {
         title: "文瀾 Wenlan｜開源的 AI 記憶、技能和知識庫，個人和團隊都能用",
@@ -551,7 +551,7 @@ export const zhTWContent = {
       redesign: {
         hero: {
           eyebrow: "",
-          headline: { pre: "", emphasis: "你、團隊與 AI 代理共用一個大腦。", post: "" },
+          headline: { pre: "你、團隊與 AI 代理", emphasis: "共用一個大腦。", post: "" },
           description: "讓文件保持最新，把規則和技能同步到 AI 代理讀取的檔案。把筆記和記憶整理成可追溯來源的頁面，在下次對話中沿用先前的成果。",
           worksWithLabel: "可搭配",
         },

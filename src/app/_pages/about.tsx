@@ -122,8 +122,13 @@ export function AboutPage({ locale, release = WENLAN_RELEASE }: { locale: Locale
                 <p className="mb-4 font-mono text-[11px] tracking-[0.3em] text-[var(--o-warm)]/80 uppercase">
                   {content.hero.eyebrow}
                 </p>
-                <h1 className="warm-glow max-w-full break-words font-serif text-5xl leading-[1.05] font-medium [overflow-wrap:anywhere] sm:text-7xl">
-                  {content.hero.title}
+                <h1 className={`warm-glow max-w-full break-words font-serif leading-[1.05] font-medium [overflow-wrap:anywhere] sm:text-7xl ${locale === "en" ? "text-5xl" : "text-4xl"}`}>
+                  {locale === "en" ? content.hero.title : (
+                    <>
+                      <span className="block">{content.hero.title.replace(/共用一個大腦。|共用一个大脑。/u, "")}</span>
+                      <span className="block whitespace-nowrap">{locale === "zh-TW" ? "共用一個大腦。" : "共用一个大脑。"}</span>
+                    </>
+                  )}
                 </h1>
                 <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[var(--o-text-secondary)]">
                   {content.hero.description}

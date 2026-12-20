@@ -9,7 +9,7 @@ export default async function Image() {
       <OgTemplate
         eyebrow="About"
         title="One brain for you, your team, and your agents."
-        description="Pages with sources, skills and rules your AI tools keep up to date and work from. Open source, for you and your team. Built by Qi-Xuan Lu."
+        description="Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions."
 
         titleSize={56}
       />
