@@ -11,6 +11,7 @@
 - [Capture quality](https://wenlan.app/docs/capture-quality): What to capture, what to skip, and how corrections, review, distill, and forget fit the memory loop.
 - [Review and trust](https://wenlan.app/docs/review-and-trust): How pending captures, revisions, contradictions, quality-gate rejections, confirm, and forget fit before memory becomes trusted context.
 - [How Your Knowledge Fits Together](https://wenlan.app/docs/core-concepts): Memories hold individual findings. Wiki pages connect them. A Brief helps your next AI conversation pick up the work.
+- [Keep Rules and Skills in Sync](https://wenlan.app/docs/rules-and-skills): Change a rule or add a skill in one AI tool and Wenlan brings it to the others. What spreads by itself, what asks first, and how to undo it.
 - [Memory types](https://wenlan.app/docs/memory-types): Wenlan's six canonical memory_type values, stability tiers, aliases, and how agents should choose between identity, preference, decision, lesson, gotcha, and fact.
 - [Glossary](https://wenlan.app/docs/glossary): Short definitions for Wenlan terms such as memory, handoff, page, space, daemon, MCP, local index, provenance, supersession, and retrieval metrics.
 - [Architecture](https://wenlan.app/docs/architecture): Daemon-first system map: wenlan-server, wenlan-core, wenlan CLI, wenlan-mcp, wenlan-types, and the Claude Code and Codex plugins.
@@ -62,6 +63,7 @@
 - [API examples](https://wenlan.app/docs/api-examples): Local curl examples for daemon health, setup status, memory store/search, chat context, review, confirm, and page search.
 - [Typed clients](https://wenlan.app/docs/typed-clients): When Rust local tools should use wenlan-types for shared daemon request and response shapes instead of untyped JSON.
 - [Spaces](https://wenlan.app/docs/spaces): Separate work, personal, client, and project memory buckets, including WENLAN_SPACE, spaces.toml mappings, resolver priority, and doctor output.
+- [Share Wenlan with a Team](https://wenlan.app/docs/teams): Run one Wenlan for a team, choose the pages, rules, and skills to share, invite people, and review the changes they suggest.
 - [AI Agent Knowledge Graph](https://wenlan.app/docs/knowledge-graph): Build a source-backed AI knowledge base that links people, projects, tools, observations, and relations without treating graph context as authority.
 - [Create and Update Wiki Pages](https://wenlan.app/docs/source-backed-pages): Turn related findings into a page you can read, follow its sources, and review changes when the underlying information changes.
 - [Import and portability](https://wenlan.app/docs/import-and-portability): Keep Wenlan's projected Markdown artifacts readable outside the daemon and migrate selected context deliberately.
@@ -94,7 +96,7 @@
 
 - [llms-full.txt](https://wenlan.app/llms-full.txt): Long-form companion to this file. Contains the full body of every Learn article and Docs page so an LLM can ingest the full corpus in one fetch.
 - [GitHub repository](https://github.com/wenlan-app/wenlan): Source, releases, issues. Apache-2.0.
-- [Wenlan desktop app source](https://github.com/wenlan-app/wenlan/tree/v0.20.2/app): Tauri 2 + React 19 source-cited wiki GUI in the unified Wenlan release, with a notarized macOS Apple Silicon DMG and a Windows x64 desktop build. AGPL-3.0-only. Talks to the same local daemon over HTTP at localhost:7878 and provides authenticated Web access for ChatGPT, Claude.ai, and Muse through https://relay.wenlan.app/mcp. Choose a Space, approve pairing, keep the device online, and revoke access when finished.
+- [Wenlan desktop app source](https://github.com/wenlan-app/wenlan/tree/v0.24.1/app): Tauri 2 + React 19 source-cited wiki GUI in the unified Wenlan release, with a notarized macOS Apple Silicon DMG, a Windows x64 desktop build, and a Linux x64 AppImage and .deb. AGPL-3.0-only. Talks to the same local daemon over HTTP at localhost:7878 and provides authenticated Web access for ChatGPT, Claude.ai, and Muse through https://relay.wenlan.app/mcp. Choose a Space, approve pairing, keep the device online, and revoke access when finished.
 - [Wenlan Claude Code plugin (npm)](https://www.npmjs.com/package/wenlan): The Claude Code plugin published from this repo.
 - [wenlan-mcp server (npm)](https://www.npmjs.com/package/wenlan-mcp): The MCP server binary as a standalone npm package.
 - [wenlan-mcp on crates.io](https://crates.io/crates/wenlan-mcp): The Rust crate behind wenlan-mcp.

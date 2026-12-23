@@ -23,6 +23,26 @@ export const storyCopyByLocale = {
       body: "Change a source, and only the pages built on it get flagged. You see every change, can undo it, and decide which pages the AI may change.",
       mediaSubject: "App captures show a new source, an updated memory, a page updated for you, and a page you wrote waiting for your review.",
     },
+    rulesSync: {
+      title: "Change a rule once. Your other AI tools get it.",
+      body: "Add a rule in Claude Code, and Wenlan writes it into the rules files Codex, Cursor, and Gemini CLI read. New text skills spread the same way. Undo is one press.",
+      link: "How rules and skills stay in sync",
+      alt: "The Rules page in Wenlan. It says four tools use these rules, and that Claude Code added the rule \"List risks first in code reviews.\" and Wenlan shared it with Codex, Cursor, and Gemini CLI, with Undo and Keep.",
+      caption: "Wenlan 0.24.1 · sample data",
+    },
+    team: {
+      title: "Share with your team, too.",
+      body: "Run one Wenlan for the team, then pick the pages, rules, and skills to share. Teammates read the pages in Wenlan or their AI tool, and the shared rules and skills reach their tools. Changes they suggest wait for your OK.",
+      link: "Set up a team",
+    },
+    alreadyUse: {
+      title: "Already use Notion or Obsidian?",
+      body: "Keep them for what they do well. Wenlan is for the work you do with AI tools.",
+      items: [
+        { id: "notion", name: "Notion", body: "A cloud workspace with databases and live editing. Wenlan is open source, runs on your computer, and keeps the rules and skills in your own AI tools in sync." },
+        { id: "obsidian", name: "Obsidian", body: "Great for notes you write and link yourself. Connect your vault, and your AI tools can search it and write pages that cite your notes." },
+      ],
+    },
     citeCheck: {
       title: "Sources are checked before a page is saved.",
       body: "When your AI tool saves a page, Wenlan checks that each cited source supports its sentence. If too many don't match, the page isn't saved and the AI is told why, so it can fix them.",
@@ -63,6 +83,26 @@ export const storyCopyByLocale = {
       body: "來源一改，只有用到它的頁面會被標出來。每個改動你都看得到、能復原，哪些頁面讓 AI 改，由你決定。",
       mediaSubject: "App 實機素材呈現新來源、更新的記憶、已更新的頁面，以及等你審閱的頁面。",
     },
+    rulesSync: {
+      title: "規則改一次，其他 AI 工具都會收到。",
+      body: "在 Claude Code 加一條規則，Wenlan 會把它寫進 Codex、Cursor 和 Gemini CLI 讀取的規則檔。新的文字技能也一樣。按一下就能復原。",
+      link: "規則和技能怎麼同步",
+      alt: "Wenlan 的規則頁：4 個工具在用這些規則；Claude Code 新增了規則「List risks first in code reviews.」，Wenlan 已同步到 Codex、Cursor 和 Gemini CLI，旁邊有「復原」和「保留」。",
+      caption: "Wenlan 0.24.1 · 示範資料",
+    },
+    team: {
+      title: "也能和團隊共用。",
+      body: "為團隊開一個 Wenlan，再挑選要分享的頁面、規則和技能。隊友在 Wenlan 或自己的 AI 工具裡讀頁面，分享的規則和技能會送到他們的工具。他們提議的修改，等你同意才生效。",
+      link: "設定團隊",
+    },
+    alreadyUse: {
+      title: "已經在用 Notion 或 Obsidian？",
+      body: "它們擅長的，繼續用。Wenlan 負責你和 AI 工具一起做的事。",
+      items: [
+        { id: "notion", name: "Notion", body: "雲端工作區，有資料庫，也能多人即時編輯。Wenlan 開源、在你的電腦上執行，並讓你自己的 AI 工具用同一套規則和技能。" },
+        { id: "obsidian", name: "Obsidian", body: "適合自己寫筆記、自己連結。接上你的筆記庫，AI 工具就能搜尋它，並寫出引用這些筆記的頁面。" },
+      ],
+    },
     citeCheck: {
       title: "存頁面之前，先查過出處。",
       body: "AI 工具存頁面時，Wenlan 會檢查每句引用的出處是否支持那句話。對不上的太多，這個頁面就不會存進去，AI 也會知道原因，好去修正。",
@@ -102,6 +142,26 @@ export const storyCopyByLocale = {
       title: "知道哪些页面该更新。",
       body: "来源一改，只有用到它的页面会被标出来。每处改动你都看得到、能撤销，哪些页面让 AI 改，由你决定。",
       mediaSubject: "App 实机素材呈现新来源、更新的记忆、已更新的页面，以及等你审阅的页面。",
+    },
+    rulesSync: {
+      title: "规则改一次，其他 AI 工具都会收到。",
+      body: "在 Claude Code 加一条规则，Wenlan 会把它写进 Codex、Cursor 和 Gemini CLI 读取的规则文件。新的文字技能也一样。点一下就能撤销。",
+      link: "规则和技能怎么同步",
+      alt: "Wenlan 的规则页：4 个工具在用这些规则；Claude Code 添加了规则“List risks first in code reviews.”，Wenlan 已同步到 Codex、Cursor 和 Gemini CLI，旁边有“撤销”和“保留”。",
+      caption: "Wenlan 0.24.1 · 示范数据",
+    },
+    team: {
+      title: "也能和团队共用。",
+      body: "为团队开一个 Wenlan，再挑选要分享的页面、规则和技能。队友在 Wenlan 或自己的 AI 工具里读页面，分享的规则和技能会送到他们的工具。他们提议的修改，等你同意才生效。",
+      link: "设置团队",
+    },
+    alreadyUse: {
+      title: "已经在用 Notion 或 Obsidian？",
+      body: "它们擅长的，继续用。Wenlan 负责你和 AI 工具一起做的事。",
+      items: [
+        { id: "notion", name: "Notion", body: "云端工作区，有数据库，也能多人实时编辑。Wenlan 开源、在你的电脑上运行，并让你自己的 AI 工具用同一套规则和技能。" },
+        { id: "obsidian", name: "Obsidian", body: "适合自己写笔记、自己链接。连接你的笔记库，AI 工具就能搜索它，并写出引用这些笔记的页面。" },
+      ],
     },
     citeCheck: {
       title: "保存页面之前，先查过出处。",

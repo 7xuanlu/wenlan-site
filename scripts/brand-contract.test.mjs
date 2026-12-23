@@ -1168,60 +1168,62 @@ test("public release surfaces expose the verified current artifacts and release 
   const structuredData = await readRepo("src/app/structured-data.ts");
   const llms = await readRepo("public/llms.txt");
 
-  assert.equal(version, "0.20.2");
+  assert.equal(version, "0.24.1");
   assert.equal(WENLAN_RELEASE.version, version);
-  assert.equal(WENLAN_RELEASE.tag, "v0.20.2");
-  assert.equal(WENLAN_RELEASE.publishedAt, "2026-10-27T03:08:26Z");
+  assert.equal(WENLAN_RELEASE.tag, "v0.24.1");
+  assert.equal(WENLAN_RELEASE.publishedAt, "2026-12-23T10:49:26Z");
   assert.equal(
     WENLAN_RELEASE.releaseUrl,
-    "https://github.com/wenlan-app/wenlan/releases/tag/v0.20.2",
+    "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.1",
   );
   assert.equal(
     WENLAN_RELEASE.setupGuideUrl,
-    "https://github.com/wenlan-app/wenlan/blob/v0.20.2/docs/setup-with-ai.md#install-the-runtime",
+    "https://github.com/wenlan-app/wenlan/blob/v0.24.1/docs/setup-with-ai.md#install-the-runtime",
   );
   assert.deepEqual(
     WENLAN_RELEASE.assets.map(({ id, href, format, size }) => ({ id, href, format, size })),
     [
       {
         id: "windows-desktop-x64",
-        href: "https://github.com/wenlan-app/wenlan/releases/download/v0.20.2/Wenlan_0.20.2_x64-setup.exe",
+        href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.1/Wenlan_0.24.1_x64-setup.exe",
         format: "EXE",
-        size: "60.5 MiB",
+        size: "98.0 MiB",
       },
       {
         id: "windows-x64",
-        href: "https://github.com/wenlan-app/wenlan/releases/download/v0.20.2/wenlan-windows-x64.zip",
+        href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.1/wenlan-windows-x64.zip",
         format: "ZIP",
-        size: "81.1 MiB",
+        size: "127.6 MiB",
       },
       {
         id: "macos-arm64",
-        href: "https://github.com/wenlan-app/wenlan/releases/download/v0.20.2/Wenlan_0.20.2_aarch64.dmg",
+        href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.1/Wenlan_0.24.1_aarch64.dmg",
         format: "DMG",
-        size: "83.4 MiB",
+        size: "136.3 MiB",
       },
       {
         id: "macos-runtime-arm64",
-        href: "https://github.com/wenlan-app/wenlan/releases/download/v0.20.2/wenlan-darwin-arm64.tar.gz",
+        href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.1/wenlan-darwin-arm64.tar.gz",
         format: "TAR.GZ",
-        size: "57.3 MiB",
+        size: "104.0 MiB",
       },
       {
         id: "linux-x64",
-        href: "https://github.com/wenlan-app/wenlan/releases/download/v0.20.2/wenlan-linux-x64.tar.gz",
+        href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.1/wenlan-linux-x64.tar.gz",
         format: "TAR.GZ",
-        size: "70.7 MiB",
+        size: "123.7 MiB",
       },
       {
         id: "linux-arm64",
-        href: "https://github.com/wenlan-app/wenlan/releases/download/v0.20.2/wenlan-linux-arm64.tar.gz",
+        href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.1/wenlan-linux-arm64.tar.gz",
         format: "TAR.GZ",
-        size: "70.4 MiB",
+        size: "120.8 MiB",
       },
     ],
   );
 
+  assert.match(changelog, /^## \[0\.24\.1\].*\(2026-12-23\)/m);
+  assert.match(changelog, /^## \[0\.24\.0\].*\(2026-12-22\)/m);
   assert.match(changelog, /^## \[0\.20\.2\].*\(2026-10-27\)/m);
   assert.match(changelog, /connect the Kimi desktop app and clean up the Connections page/);
   assert.match(changelog, /organize new pages' sources on demand and offer pages after import/);
@@ -1277,6 +1279,10 @@ test("public release surfaces expose the verified current artifacts and release 
   assert.match(docs, /The Claude Code plugin has one entry, \/wenlan/);
   assert.match(docs, /connects Muse Code with one click/);
   assert.match(docs, /getting-started home/);
+  assert.match(docs, /Wenlan v0\.24\.1 was released on 2026-12-23/);
+  assert.match(docs, /v0\.24\.0 highlights/);
+  assert.match(docs, /v0\.23\.x highlights/);
+  assert.match(docs, /v0\.20\.2 highlights/);
   assert.match(docs, /v0\.20\.0 highlights/);
   assert.match(docs, /written to the vault only when you accept/);
   assert.match(docs, /Kimi Code connects with Wenlan's skills/);
@@ -1284,14 +1290,14 @@ test("public release surfaces expose the verified current artifacts and release 
   assert.match(docs, /v0\.20\.1 highlights/);
   assert.match(docs, /offers to write the first pages with the AI tool you choose/);
   assert.match(docs, /The Kimi desktop app connects with Wenlan/);
-  assert.equal(date, "2026-10-27");
+  assert.equal(date, "2026-12-23");
   assert.match(docs, /v0\.18\.0 highlights/);
   assert.match(docs, /one home page with an honest empty state/);
   assert.match(docs, /removes the .*Where AI looked.* section/);
   assert.match(docs, /global shortcut is occupied/);
   assert.match(docs, /window stays still after launch/);
-  assert.match(structuredData, /tree\/v0\.20\.2\/app/);
-  assert.match(llms, /tree\/v0\.20\.2\/app/);
+  assert.match(structuredData, /tree\/v0\.24\.1\/app/);
+  assert.match(llms, /tree\/v0\.24\.1\/app/);
 });
 
 test("download information architecture keeps the homepage compact and the full matrix on a localized hub", async () => {
@@ -1547,6 +1553,7 @@ test("public command guidance tracks the selected released plugin contract", asy
     "brief",
     "capture",
     "handoff",
+    "how-i-work",
     "recall",
     "wenlan",
   ]);
@@ -1557,12 +1564,12 @@ test("public command guidance tracks the selected released plugin contract", asy
     .map((skill) => skill.name)
     .sort(), [
     "curate",
-    "distill",
     "forget",
     "lint",
     "pages",
     "setup",
     "steep",
+    "theme",
     "wiki",
   ]);
   for (const [path, source] of surfaces) {

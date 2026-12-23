@@ -9,6 +9,7 @@ import {
 import type { WenlanRelease } from "@/lib/release-manifest";
 import { ProductMedia, StoryIntro, CiteCheck, KnowledgeUpdates, KnowledgeConnections } from "@/components/home/home-story";
 import { storyCopyByLocale } from "@/components/home/home-story-copy";
+import { AlreadyUse, RulesSync, TeamSharing } from "@/components/home/shared-brain-sections";
 import { HeroScenarios } from "@/components/home/hero-scenarios";
 import { BentoSection } from "@/components/home/bento";
 import { HomeMotion } from "@/components/home/home-motion";
@@ -159,6 +160,8 @@ export function HomePage({ locale, release }: { locale: Locale; release?: Wenlan
         </div>
       </section>
 
+      <RulesSync locale={locale} />
+
       <CiteCheck locale={locale} />
 
       <KnowledgeConnections locale={locale} />
@@ -184,6 +187,8 @@ export function HomePage({ locale, release }: { locale: Locale; release?: Wenlan
         <BentoSection cells={redesign.bento.cells} title={content.sections.features.title} locale={locale} />
       </div>
 
+      <TeamSharing locale={locale} />
+
       <section id="integrations" aria-labelledby="ownership-heading" data-home-reveal className="scroll-mt-24 px-6 pt-4 pb-12 sm:pb-16">
         <div data-knowledge-ownership className={`mx-auto max-w-6xl py-8 sm:py-10 ${homeSectionHeadClass}`}>
           <div>
@@ -197,6 +202,8 @@ export function HomePage({ locale, release }: { locale: Locale; release?: Wenlan
           </div>
         </div>
       </section>
+
+      <AlreadyUse locale={locale} />
 
       <section id="retrieval-evidence" aria-labelledby="retrieval-heading" className="scroll-mt-24 px-6 pt-12 pb-6 sm:pt-16 sm:pb-8">
         <div className="mx-auto max-w-6xl">

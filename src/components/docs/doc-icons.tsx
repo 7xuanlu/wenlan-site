@@ -22,6 +22,7 @@ const SETUP_IDS = new Set([
 
 const FLOW_IDS = new Set([
   "daily-workflow",
+  "rules-and-skills",
   "updates-and-uninstall",
   "upgrade-notes",
   "backup-and-migration",

@@ -1,5 +1,6 @@
 import { readmeVisualForLocale } from "@/lib/readme-visuals";
 import Image from "next/image";
+import { ArrowRightIcon } from "@/components/icons";
 import { EvidenceImage } from "./evidence-image";
 import { RealKnowledgeGraph } from "./real-knowledge-graph";
 import { RetrievalStory, KnowledgeGraphStory } from "./knowledge-story-demos";
@@ -159,9 +160,9 @@ export function HomeComparisonLink({ locale }: { readonly locale: Locale }) {
       eventName="learn_article_click"
       placement="home-comparison"
       context="comparisons"
-      className="inline-flex min-h-11 items-start gap-3 py-2 text-sm font-medium leading-6 text-[var(--o-text-secondary)] hover:text-[var(--o-warm)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--o-warm)]"
+      className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--o-warm)] underline decoration-[var(--o-border)] underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4"
     >
-      {storyCopyByLocale[locale].comparisonLabel}
+      {storyCopyByLocale[locale].comparisonLabel}<ArrowRightIcon className="size-4 shrink-0" />
     </TrackedLocalizedLink>
   );
 }
