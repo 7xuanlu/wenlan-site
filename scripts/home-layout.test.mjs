@@ -65,7 +65,7 @@ test("homepage links to the download page without duplicating the platform secti
 });
 
 test("homepage shows capabilities and retrieval evidence directly while disclosing examples", () => {
-  const order = ['<DemoVideo', '<HomeCta link={{ id: "download"', 'id="knowledge-workflows"', '<ProductMedia locale={locale} slot="wiki"', '<RulesSync', '<CiteCheck', '<KnowledgeConnections', '<KnowledgeUpdates', 'id="ai-recall"', '<ProductMedia locale={locale} slot="ai"', '<HeroScenarios', 'id="capabilities"', '<BentoSection', 'id="integrations"', 'id="retrieval-evidence"', 'placement="home-footer"'];
+  const order = ['<DemoVideo', '<HomeCta link={{ id: "download"', 'id="knowledge-workflows"', '<ProductMedia locale={locale} slot="wiki"', '<SharedBrain', '<RulesSync', '<CiteCheck', '<KnowledgeConnections', '<KnowledgeUpdates', 'id="ai-recall"', '<ProductMedia locale={locale} slot="ai"', '<HeroScenarios', 'id="capabilities"', '<BentoSection', 'id="integrations"', 'id="retrieval-evidence"', 'placement="home-footer"'];
   const positions = order.map((marker) => homeSource.indexOf(marker));
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
@@ -86,7 +86,7 @@ test("rules sync, then the citation check, open the story after the hero, which 
   const heroEnd = homeSource.indexOf('id="knowledge-workflows"');
   const cite = homeSource.indexOf("<CiteCheck");
   assert.ok(heroEnd < cite && cite < homeSource.indexOf('id="ai-recall"'), "cite-check renders after the hero and before #ai-recall");
-  assert.equal(homeSource.slice(heroEnd, cite).match(/<(?:section|RulesSync|KnowledgeUpdates|KnowledgeConnections)\b/g)?.join(), "<RulesSync", "only the rules story sits between the hero and cite-check");
+  assert.equal(homeSource.slice(heroEnd, cite).match(/<(?:section|SharedBrain|RulesSync|KnowledgeUpdates|KnowledgeConnections)\b/g)?.join(), "<SharedBrain,<RulesSync", "only the shared-brain and rules stories sit between the hero and cite-check");
 });
 
 test("the preserved worked example remains localized and source-linked", () => {
@@ -375,13 +375,16 @@ test("task proof uses body-sized answers and gives supporting copy its own rows"
 
 test("the rules, team and Notion or Obsidian sections keep their order, localized captures and docs links", () => {
   const source = fs.readFileSync(path.join(repoRoot, "src/components/home/shared-brain-sections.tsx"), "utf8");
-  const order = ['<RulesSync', '<CiteCheck', '<BentoSection', '<TeamSharing', 'id="integrations"', '<AlreadyUse', 'id="retrieval-evidence"'];
+  const order = ['<SharedBrain', '<RulesSync', '<CiteCheck', '<BentoSection', '<TeamSharing', 'id="integrations"', '<AlreadyUse', 'id="retrieval-evidence"'];
   const positions = order.map((marker) => homeSource.indexOf(marker));
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
   for (const locale of ["en", "zh-TW", "zh-CN"]) {
     for (const suffix of ["rules", "rules-narrow"]) {
       assert.ok(fs.existsSync(path.join(repoRoot, `public/images/home/rules/${locale}-${suffix}.webp`)));
+    }
+    for (const suffix of ["", "-narrow"]) {
+      assert.ok(fs.existsSync(path.join(repoRoot, `public/images/home/shared-brain/${locale}${suffix}.webp`)));
     }
   }
   assert.match(source, /\/docs\/rules-and-skills/);

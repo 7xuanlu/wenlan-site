@@ -1,23 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getDemoLibrary } from "../src/components/home/wiki-demo-library.ts";
-import { filterDemoSources, isDemoSource } from "../src/components/home/wiki-demo-sources.tsx";
+import { isDemoSource } from "../src/components/home/wiki-demo-sources.ts";
 import { getDemoGraphEdges, getDemoGraphNeighbors } from "../src/components/home/wiki-library-graph-data.ts";
 
 for (const locale of ["en", "zh-TW", "zh-CN"]) {
-  test(`${locale}: Sources contains only imported documents and filters each type`, () => {
+  test(`${locale}: sources are only imported documents, of every type`, () => {
     const { resources } = getDemoLibrary(locale);
-    const all = filterDemoSources(resources, "all");
-    assert.equal(all.length, 7);
+    const sources = resources.filter(isDemoSource);
+    assert.equal(sources.length, 7);
+    assert.deepEqual([...new Set(sources.map((resource) => resource.kind))].sort(), ["file", "obsidian", "url"]);
     assert.equal(resources.filter((resource) => resource.kind === "memory").length, 7, "Memories remain available in the library");
-    for (const kind of ["file", "url", "obsidian"]) {
-      const filtered = filterDemoSources(resources, kind);
-      assert.ok(filtered.length > 0);
-      assert.ok(filtered.every((resource) => resource.kind === kind));
-    }
-    const source = all[0];
-    assert.deepEqual(filterDemoSources(resources, "all", `  ${source.title.toUpperCase()}  `), [source]);
-    assert.deepEqual(filterDemoSources(resources, "all", "nonexistent-source-123"), []);
   });
 
   test(`${locale}: graph uses the whole library and retains real bidirectional neighbors`, () => {
@@ -40,7 +33,6 @@ for (const locale of ["en", "zh-TW", "zh-CN"]) {
 test("a Memory with a URL remains a Memory, not a Source", () => {
   const memory = { id: "saved-decision", kind: "memory", title: "A decision", body: "", tags: [], href: "https://example.com" };
   assert.equal(isDemoSource(memory), false);
-  assert.deepEqual(filterDemoSources([memory], "all"), []);
 });
 
 test("graph ignores dangling references and self-links", () => {

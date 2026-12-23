@@ -10,10 +10,6 @@ export const storyCopyByLocale = {
     steps: { wiki: "Organize", updates: "Update with new evidence", ai: "Put to work", graph: "See the connections" },
     wikiTitle: "Pages with their sources, ready to read and edit.",
     wikiBody: "Notes, files, and saved chats become pages you can edit, with links to their sources.",
-    wikiMedia: {
-      title: "A page with its sources",
-      description: "Notes, files, and saved conversations become an editable launch plan with links to its sources.",
-    },
     aiTitle: "Your AI tools work from it.",
     aiBody: "They search by keyword, meaning, and links between pages. Then they answer, write, and act with the sources in hand.",
     aiMediaSubject: "An interactive example of an AI tool working from Wenlan pages and sources to build a task checklist.",
@@ -21,14 +17,19 @@ export const storyCopyByLocale = {
     updates: {
       title: "Know which pages need an update.",
       body: "Change a source, and only the pages built on it get flagged. You see every change, can undo it, and decide which pages the AI may change.",
-      mediaSubject: "App captures show a new source, an updated memory, a page updated for you, and a page you wrote waiting for your review.",
+    },
+    sharedBrain: {
+      title: "Save it in one tool. Use it in the next.",
+      body: "Claude Code saves a decision. Later, Codex finds it, adds it to the page, and links the source. Your rules and skills stay in sync too, and you choose which pages stay private or go to your team.",
+      alt: "Wenlan with a Launch plan page open. The left side shows a Private and Fern team switch, Pages, Rules, Skills, and recent pages. The line about the 30-day free trial has a source card marked source checked. Below it, Claude Code saves that decision, and later Codex adds it to the page and cites it.",
+      caption: "Sample data",
     },
     rulesSync: {
       title: "Change a rule once. Your other AI tools get it.",
       body: "Add a rule in Claude Code, and Wenlan writes it into the rules files Codex, Cursor, and Gemini CLI read. New text skills spread the same way. Undo is one press.",
       link: "How rules and skills stay in sync",
       alt: "The Rules page in Wenlan. It says four tools use these rules, and that Claude Code added the rule \"List risks first in code reviews.\" and Wenlan shared it with Codex, Cursor, and Gemini CLI, with Undo and Keep.",
-      caption: "Wenlan 0.24.1 · sample data",
+      caption: "Sample data",
     },
     team: {
       title: "Share with your team, too.",
@@ -52,11 +53,6 @@ export const storyCopyByLocale = {
     graph: {
       title: "Pages, memories, and sources, connected.",
       body: "See how what your AI tools saved and wrote links together.",
-      mediaSubject: "Explore how pages, memories, and topics connect in a sample library.",
-    },
-    media: {
-      placeholder: "Product capture coming next",
-      labels: { wiki: "Page & sources", updates: "Review a page update", ai: "AI working from Wenlan", graph: "Connected pages & sources" },
     },
     moreFeatures: "Explore all features",
     moreTechnical: "Retrieval tests and methodology",
@@ -70,10 +66,6 @@ export const storyCopyByLocale = {
     steps: { wiki: "整理", updates: "隨資料更新", ai: "用進工作", graph: "知識相連" },
     wikiTitle: "有出處的頁面，打開就能看、能改。",
     wikiBody: "筆記、文件與保存的對話，整理成可編輯、附出處連結的頁面。",
-    wikiMedia: {
-      title: "附有出處的頁面",
-      description: "筆記、文件與保存的對話，整理成可編輯、附出處的發佈計畫頁面。",
-    },
     aiTitle: "你的 AI 工具，拿它來做事。",
     aiBody: "用關鍵字、語意和頁面之間的關聯找資料，再帶著出處回答、寫作、做事。",
     aiMediaSubject: "互動示範：AI 工具從 Wenlan 的頁面和出處找資料，列出工作清單。",
@@ -81,14 +73,19 @@ export const storyCopyByLocale = {
     updates: {
       title: "知道哪些頁面該更新。",
       body: "來源一改，只有用到它的頁面會被標出來。每個改動你都看得到、能復原，哪些頁面讓 AI 改，由你決定。",
-      mediaSubject: "App 實機素材呈現新來源、更新的記憶、已更新的頁面，以及等你審閱的頁面。",
+    },
+    sharedBrain: {
+      title: "在一個工具存下，其他工具也能用。",
+      body: "Claude Code 存下一個決定。之後 Codex 找到它、寫進頁面，並附上來源。規則和技能也保持同步。哪些頁面自己留著、哪些給團隊，由你決定。",
+      alt: "Wenlan 打開一頁上市計畫。左側有「私人」和 Fern 團隊的切換、頁面、規則、技能和最近的頁面。免費試用 30 天那一行有來源卡片，標示來源已核對。下方 Claude Code 存下這個決定，之後 Codex 把它寫進頁面並附上來源。",
+      caption: "示範資料",
     },
     rulesSync: {
       title: "規則改一次，其他 AI 工具都會收到。",
       body: "在 Claude Code 加一條規則，Wenlan 會把它寫進 Codex、Cursor 和 Gemini CLI 讀取的規則檔。新的文字技能也一樣。按一下就能復原。",
       link: "規則和技能怎麼同步",
       alt: "Wenlan 的規則頁：4 個工具在用這些規則；Claude Code 新增了規則「List risks first in code reviews.」，Wenlan 已同步到 Codex、Cursor 和 Gemini CLI，旁邊有「復原」和「保留」。",
-      caption: "Wenlan 0.24.1 · 示範資料",
+      caption: "示範資料",
     },
     team: {
       title: "也能和團隊共用。",
@@ -112,11 +109,6 @@ export const storyCopyByLocale = {
     graph: {
       title: "頁面、記憶和出處，彼此相連。",
       body: "看看你的 AI 工具存下和寫下的內容，怎麼連在一起。",
-      mediaSubject: "可探索的示範圖譜，呈現頁面、記憶與主題之間怎麼相連。",
-    },
-    media: {
-      placeholder: "實機畫面待補",
-      labels: { wiki: "頁面與出處", updates: "頁面修訂", ai: "AI 從 Wenlan 找資料做事", graph: "頁面連結與出處" },
     },
     moreFeatures: "查看完整功能",
     moreTechnical: "檢索評測與測試範圍",
@@ -130,10 +122,6 @@ export const storyCopyByLocale = {
     steps: { wiki: "整理", updates: "随资料更新", ai: "用于工作", graph: "知识相连" },
     wikiTitle: "有出处的页面，打开就能看、能改。",
     wikiBody: "笔记、文档与保存的对话，整理成可编辑、附出处链接的页面。",
-    wikiMedia: {
-      title: "附有出处的页面",
-      description: "笔记、文档与保存的对话，整理成可编辑、附出处的发布计划页面。",
-    },
     aiTitle: "你的 AI 工具，拿它来做事。",
     aiBody: "用关键词、语义和页面之间的关联查资料，再带着出处回答、写作、做事。",
     aiMediaSubject: "交互演示：AI 工具从 Wenlan 的页面和出处查资料，列出工作清单。",
@@ -141,14 +129,19 @@ export const storyCopyByLocale = {
     updates: {
       title: "知道哪些页面该更新。",
       body: "来源一改，只有用到它的页面会被标出来。每处改动你都看得到、能撤销，哪些页面让 AI 改，由你决定。",
-      mediaSubject: "App 实机素材呈现新来源、更新的记忆、已更新的页面，以及等你审阅的页面。",
+    },
+    sharedBrain: {
+      title: "在一个工具存下，其他工具也能用。",
+      body: "Claude Code 存下一个决定。之后 Codex 找到它、写进页面，并附上来源。规则和技能也保持同步。哪些页面自己留着、哪些给团队，由你决定。",
+      alt: "Wenlan 打开一页上市计划。左侧有“私人”和 Fern 团队的切换、页面、规则、技能和最近的页面。免费试用 30 天那一行有来源卡片，标示来源已核对。下方 Claude Code 存下这个决定，之后 Codex 把它写进页面并附上来源。",
+      caption: "示范数据",
     },
     rulesSync: {
       title: "规则改一次，其他 AI 工具都会收到。",
       body: "在 Claude Code 加一条规则，Wenlan 会把它写进 Codex、Cursor 和 Gemini CLI 读取的规则文件。新的文字技能也一样。点一下就能撤销。",
       link: "规则和技能怎么同步",
       alt: "Wenlan 的规则页：4 个工具在用这些规则；Claude Code 添加了规则“List risks first in code reviews.”，Wenlan 已同步到 Codex、Cursor 和 Gemini CLI，旁边有“撤销”和“保留”。",
-      caption: "Wenlan 0.24.1 · 示范数据",
+      caption: "示范数据",
     },
     team: {
       title: "也能和团队共用。",
@@ -172,11 +165,6 @@ export const storyCopyByLocale = {
     graph: {
       title: "页面、记忆和出处，彼此相连。",
       body: "看看你的 AI 工具保存和写下的内容，是怎么连在一起的。",
-      mediaSubject: "可探索的示范图谱，呈现页面、记忆与主题之间怎么相连。",
-    },
-    media: {
-      placeholder: "实机画面待补",
-      labels: { wiki: "页面与出处", updates: "页面修订", ai: "AI 从 Wenlan 查资料做事", graph: "页面链接与出处" },
     },
     moreFeatures: "查看完整功能",
     moreTechnical: "检索评测与测试范围",

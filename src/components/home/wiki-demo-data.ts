@@ -18,7 +18,7 @@ export const demoCopy = {
     sampleLibrary: "Sample library",
     hint: "Hover to preview, click to read.",
     touchHint: "Tap a reference to read.",
-    info: "Info", sources: "Sources", related: "Linked pages", tags: "Tags", all: "All sources", back: "Back", close: "Close reader", open: "Click the reference to read", filter: "Click the tag to filter sources", original: "Open original source", usedIn: "Used in this page", recorded: "App screenshots", kind: { topic: "Topic", page: "Page", memory: "Memory", file: "File", url: "URL", obsidian: "Obsidian", tag: "Tag" },
+    info: "Info", sources: "Sources", related: "Linked pages", tags: "Tags", all: "All sources", back: "Back", close: "Close reader", open: "Click the reference to read", filter: "Click the tag to filter sources", original: "Open original source", usedIn: "Used in this page", kind: { topic: "Topic", page: "Page", memory: "Memory", file: "File", url: "URL", obsidian: "Obsidian", tag: "Tag" },
     dates: "Dates", ios: "iOS · October 20, unchanged.", android: "Android · November 3, tentative. Release only after the next stability test passes.",
     reason: "Why the plan changed", beforeReport: "In ", afterReport: ", Android recorded 31 crashes in 1,000 test sessions (3.1%), above the release gate of 1%. iOS passed.",
     beforeDecision: "The team's saved ", afterDecision: " keeps iOS on schedule and postpones Android. The linked ", afterPage: " explains the decision.",
@@ -31,7 +31,7 @@ export const demoCopy = {
   "zh-TW": {
     sampleLibrary: "示範內容",
     hint: "滑過預覽，點擊閱讀。", touchHint: "點擊引用即可閱讀。",
-    info: "資訊", sources: "來源", related: "連結到的頁面", tags: "標籤", all: "全部來源", back: "返回", close: "關閉閱讀面板", open: "點擊引用以閱讀全文", filter: "點擊標籤以篩選來源", original: "開啟原始來源", usedIn: "出現在這個頁面", recorded: "查看實機畫面", kind: { topic: "主題", page: "頁面", memory: "記憶", file: "檔案", url: "網址", obsidian: "Obsidian", tag: "標籤" },
+    info: "資訊", sources: "來源", related: "連結到的頁面", tags: "標籤", all: "全部來源", back: "返回", close: "關閉閱讀面板", open: "點擊引用以閱讀全文", filter: "點擊標籤以篩選來源", original: "開啟原始來源", usedIn: "出現在這個頁面", kind: { topic: "主題", page: "頁面", memory: "記憶", file: "檔案", url: "網址", obsidian: "Obsidian", tag: "標籤" },
     dates: "日期", ios: "iOS：10 月 20 日（不變）。", android: "Android：暫定 11 月 3 日，須通過下一次穩定性測試才發佈。",
     reason: "變更原因", beforeReport: "在", afterReport: "中，Android 在 1,000 次測試工作階段閃退 31 次（3.1%），未達低於 1% 的發佈門檻；iOS 通過。",
     beforeDecision: "依照發佈小組保存的", afterDecision: "，iOS 維持原定時程、Android 延後。詳見", afterPage: "。",
@@ -41,7 +41,7 @@ export const demoCopy = {
   "zh-CN": {
     sampleLibrary: "示范内容",
     hint: "悬停预览，点击阅读。", touchHint: "点击引用即可阅读。",
-    info: "信息", sources: "来源", related: "链接到的页面", tags: "标签", all: "全部来源", back: "返回", close: "关闭阅读面板", open: "点击引用以阅读全文", filter: "点击标签以筛选来源", original: "打开原始来源", usedIn: "出现在这个页面", recorded: "查看实机画面", kind: { topic: "主题", page: "页面", memory: "记忆", file: "文件", url: "网址", obsidian: "Obsidian", tag: "标签" },
+    info: "信息", sources: "来源", related: "链接到的页面", tags: "标签", all: "全部来源", back: "返回", close: "关闭阅读面板", open: "点击引用以阅读全文", filter: "点击标签以筛选来源", original: "打开原始来源", usedIn: "出现在这个页面", kind: { topic: "主题", page: "页面", memory: "记忆", file: "文件", url: "网址", obsidian: "Obsidian", tag: "标签" },
     dates: "日期", ios: "iOS：10 月 20 日（不变）。", android: "Android：暂定 11 月 3 日，须通过下一次稳定性测试才发布。",
     reason: "变更原因", beforeReport: "在", afterReport: "中，Android 在 1,000 次测试会话中崩溃 31 次（3.1%），未达低于 1% 的发布门槛；iOS 通过。",
     beforeDecision: "按照发布小组保存的", afterDecision: "，iOS 维持原定时间、Android 延后。详见", afterPage: "。",

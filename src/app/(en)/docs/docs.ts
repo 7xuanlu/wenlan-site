@@ -2264,7 +2264,7 @@ export const docPages: DocPage[] = [
         heading: "Inspect connections in the graph",
         aliases: ["quick-answer-what-an-ai-agent-knowledge-graph-adds"],
         body: [
-          "In the desktop sidebar, open Graph. Use Filter nodes to find a person or project, then select a node. The inspector shows its Connections; select a connection or Open details to investigate further. Check the source material before relying on a relationship.",
+          "Open Pages from the left sidebar, then select Graph. Use Filter nodes to find a person or project, then select a node. The inspector shows its Connections; select a connection or Open details to investigate further. Check the source material before relying on a relationship.",
           "For a fictional example, imagine the graph links Maya to the Harbor project. Selecting Maya lets you inspect that connection and follow it to the related item. The relationship is a lead to verify, not proof that Maya currently owns the project.",
         ],
       },

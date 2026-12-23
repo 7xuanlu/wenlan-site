@@ -9,7 +9,7 @@ import {
 import type { WenlanRelease } from "@/lib/release-manifest";
 import { ProductMedia, StoryIntro, CiteCheck, KnowledgeUpdates, KnowledgeConnections } from "@/components/home/home-story";
 import { storyCopyByLocale } from "@/components/home/home-story-copy";
-import { AlreadyUse, RulesSync, TeamSharing } from "@/components/home/shared-brain-sections";
+import { AlreadyUse, RulesSync, SharedBrain, TeamSharing } from "@/components/home/shared-brain-sections";
 import { HeroScenarios } from "@/components/home/hero-scenarios";
 import { BentoSection } from "@/components/home/bento";
 import { HomeMotion } from "@/components/home/home-motion";
@@ -159,6 +159,8 @@ export function HomePage({ locale, release }: { locale: Locale; release?: Wenlan
           </section>
         </div>
       </section>
+
+      <SharedBrain locale={locale} />
 
       <RulesSync locale={locale} />
 

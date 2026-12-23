@@ -21,7 +21,9 @@ function SectionHead({ id, title, body, locale, link }: {
       <h2 id={id} className={`max-w-xl ${homeSectionTitleClass}`}>
         {locale === "en" ? title.split(/(?<=\.) /).map((sentence, index) => (
           <span key={sentence} className="sm:block">{index > 0 ? " " : null}{sentence}</span>
-        )) : <HomeReadableText>{title}</HomeReadableText>}
+        )) : title.split(/(?<=，)/u).map((phrase) => (
+          <span key={phrase} className="inline-block"><HomeReadableText>{phrase}</HomeReadableText></span>
+        ))}
       </h2>
       <div>
         <p className="max-w-[42ch] text-base leading-7 text-pretty text-[var(--o-text-secondary)]">{body}</p>
@@ -35,7 +37,32 @@ function SectionHead({ id, title, body, locale, link }: {
   );
 }
 
-// Real captures of Wenlan 0.24.1 on sample data. Phones get the app's own narrow
+// The README's picture, so both tell the same story. Phones get its two terminals
+// and the cited line stacked, because the full picture is unreadable at that width.
+export function SharedBrain({ locale }: { readonly locale: Locale }) {
+  const copy = storyCopyByLocale[locale].sharedBrain;
+  const wide = `/images/home/shared-brain/${locale}.webp`;
+  const narrow = `/images/home/shared-brain/${locale}-narrow.webp`;
+
+  return (
+    <section id="shared-brain" aria-labelledby="shared-brain-heading" className="scroll-mt-24 px-6 pt-8 pb-12 sm:pt-12 sm:pb-20">
+      <div className="mx-auto max-w-6xl min-w-0">
+        <SectionHead id="shared-brain-heading" title={copy.title} body={copy.body} locale={locale} />
+        <div className="mt-8">
+          <EvidenceImage src={wide} width={2240} height={1712} locale={locale} alt={copy.alt} caption={copy.caption}
+            showCaption={false} showExpandAction={false} mobileZoomWidth={1120} detailZoomWidth={1680}
+            preview={<>
+              <Image src={narrow} width={1160} height={1480} alt={copy.alt} loading="lazy" sizes="calc(100vw - 48px)" className="block h-auto w-full rounded-xl sm:hidden" />
+              <Image src={wide} width={2240} height={1712} alt={copy.alt} loading="lazy" sizes="(max-width: 1199px) calc(100vw - 48px), 1152px" className="hidden h-auto w-full rounded-xl sm:block" />
+            </>} />
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-[var(--o-text-secondary)]">{copy.caption}</p>
+      </div>
+    </section>
+  );
+}
+
+// Real captures on sample data. Phones get the app's own narrow
 // layout, so the shared-rule line stays readable without zooming.
 export function RulesSync({ locale }: { readonly locale: Locale }) {
   const copy = storyCopyByLocale[locale].rulesSync;
