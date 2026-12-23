@@ -5,9 +5,9 @@ import { nativeDemoIconPaths } from "./native-demo-icon-paths";
 
 export type DemoDestination = "note" | "search" | "activity" | "pages" | "rules" | "skills" | "spaces" | "graph";
 export const shellCopy = {
-  en: { navigation: "Navigation", note: "Pages", search: "Search", activity: "Activity", pages: "Pages", rules: "Rules", skills: "Skills", recent: "Recent", spaces: "Spaces", allSpaces: "All Spaces", settings: "Settings", graph: "Graph", memories: "Memories", topics: "Topics", query: "Search pages, memories, sources…", none: "No matching content", back: "Back to page" },
-  "zh-TW": { navigation: "導覽", note: "頁面", search: "搜尋", activity: "活動", pages: "頁面", rules: "規則", skills: "技能", recent: "最近", spaces: "空間", allSpaces: "所有空間", settings: "設定", graph: "圖譜", memories: "記憶", topics: "主題", query: "搜尋頁面、記憶、來源…", none: "沒有符合的內容", back: "返回頁面" },
-  "zh-CN": { navigation: "导航", note: "页面", search: "搜索", activity: "活动", pages: "页面", rules: "规则", skills: "技能", recent: "最近", spaces: "空间", allSpaces: "所有空间", settings: "设置", graph: "图谱", memories: "记忆", topics: "主题", query: "搜索页面、记忆、来源…", none: "没有匹配的内容", back: "返回页面" },
+  en: { navigation: "Navigation", note: "Pages", search: "Search", activity: "Activity", pages: "Pages", rules: "Rules", skills: "Skills", recent: "Recent", spaces: "Spaces", allSpaces: "All Spaces", settings: "Settings", graph: "Graph", memories: "Memories", topics: "Topics", query: "Search pages, memories, sources…", none: "No matching content", back: "Back" },
+  "zh-TW": { navigation: "導覽", note: "頁面", search: "搜尋", activity: "活動", pages: "頁面", rules: "規則", skills: "技能", recent: "最近", spaces: "空間", allSpaces: "所有空間", settings: "設定", graph: "圖譜", memories: "記憶", topics: "主題", query: "搜尋頁面、記憶、來源…", none: "沒有符合的內容", back: "返回" },
+  "zh-CN": { navigation: "导航", note: "页面", search: "搜索", activity: "活动", pages: "页面", rules: "规则", skills: "技能", recent: "最近", spaces: "空间", allSpaces: "所有空间", settings: "设置", graph: "图谱", memories: "记忆", topics: "主题", query: "搜索页面、记忆、来源…", none: "没有匹配的内容", back: "返回" },
 } as const;
 
 export function ShellIcon({ name }: { name: "wiki" | "search" | "graph" | "sources" | "memories" | "topics" | "back" }) {
@@ -50,16 +50,16 @@ export function DemoSidebar({ locale, active, activeNoteId, activeSpaceId, recen
 }) {
   const copy = shellCopy[locale];
   return <nav data-demo-sidebar aria-label={copy.navigation} className="wiki-demo-sidebar">
-    {sections.map(([name, icon]) => <button key={name} type="button" data-demo-nav={name} aria-label={copy[name]} title={copy[name]} aria-current={active === name ? "page" : undefined} onClick={() => onNavigate(name)} className="wiki-demo-sidebar-row"><NativeRailIcon name={icon} size={18} /><span>{copy[name]}</span></button>)}
+    {sections.map(([name, icon]) => <button key={name} type="button" data-demo-nav={name} aria-label={copy[name]} title={copy[name]} aria-current={active === name || (name === "pages" && active === "graph") ? "page" : undefined} onClick={() => onNavigate(name)} className="wiki-demo-sidebar-row"><NativeRailIcon name={icon} size={18} /><span>{copy[name]}</span></button>)}
     <section aria-label={copy.recent}>
       <p aria-hidden="true">{copy.recent}</p>
       {recent.map((note) => <button key={note.id} type="button" data-demo-note={note.id} aria-current={active === "note" && activeNoteId === note.id ? "page" : undefined} onClick={() => onOpenNote(note.id)} className="wiki-demo-sidebar-row"><span>{note.title}</span></button>)}
     </section>
-    <section aria-label={copy.spaces}>
+    <section data-demo-spaces aria-label={copy.spaces}>
       <p aria-hidden="true">{copy.spaces}</p>
-      {spaces.map((space) => <button key={space.id} type="button" data-demo-sidebar-space={space.id} aria-current={active === "spaces" && activeSpaceId === space.id ? "page" : undefined} onClick={() => onOpenSpace(space.id)} className="wiki-demo-sidebar-row"><NativeRailIcon name="spaces" size={18} /><span>{space.title}</span></button>)}
-      <button type="button" data-demo-nav="spaces" aria-current={active === "spaces" && !activeSpaceId ? "page" : undefined} onClick={() => onNavigate("spaces")} className="wiki-demo-sidebar-row"><span>{copy.allSpaces}</span></button>
+      {spaces.map((space) => <button key={space.id} type="button" data-demo-sidebar-space={space.id} title={space.title} aria-current={active === "spaces" && activeSpaceId === space.id ? "page" : undefined} onClick={() => onOpenSpace(space.id)} className="wiki-demo-sidebar-row"><NativeRailIcon name="spaces" size={18} /><span>{space.title}</span></button>)}
+      <button type="button" data-demo-nav="spaces" title={copy.allSpaces} aria-label={copy.allSpaces} aria-current={active === "spaces" && !activeSpaceId ? "page" : undefined} onClick={() => onNavigate("spaces")} className="wiki-demo-sidebar-row"><span>{copy.allSpaces}</span><span aria-hidden="true" className="wiki-demo-sidebar-more">…</span></button>
     </section>
-    <span className="wiki-demo-sidebar-row wiki-demo-sidebar-settings"><NativeRailIcon name="settings" size={18} /><span>{copy.settings}</span></span>
+    <span title={copy.settings} className="wiki-demo-sidebar-row wiki-demo-sidebar-settings"><NativeRailIcon name="settings" size={18} /><span>{copy.settings}</span></span>
   </nav>;
 }

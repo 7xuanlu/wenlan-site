@@ -48,6 +48,8 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
   const activeNote = notes.find((note) => note.id === pageTrail.at(-1))!;
   // The App lists the last three pages opened; the sample starts with its first three.
   const recentNotes = [...new Set([...[...pageTrail].reverse(), ...notes.map((note) => note.id)])].slice(0, 3).map((id) => notes.find((note) => note.id === id)!);
+  // The list a page was opened from, so Back returns there.
+  const [openedFrom, setOpenedFrom] = useState<{ destination: DemoDestination; spaceId: string | null; trail: string[] } | null>(null);
   const [opened, setOpened] = useState<string[]>([]);
   const [tag, setTag] = useState<string | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
@@ -55,6 +57,8 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
+  const moved = useRef(false);
   const mobileScroll = useRef(0);
   const readerHeading = useRef<HTMLHeadingElement>(null);
   const originRef = useRef<HTMLElement | null>(null);
@@ -96,10 +100,12 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
     const above = window.innerHeight - rect.bottom < 270 && rect.top > 270;
     setPreview({ resource, anchor, width, left: Math.max(12, Math.min(rect.left, window.innerWidth - width - 12)), top: above ? rect.top - 8 : rect.bottom + 8, above });
   };
-  const selectNote = (id: string, remember = true) => {
+  const selectNote = (id: string) => {
+    moved.current = true;
+    setOpenedFrom(destination === "note" ? null : { destination, spaceId, trail: pageTrail });
     dismiss(); setOpened([]); setTag(null); setAllSources(false); setDestination("note"); setQuery("");
     keyboardPreview.current = false;
-    if (remember) setPageTrail((trail) => trail.at(-1) === id ? trail : [...trail, id]);
+    setPageTrail((trail) => trail.at(-1) === id ? trail : [...trail, id]);
   };
   const openResource = (resource: DemoResource, anchor?: HTMLElement) => {
     if (destination === "note" && resource.kind === "page" && notes.some((note) => note.id === resource.id)) { selectNote(resource.id); return; }
@@ -133,6 +139,10 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (contentRef.current) contentRef.current.scrollTop = 0;
     mobileScroll.current = 0;
+    // The pressed control can disappear with its screen; keep keyboard focus in the demo.
+    const focused = document.activeElement;
+    if (moved.current && (!focused || focused === document.body || focused.matches(":disabled"))) articleRef.current?.focus({ preventScroll: true });
+    moved.current = false;
   }, [activeNote.id, destination, spaceId]);
   useEffect(() => {
     const content = contentRef.current;
@@ -198,8 +208,14 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
       }
     });
   };
-  const navigate = (next: DemoDestination) => { dismiss(); setOpened([]); setDestination(next); setSpaceId(null); setQuery(""); };
-  const goBack = () => { if (current) back(); else if (destination === "spaces" && spaceId) setSpaceId(null); else if (destination !== "note") navigate("note"); else if (pageTrail.length > 1) { selectNote(pageTrail[pageTrail.length - 2], false); setPageTrail((trail) => trail.slice(0, -1)); } };
+  const navigate = (next: DemoDestination, space: string | null = null) => { moved.current = true; dismiss(); setOpened([]); setDestination(next); setSpaceId(space); setQuery(""); };
+  const goBack = () => {
+    if (current) back();
+    else if (destination === "spaces" && spaceId) navigate("spaces");
+    else if (destination !== "note") navigate("note");
+    else if (openedFrom) { navigate(openedFrom.destination, openedFrom.spaceId); setPageTrail(openedFrom.trail); setOpenedFrom(null); }
+    else if (pageTrail.length > 1) { moved.current = true; dismiss(); setTag(null); setAllSources(false); setPageTrail((trail) => trail.slice(0, -1)); }
+  };
   const hasInspector = Boolean(current) || destination === "note" || destination === "graph";
   const collection = resources.filter((resource) => !query || `${resource.title} ${resource.body}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
 
@@ -212,17 +228,20 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
     <div className="wiki-demo-shell" data-has-reader={Boolean(current)} data-destination={destination} data-has-inspector={hasInspector}>
       <header className="wiki-demo-header">
         <span aria-hidden="true" className="hidden shrink-0 gap-1.5 sm:flex"><span className="size-2.5 rounded-full bg-[#d7d7d9]" /><span className="size-2.5 rounded-full bg-[#d7d7d9]" /><span className="size-2.5 rounded-full bg-[#d7d7d9]" /></span>
-        <button type="button" aria-label={shell.back} disabled={!current && destination === "note" && pageTrail.length === 1} onClick={goBack} className={`${focusClass} grid size-8 shrink-0 place-items-center rounded text-[#586174] hover:bg-[#f0f0f3] disabled:opacity-35`}><ShellIcon name="back" /></button>
+        <button type="button" aria-label={shell.back} disabled={!current && destination === "note" && !openedFrom && pageTrail.length === 1} onClick={goBack} className={`${focusClass} grid size-8 shrink-0 place-items-center rounded text-[#586174] hover:bg-[#f0f0f3] disabled:opacity-35`}><ShellIcon name="back" /></button>
         <span className="min-w-0 self-stretch rounded-t-lg bg-white px-3 pt-4 text-xs font-medium"><span className="block truncate">{destination === "note" ? title : selectedSpace?.title ?? shell[destination]}</span></span>
       </header>
       <DemoSidebar locale={locale} active={destination} activeNoteId={activeNote.id} activeSpaceId={spaceId} recent={recentNotes} spaces={spaces}
-        onNavigate={navigate} onOpenNote={selectNote} onOpenSpace={(id) => { navigate("spaces"); setSpaceId(id); }} />
+        onNavigate={navigate} onOpenNote={selectNote} onOpenSpace={(id) => navigate("spaces", id)} />
       <div ref={contentRef} className="contents">
-        <article key={`${activeNote.id}:${destination}:${spaceId ?? "all"}`} data-active-note={activeNote.id} aria-label={destination === "note" ? title : shell[destination]} className="wiki-demo-document px-4 py-8 text-[14px] leading-[1.85] sm:px-8 sm:py-12 lg:px-8">
+        <article ref={articleRef} tabIndex={-1} key={`${activeNote.id}:${destination}:${spaceId ?? "all"}`} data-active-note={activeNote.id} aria-label={destination === "note" ? title : shell[destination]} className="wiki-demo-document outline-none px-4 py-8 text-[14px] leading-[1.85] sm:px-8 sm:py-12 lg:px-8">
         {destination !== "note" ? <div data-demo-collection={destination}>
-          {!(destination === "spaces" && selectedSpace) && <h3 className="mb-7 font-serif text-[27px] font-semibold">{shell[destination]}</h3>}
+          {!(destination === "spaces" && selectedSpace) && <div className="mb-7 flex items-center justify-between gap-4">
+            <h3 className="font-serif text-[27px] font-semibold">{shell[destination]}</h3>
+            {destination === "pages" && <button type="button" data-demo-open-graph onClick={() => navigate("graph")} className={`${focusClass} flex min-h-9 cursor-pointer items-center gap-1.5 rounded px-2 text-[13px] text-[#586174] hover:bg-[#f1f1f3]`}><NativeRailIcon name="graph" size={16} />{shell.graph}</button>}
+          </div>}
           {destination === "search" && <input data-demo-search autoFocus type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={shell.query} aria-label={shell.search} className="mb-5 w-full rounded-md border border-[#e3e7ee] bg-white px-3 py-2 text-sm outline-offset-2 focus:outline-[#5e58c8]" />}
-          {destination === "spaces" ? <WikiDemoSpaces locale={locale} spaces={spaces} selected={selectedSpace} onSelect={setSpaceId} onOpenNote={selectNote} />
+          {destination === "spaces" ? <WikiDemoSpaces locale={locale} spaces={spaces} selected={selectedSpace} onSelect={(id) => navigate("spaces", id)} onOpenNote={selectNote} />
             : destination === "pages" ? <div className="space-y-6" data-demo-pages>
               {groups.map((group) => <section key={group.id}>
                 <h4 className="mb-1 text-xs font-semibold text-[#586174]">{group.title}</h4>
