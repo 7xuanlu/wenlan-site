@@ -75,7 +75,7 @@ export const enContent = {
         eyebrow: "Download",
         title: "Download Wenlan for your system.",
         description:
-          "Wenlan v0.20.2 ships desktop apps for Windows x64, macOS Apple silicon, and Linux x64, plus headless runtime builds for Windows, macOS, and Linux.",
+          "Wenlan v0.24.1 ships desktop apps for Windows x64, macOS Apple silicon, and Linux x64, plus headless runtime builds for Windows, macOS, and Linux.",
         stableLabel: "Stable",
         releaseNotesLabel: "Release notes",
         packageIncludesLabel: "CLI · daemon · MCP connector",
@@ -1054,7 +1054,7 @@ export const enContent = {
           title: "Built by Qi-Xuan Lu",
           paragraphs: [
             "Wenlan is built and maintained by Qi-Xuan Lu (GitHub @7xuanlu). Background in AI infrastructure, knowledge graphs, and local-first systems.",
-            "Wenlan is built for small teams where engineers work with non-engineers. The engineer connects the AI tools. Teammates open it to read and edit. Individuals are welcome too.",
+            "Wenlan is built for small teams where engineers work with non-engineers. The engineer connects the AI tools. Teammates read what the team shares and suggest changes. Individuals are welcome too.",
             "Project channels: GitHub Issues for bugs and feature requests, SECURITY.md for vulnerabilities, and the Wenlan release notes for changes.",
           ],
         },
@@ -1063,7 +1063,7 @@ export const enContent = {
           number: "03",
           title: "Current status",
           paragraphs: [
-            "Wenlan {release} includes a notarized macOS Apple Silicon DMG, a Windows x64 desktop installer, and headless runtime packages for macOS, Linux (x86_64 and aarch64; glibc), and Windows (x86_64). The daemon, CLI, MCP server, Claude Code plugin, and Codex plugin use Apache-2.0. The desktop app crate uses AGPL-3.0-only.",
+            "Wenlan {release} includes a notarized macOS Apple Silicon DMG, a Windows x64 desktop installer, a Linux x64 AppImage and .deb, and headless runtime packages for macOS, Linux (x86_64 and aarch64; glibc), and Windows (x86_64). The daemon, CLI, MCP server, Claude Code plugin, and Codex plugin use Apache-2.0. The desktop app crate uses AGPL-3.0-only.",
           ],
         },
       ],
@@ -1298,6 +1298,15 @@ export const enContent = {
                   "Memories hold individual findings. Wiki pages connect them. A Brief helps your next AI conversation pick up the work.",
                 meta: "Qi-Xuan Lu · Updated Oct 26, 2026 · 3 min read",
               },
+              {
+                id: "rules-and-skills",
+                href: "/docs/rules-and-skills",
+                label: "Rules and skills",
+                title: "Keep Rules and Skills in Sync",
+                description:
+                  "Change a rule or add a skill in one AI tool, and Wenlan brings it to the others. See what spreads by itself, what asks first, and how to undo it.",
+                meta: "Qi-Xuan Lu · Updated Dec 23, 2026 · 4 min read",
+              },
             ],
           },
           {
@@ -1341,7 +1350,7 @@ export const enContent = {
                 title: "Commands and Tools",
                 description:
                   "The essential Claude Code and Codex plugin commands, CLI commands, and MCP tools for running Wenlan day to day.",
-                meta: "Qi-Xuan Lu · Updated Jun 24, 2026 · 5 min read",
+                meta: "Qi-Xuan Lu · Updated Dec 23, 2026 · 5 min read",
               },
               {
                 id: "claude-code-plugin",
@@ -1359,7 +1368,7 @@ export const enContent = {
                 title: "Wenlan CLI Commands and Service Management",
                 description:
                   "Use the Wenlan CLI for setup, daemon status, doctor diagnostics, background service management, memory search, and MCP client wiring.",
-                meta: "Qi-Xuan Lu · Updated Jul 10, 2026 · 5 min read",
+                meta: "Qi-Xuan Lu · Updated Dec 23, 2026 · 5 min read",
               },
               {
                 id: "updates-and-uninstall",
@@ -1377,7 +1386,7 @@ export const enContent = {
                 title: "Upgrade Notes",
                 description:
                   "Read the practical upgrade path for Wenlan releases: what to rerun, what to verify, and what changed in the current public runtime shape.",
-                meta: "Qi-Xuan Lu · Updated Oct 27, 2026 · 2 min read",
+                meta: "Qi-Xuan Lu · Updated Dec 23, 2026 · 2 min read",
               },
               {
                 id: "packages-and-registries",
@@ -1395,7 +1404,7 @@ export const enContent = {
                 title: "Platform Support",
                 description:
                   "Understand how Wenlan runs on macOS, Linux, and Windows: service managers, local data paths, model backends, and Docker/VM caveats.",
-                meta: "Qi-Xuan Lu · Updated Oct 27, 2026 · 5 min read",
+                meta: "Qi-Xuan Lu · Updated Dec 23, 2026 · 5 min read",
               },
               {
                 id: "http-api",
@@ -1432,6 +1441,15 @@ export const enContent = {
                 description:
                   "Separate work, personal, client, and project memory, and understand how Wenlan resolves the active space.",
                 meta: "Qi-Xuan Lu · Updated Oct 27, 2026 · 6 min read",
+              },
+              {
+                id: "teams",
+                href: "/docs/teams",
+                label: "Teams",
+                title: "Share Wenlan with a Team",
+                description:
+                  "Run one Wenlan for your team, choose the pages, rules, and skills to share, and let teammates read them in Wenlan or their own AI tools.",
+                meta: "Qi-Xuan Lu · Updated Dec 23, 2026 · 4 min read",
               },
               {
                 id: "knowledge-graph",
@@ -1494,7 +1512,7 @@ export const enContent = {
                 title: "Experimental Flags",
                 description:
                   "Look up selected experimental switches in the released runtime and use them with isolated data.",
-                meta: "Qi-Xuan Lu · Updated Oct 27, 2026 · 2 min read",
+                meta: "Qi-Xuan Lu · Updated Dec 23, 2026 · 2 min read",
               },
               {
                 id: "data-and-privacy",
@@ -1610,7 +1628,7 @@ export const enContent = {
                 title: "Use the Wenlan Desktop App",
                 description:
                   "Add material, find and edit pages, inspect sources, review updates, and connect AI tools in the Wenlan desktop app.",
-                meta: "Qi-Xuan Lu · Updated Oct 27, 2026 · 3 min read",
+                meta: "Qi-Xuan Lu · Updated Dec 23, 2026 · 3 min read",
               },
               {
                 id: "changelog",
@@ -1619,7 +1637,7 @@ export const enContent = {
                 title: "Wenlan Changelog and Releases",
                 description:
                   "See the current Wenlan release, shipped changes, recent milestones, and how to distinguish tagged releases from unreleased main work.",
-                meta: "Qi-Xuan Lu · Updated Oct 27, 2026 · 5 min read",
+                meta: "Qi-Xuan Lu · Updated Dec 23, 2026 · 5 min read",
               },
               {
                 id: "releases-and-versioning",
@@ -1739,25 +1757,25 @@ export const enContent = {
           number: "01",
           title: "Install and open Wenlan",
           paragraphs: [
-            "Download the desktop app for macOS Apple silicon or Windows x64, then follow its setup guide. Your pages and sources stay in your local Wenlan library.",
+            "Download the desktop app for macOS Apple silicon, Windows x64, or Linux x64, then follow its setup guide. Your pages and sources stay in your local Wenlan library.",
             "A new library opens on a getting-started checklist. Pick how you want to start, then follow the steps: write a page, connect an AI tool, bring in sources, and ask your AI about what you saved.",
             "Steep turns sources into pages. On demand, the default, your connected AI tool does it as you work, with no model to set up. For Automatic, choose a local model or configure a cloud provider in Settings. Cloud processing sends the relevant content to that provider."
           ],
           commands: [
-            "# macOS Apple silicon\nnpx -y wenlan setup",
-            "# Linux x64 or ARM64\ncurl -fsSL https://raw.githubusercontent.com/wenlan-app/wenlan/main/install.sh | bash\nwenlan setup --basic\nwenlan background on\nwenlan status",
-            "# Windows x64, after extracting the ZIP and adding it to PATH\nwenlan setup --basic\nwenlan background on\nwenlan status"
+            "# macOS Apple silicon, Linux, or Windows x64, with Node.js\nnpx -y wenlan setup",
+            "# Linux x64 or ARM64, without Node.js\ncurl -fsSL https://raw.githubusercontent.com/wenlan-app/wenlan/main/install.sh | bash\nwenlan setup --basic\nwenlan background on\nwenlan status",
+            "# Windows x64 without Node.js, after extracting the ZIP and adding it to PATH\nwenlan setup --basic\nwenlan background on\nwenlan status"
           ],
           ctas: [
             {
               id: "windows-download",
-              href: "https://github.com/wenlan-app/wenlan/releases/download/v0.20.2/wenlan-windows-x64.zip",
+              href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.1/wenlan-windows-x64.zip",
               label: "Download Windows x64"
             },
             {
               id: "all-downloads",
-              href: "https://github.com/wenlan-app/wenlan/releases/tag/v0.20.2",
-              label: "All v0.20.2 downloads"
+              href: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.1",
+              label: "All v0.24.1 downloads"
             }
           ]
         },
@@ -1932,7 +1950,7 @@ export const enContent = {
     content: {
       ariaLabel: "Site footer",
       brand: "Wenlan",
-      tagline: "A living personal wiki. AI organizes. You stay in control.",
+      tagline: "Free and open source. Runs on your computer.",
       groups: [
         {
           id: "product",

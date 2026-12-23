@@ -70,8 +70,8 @@ LME_S                             CE-reranked, deep N=90        87.7%     0.815 
 
 const serviceCommands = `wenlan status
 wenlan doctor
-wenlan background on
-wenlan background off`;
+wenlan start
+wenlan stop`;
 
 const packageSurfaceMap = `wenlan              Claude Code plugin package and setup entrypoint
 plugin-codex/       Codex plugin source and local marketplace
@@ -125,6 +125,25 @@ const pluginCommandRenames = `/wenlan:setup   ->  /wenlan  (or /wenlan setup to 
 /forget         ->  /wenlan forget
 $wenlan:lint    ->  $wenlan lint  (Codex; same pattern for the others)`;
 
+const rulesSyncCommands = `npx -y wenlan setup
+# after you change a rules file:
+wenlan rules status --sync`;
+
+const undoCommands = `wenlan activity
+wenlan undo          # list what you can undo
+wenlan undo CODE     # undo one change`;
+
+const skillCommands = `wenlan skills list
+wenlan skills search "meeting notes"
+wenlan skills install OWNER/REPO/SKILL`;
+
+const teamStartCommands = `wenlan team start "Acme" --as "Qi"
+
+# or on a server
+docker run -d --name wenlan --restart unless-stopped -p 7879:7879 \\
+  -v wenlan-data:/data ghcr.io/wenlan-app/wenlan-server team https://wenlan.example.com
+docker logs wenlan   # prints the owner's invite link once`;
+
 const memoryTypeValues = `identity     durable facts about the user
 preference   habits, style choices, or user preferences
 decision     a choice made with rationale
@@ -144,7 +163,7 @@ correction/custom/recap  legacy compatibility; folds into fact`;
 const platformSupportBullets = [
   "macOS Apple Silicon - current prebuilt runtime, launchd user agent, and current desktop app target aarch64-apple-darwin.",
   "macOS Intel - no current prebuilt runtime in the release workflow; launchd code path exists, but treat it as source/dev-only; no current desktop app target.",
-  "Linux x86_64 - current prebuilt runtime and systemd user unit; no current desktop app target.",
+  "Linux x86_64 - current prebuilt runtime, systemd user unit, and a desktop app as an AppImage or .deb. It needs glibc 2.39 or newer, such as Ubuntu 24.04, Debian 13, or Fedora 40.",
   "Linux aarch64 glibc - current prebuilt runtime and systemd user unit; no current desktop app target.",
   "Windows x86_64 - current prebuilt runtime with bundled ONNX Runtime and Vulkan loader, plus a Task Scheduler ONLOGON task and a current desktop setup executable.",
 ];
@@ -694,6 +713,89 @@ export const docPages: DocPage[] = [
     nextSlug: "source-backed-pages"
   },
   {
+    slug: "rules-and-skills",
+    group: "After setup",
+    eyebrow: "Rules and skills",
+    title: "Keep Rules and Skills in Sync",
+    description:
+      "Change a rule or add a skill in one AI tool, and Wenlan brings it to the others. See what spreads by itself, what asks first, and how to undo it.",
+    metaTitle: "Sync Rules and Skills Across AI Tools | Docs",
+    metaDescription:
+      "Keep the same personal rules and skills in Claude Code, Codex, Cursor, and Gemini CLI: what Wenlan syncs by itself, what waits for your yes, and how to undo a change.",
+    keywords: [
+      "sync AI coding rules",
+      "sync CLAUDE.md and AGENTS.md",
+      "share skills across AI tools",
+      "Wenlan rules",
+      "Wenlan skills",
+    ],
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    author: DEFAULT_AUTHOR,
+    readingTime: "4 min read",
+    summary: [
+      "Add a simple rule in one tool, and Wenlan writes it into the rules files your other connected tools read.",
+      "Anything that needs a decision waits for your yes. Changes Wenlan makes for you come with an undo.",
+    ],
+    sections: [
+      {
+        heading: "Try it with one rule",
+        id: "try-one-rule",
+        body: [
+          "Run setup once. It connects the AI tools it finds and brings in the rules and skills they already have.",
+          "Then add a line such as \"- List risks first in code reviews.\" to the end of ~/.claude/CLAUDE.md. Wenlan picks it up on the next sync, or right away with the command below. The same line then appears in the rules files for Codex (~/.codex/AGENTS.md), Gemini CLI (~/.gemini/GEMINI.md), and Cursor (~/.cursor/rules/wenlan.mdc).",
+        ],
+        code: { label: "Set up, then sync now", code: rulesSyncCommands },
+      },
+      {
+        heading: "What spreads by itself, and what asks first",
+        id: "what-asks-first",
+        body: [
+          "Simple changes go to your other tools by themselves. Changes that could surprise you wait for your answer, in your AI tool, in the app, or with wenlan rules review.",
+        ],
+        bullets: [
+          "By itself: a plain list line added at the end of a rules file, and a new skill that is one text file.",
+          "Asks first: paragraphs, headings, code blocks, and lines you delete from a rules file.",
+          "Asks first: a skill that contains a key, a script, or extra files, so you can look inside before other tools get it.",
+          "When two tools hold different versions of a skill, the newest one goes to the tools that have it, and you can undo it. If a copy can run something, Wenlan asks first.",
+        ],
+      },
+      {
+        heading: "Undo a change",
+        id: "undo",
+        body: [
+          "A change Wenlan made for you shows on the Rules or Skills page with Undo beside it, and you can undo it for 14 days. In the terminal, wenlan activity shows what changed and which tool did it, and wenlan undo lists what you can still take back.",
+        ],
+        code: { label: "See and undo changes", code: undoCommands },
+      },
+      {
+        heading: "Skills",
+        id: "skills",
+        body: [
+          "Open Plugins, then Skills, to see every skill, which tools have it, and where it came from. You can also find a skill on skills.sh, read all of it with its safety checks, and install it for your tools.",
+        ],
+        code: { label: "Skills from the terminal", code: skillCommands },
+      },
+      {
+        heading: "Project rules stay in the project",
+        id: "project-rules",
+        body: [
+          "Wenlan reads a repository's AGENTS.md as the rules for that project. It does not copy them into your personal rules files, so one project's habits do not follow you into the next.",
+        ],
+      },
+      {
+        heading: "Turn it off or go back",
+        id: "turn-off",
+        body: [
+          "wenlan rules off stops syncing and leaves the files as they are. wenlan rules restore puts each tool's original setup back and keeps the rules you added since. If you changed one of your own rules in a tool's file, Restore leaves that file alone.",
+          "Written rules guide an AI tool, but it can still ignore them. Use repository or system permissions for anything that must be enforced.",
+        ],
+        code: { label: "Stop or restore", code: "wenlan rules off\nwenlan rules restore" },
+      },
+    ],
+    nextSlug: "teams",
+  },
+  {
     slug: "memory-types",
     group: "Reference",
     eyebrow: "Memory",
@@ -1094,7 +1196,7 @@ export const docPages: DocPage[] = [
       "capture handoff recall",
       "distill review",
     ],
-    updatedAt: "2026-10-23",
+    updatedAt: "2026-12-23",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
@@ -1113,6 +1215,7 @@ export const docPages: DocPage[] = [
           "/capture: save one durable memory with the reason it matters.",
           "/recall: search local memory for a specific topic.",
           "/handoff: close a session with decisions, lessons, gotchas, and next context.",
+          "/how-i-work: read your approved rules for this Space before choosing an approach.",
         ],
       },
       {
@@ -1124,11 +1227,12 @@ export const docPages: DocPage[] = [
           "/wenlan curate captures: walk unconfirmed captures; bare /wenlan curate only prints help.",
           "/wenlan curate revisions: walk pending revisions when /brief shows more than the top few.",
           "/wenlan steep: write pages from material no page uses yet, then bring out of date pages up to date, using your AI tool. This is how pages are made in On demand, the default steeping mode for new installs.",
-          "/wenlan distill: organize related memories into pages.",
+          "/wenlan distill: an earlier name that still works. It runs steep on the topic you give it.",
           "/wenlan pages: list recent pages or open a matching page in your editor.",
           "/wenlan lint: run the canonical read-only memory and page health report.",
-          "/wenlan wiki: read the repository, plan the pages a newcomer needs, and write the missing ones, each tied to the code lines it relies on. It writes new pages only; /wenlan steep keeps them current. It replaced /wenlan map in v0.20.0, with no alias.",
+          "/wenlan docs: read the repository, plan the pages a newcomer needs, and write the missing ones, each tied to the code lines it relies on. /wenlan steep keeps them current. The earlier name, /wenlan wiki, still works.",
           "/wenlan forget: delete a memory by ID when it should not remain in Wenlan.",
+          "/wenlan theme: design a custom look for the app, with its own colors, fonts, and images.",
         ],
       },
       {
@@ -1151,7 +1255,7 @@ export const docPages: DocPage[] = [
         heading: "How to choose",
         body: [
           "Start with /brief in Claude Code or context in another MCP client. Save durable knowledge with capture. Search history with recall. Close a serious session with /handoff.",
-          "Use /wenlan steep to turn new material into pages and bring out of date ones up to date. Use /wenlan wiki to write a wiki for the repository you are in. Use /wenlan lint, /wenlan curate, /wenlan distill, and /wenlan pages when memory needs diagnosis, maintenance, or a topic deserves a page.",
+          "Use /wenlan steep to turn new material into pages and bring out of date ones up to date. Use /wenlan docs to write pages about the repository you are in. Use /wenlan lint, /wenlan curate, and /wenlan pages when memory needs diagnosis or maintenance, or you want to open a page.",
         ],
       },
     ],
@@ -1266,7 +1370,7 @@ export const docPages: DocPage[] = [
       "wenlan service management",
       "wenlan connect",
     ],
-    updatedAt: "2026-10-23",
+    updatedAt: "2026-12-23",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
@@ -1316,6 +1420,22 @@ export const docPages: DocPage[] = [
         code: {
           label: "MCP setup",
           code: "~/.wenlan/bin/wenlan connect codex\n~/.wenlan/bin/wenlan connect cursor --dry-run",
+        },
+      },
+      {
+        heading: "See and undo changes",
+        id: "see-and-undo-changes",
+        body: [
+          "wenlan activity shows what changed and what your AI tools read, newest first. Add --days 7 for a week, or --kind rule for one kind. wenlan undo lists the changes you can still take back.",
+          "wenlan open starts Wenlan if it is off and opens it in your browser.",
+        ],
+        code: {
+          label: "Activity and undo",
+          code: undoCommands,
+        },
+        link: {
+          label: "Keep rules and skills in sync",
+          href: "/docs/rules-and-skills",
         },
       },
       {
@@ -1372,7 +1492,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.20.2/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.1/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1386,7 +1506,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.20.2/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.1/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1424,7 +1544,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read complete removal details",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.20.2/docs/PRIVACY.md#data-deletion",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.1/docs/PRIVACY.md#data-deletion",
         },
       },
       {
@@ -1458,7 +1578,7 @@ export const docPages: DocPage[] = [
       "Wenlan setup update",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-10-27",
+    updatedAt: "2026-12-23",
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
@@ -1508,6 +1628,20 @@ export const docPages: DocPage[] = [
         code: {
           label: "Old to new",
           code: "/wenlan map  ->  /wenlan wiki\n$wenlan map  ->  $wenlan wiki  (Codex)",
+        },
+      },
+      {
+        heading: "Changes from v0.22 to v0.24",
+        id: "changes-from-v0-22-to-v0-24",
+        body: [
+          "/wenlan wiki is now /wenlan docs ($wenlan docs in Codex). The earlier name still works.",
+          "Simple changes to personal rules and skills sync to your other AI tools by themselves. To stop that, run wenlan rules off.",
+          "In Codex, run wenlan setup again, then trust Wenlan's hook with /hooks.",
+          "From v0.24.0, update both the app and the wenlan command before you join a team.",
+        ],
+        link: {
+          label: "Keep rules and skills in sync",
+          href: "/docs/rules-and-skills",
         },
       },
     ],
@@ -1621,7 +1755,7 @@ export const docPages: DocPage[] = [
       "Wenlan service manager",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-10-27",
+    updatedAt: "2026-12-23",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
@@ -2012,6 +2146,88 @@ export const docPages: DocPage[] = [
           "Spaces are not separate user accounts, encryption boundaries, or permission systems. They are product-level context separation inside your local Wenlan store.",
           "For sensitive work, still treat the whole local machine and connected AI client as part of the privacy boundary.",
         ],
+      },
+    ],
+    nextSlug: "teams",
+  },
+  {
+    slug: "teams",
+    group: "Reference",
+    eyebrow: "Teams",
+    title: "Share Wenlan with a Team",
+    description:
+      "Run one Wenlan for your team, choose the pages, rules, and skills to share, and let teammates read them in Wenlan or their own AI tools.",
+    metaTitle: "Share Wenlan with a Team | Docs",
+    metaDescription:
+      "Start a Wenlan team on a computer you own or a small server, invite people with a link, share pages, rules, and skills, and review the changes they suggest.",
+    keywords: [
+      "Wenlan team",
+      "self-hosted team wiki for AI tools",
+      "share AI rules with a team",
+      "Wenlan team server",
+    ],
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    author: DEFAULT_AUTHOR,
+    readingTime: "4 min read",
+    summary: [
+      "One computer or small server hosts the team. Everyone else joins with an invite link.",
+      "You choose what to share. Teammates read it and suggest changes, and you decide what goes in.",
+    ],
+    sections: [
+      {
+        heading: "Start a team",
+        id: "start",
+        body: [
+          "Pick a computer that stays on. In the app, open Settings, then Team, and choose Start a team on this computer. The same step works from the terminal.",
+          "For a server nobody sits at, run the Docker image with the address people will use.",
+        ],
+        code: { label: "Start from the terminal, or with Docker", code: teamStartCommands },
+      },
+      {
+        heading: "Choose what to share",
+        id: "share",
+        body: [
+          "Nothing is shared until you share it. Wenlan shows you the page before it is published, so check its text for anything the team should not see.",
+          "Rules and skills are shared by the owner, on the computer that hosts the team.",
+        ],
+        bullets: [
+          "Pages: open one and choose Share, then With your team.",
+          "Rules: share a group of your own rules with everyone or with one team Space. They reach each teammate's AI tools on the next sync, about every 30 seconds, while rules sync is on.",
+          "Skills: share a text skill with everyone or with one team Space. A skill that contains a script or a key is refused, with the reason.",
+        ],
+      },
+      {
+        heading: "Invite people",
+        id: "invite",
+        body: [
+          "Each person gets their own link. Send it privately. They can join from the Wenlan app, or open the link in a browser to connect Claude Code, Codex, or Cursor without installing the app.",
+        ],
+        code: { label: "Invite one person", code: 'wenlan team invite "Amy"' },
+      },
+      {
+        heading: "Who can do what",
+        id: "roles",
+        body: [
+          "A teammate who joins with a link can read what you shared and suggest changes to the rules and skills.",
+        ],
+        bullets: [
+          "The owner or an admin decides on rules, and the owner decides on skills.",
+          "The owner and admins can lock a safety or permission rule, so Wenlan delivers it last. An AI tool can still ignore a written rule, so use real permissions for access.",
+          "Removing someone stops their key at once. Copies already on their computer stay there.",
+        ],
+      },
+      {
+        heading: "Good to know",
+        id: "limits",
+        body: [
+          "This is not live co-editing. Changes arrive within about 30 seconds.",
+          "The full guide covers https, sign-in, backups, and running the server.",
+        ],
+        link: {
+          label: "Read the team server guide",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.1/docs/team-server.md",
+        },
       },
     ],
     nextSlug: "knowledge-graph",
@@ -2532,36 +2748,36 @@ export const docPages: DocPage[] = [
       "Wenlan main branch experiments",
     ],
     publishedAt: "2026-07-09",
-    updatedAt: "2026-10-27",
+    updatedAt: "2026-12-23",
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
-      "These selected v0.20.2 switches are experimental and off by default.",
+      "These selected v0.24.1 switches are experimental.",
       "Test changes with isolated data and record the configuration; disabling a switch does not reverse earlier writes."
     ],
     sections: [
       {
         heading: "Status first",
         body: [
-          "The switches below are present in released v0.20.2 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
+          "The switches below are present in released v0.24.1 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
         ],
         link: {
           label: "Read the graph gate source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.20.2/crates/wenlan-core/src/db.rs#L2796",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.1/crates/wenlan-core/src/db.rs#L3310",
         },
       },
       {
         heading: "Retrieval and context flags",
         body: [
-          "These selected v0.20.2 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
+          "These selected v0.24.1 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
         ],
         bullets: [
           "WENLAN_ENABLE_GRAPH_GATE: when enabled, skips the normally active graph hop for queries without relational or temporal phrasing or an entity anchor. Default off.",
           "WENLAN_ENABLE_CONTEXT_COMPRESS: enables the compression gate when the other configuration permits it. Default off; source warns against use beyond evaluation because coverage safeguards are incomplete.",
         ],
         link: {
-          label: "Read the v0.20.2 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.20.2/crates/wenlan-core/src/retrieval/compress.rs",
+          label: "Read the v0.24.1 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.1/crates/wenlan-core/src/retrieval/compress.rs",
         },
       },
       {
@@ -2572,11 +2788,11 @@ export const docPages: DocPage[] = [
         bullets: [
           "WENLAN_ENABLE_DUAL_POOL_RESOLVE: default off; 1, true, or yes compares incoming memories against duplicate and contradiction candidates; invalidations soft-suppress older memory and duplicates propose consolidation. Unset, 0, false, or no disables it.",
           "WENLAN_ENABLE_EVICTION: default off; 1, true, or yes soft-evicts eligible stale, low-confidence, nonimmune memories without hard deletion. Unset, 0, false, or no disables it.",
-          "WENLAN_MERGE_SHRINK_GUARD: default off; a numeric minimum new-to-old content ratio enables the guard for LLM rewrites. Unset or an unparseable value disables it; zero is a threshold, not an off switch.",
+          "WENLAN_MERGE_SHRINK_GUARD: the smallest share of its length a page may keep when a model rewrites it. The guard is on by default; set another ratio to change it, or 0 to turn it off.",
         ],
         link: {
-          label: "Read the v0.20.2 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.20.2/crates/wenlan-core/src/db.rs",
+          label: "Read the v0.24.1 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.1/crates/wenlan-core/src/db.rs",
         },
       },
       {
@@ -2600,7 +2816,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read the shrink guard source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.20.2/crates/wenlan-core/src/post_write/page_update.rs#L494",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.1/crates/wenlan-core/src/post_write/page_update.rs#L843",
         },
       },
     ],
@@ -2747,7 +2963,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read backup and legacy folder locations",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.20.2/docs/setup-and-data.md#backup-and-removal",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.1/docs/setup-and-data.md#backup-and-removal",
         },
       },
       {
@@ -3673,7 +3889,7 @@ export const docPages: DocPage[] = [
       "Wenlan desktop status",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-11-13",
+    updatedAt: "2026-12-23",
     author: DEFAULT_AUTHOR,
     readingTime: "3 min read",
     summary: [
@@ -3685,7 +3901,7 @@ export const docPages: DocPage[] = [
         heading: "Start with the desktop app",
         aliases: ["is-the-desktop-app-required"],
         body: [
-          "The desktop app is optional. Install it for your platform and open your library to add material, read pages, and connect AI tools. Your library remains local; connected tools may send retrieved material to their provider.",
+          "The desktop app is optional: wenlan open shows the same library in your browser. Install it for your platform and open your library to add material, read pages, and connect AI tools. Your library remains local; connected tools may send retrieved material to their provider.",
         ],
         link: {
           label: "Get started with Wenlan",
@@ -3772,7 +3988,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the app license",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.20.2/app/Cargo.toml",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.1/app/Cargo.toml",
         },
       },
     ],
@@ -3791,22 +4007,80 @@ export const docPages: DocPage[] = [
     keywords: [
       "Wenlan changelog",
       "Wenlan releases",
-      "Wenlan version 0.20.2",
+      "Wenlan version 0.24.1",
       "wenlan-mcp release notes",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-10-27",
+    updatedAt: "2026-12-23",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
       "Find the latest stable release and its downloads on GitHub Releases. The highlights below cover the current release and earlier milestones.",
-      "The unified release publishes native runtime archives plus macOS Apple Silicon and Windows x64 desktop builds and updater artifacts.",
+      "The unified release publishes native runtime archives plus macOS Apple Silicon, Windows x64, and Linux x64 desktop builds and updater artifacts.",
     ],
     sections: [
       {
         heading: "Current stable release",
         body: [
-          "Wenlan v0.20.2 was released on 2026-10-27. Check GitHub Releases for the latest stable version and downloads.",
+          "Wenlan v0.24.1 was released on 2026-12-23. Check GitHub Releases for the latest stable version and downloads.",
+        ],
+        bullets: [
+          "Search stays fast on a big library: on a test library with 6,000 memories and 2,100 pages, it went from 9.8 seconds to 0.15.",
+          "On Windows, rules, skills, and settings now reach your AI tools, and a team hosted on Windows can save its rules.",
+          "A linked Obsidian note that cannot be read no longer counts as deleted, and Wenlan keeps the other copies when a large part of a vault disappears at once.",
+          "The Bring in step changes nothing until you approve its preview, and Restore leaves a file alone if you changed your own rules in it.",
+          "wenlan recall finds pages too, and Activity says whether you or a teammate made a change.",
+        ],
+      },
+      {
+        heading: "v0.24.0 highlights",
+        body: [
+          "v0.24.0, dated 2026-12-22, sorts memories by project and topic, and shows what changed, who did it, and how to undo it.",
+        ],
+        bullets: [
+          "Memories are grouped by project. With a background model, a project with at least 20 memories sorts itself into topics.",
+          "wenlan activity and the Activity screen list what changed and what your AI tools read, newest first, with where to open it and how to undo it.",
+          "Answers to skill suggestions can be undone for 14 days.",
+          "Changing the address of an external AI service removes the key saved for the old address, so enter it again.",
+          "Only a person can join a team, not an AI tool.",
+        ],
+      },
+      {
+        heading: "v0.23.x highlights",
+        body: [
+          "The v0.23.x line, from 2026-12-08 to 2026-12-16, lets rules and skills look after themselves.",
+        ],
+        bullets: [
+          "A plain line added to a rules file, or a new skill that is one text file, goes to your other tools by itself, and you can undo it.",
+          "Questions that need you appear inside your AI tool.",
+          "Plugins, Skills, and Connectors each have a tab that shows which tools have what.",
+          "A memory is held only when two AI tools disagree about the same thing.",
+        ],
+        link: {
+          label: "Keep rules and skills in sync",
+          href: "/docs/rules-and-skills",
+        },
+      },
+      {
+        heading: "v0.21.x and v0.22.x highlights",
+        body: [
+          "v0.21.0 was released on 2026-11-07 and v0.22.0 on 2026-11-16.",
+        ],
+        bullets: [
+          "Wenlan runs in the browser as well as in the desktop app, for you and for team members.",
+          "You can start, invite to, join, and leave a team from the terminal.",
+          "Linux x64 has a desktop app, as an AppImage and a .deb.",
+          "You can find and install skills from skills.sh, and bring in skills already on your computer.",
+        ],
+        link: {
+          label: "Share Wenlan with a team",
+          href: "/docs/teams",
+        },
+      },
+      {
+        heading: "v0.20.2 highlights",
+        body: [
+          "v0.20.2 was released on 2026-10-27.",
         ],
         bullets: [
           "After an import, the app offers to write the first pages with the AI tool you choose, eight at a time, and the CLI prints the same next step. On demand, your AI tool also organizes the sources of the new pages it writes.",

@@ -11,15 +11,15 @@ type BentoCellCopy = HomeContent["redesign"]["bento"]["cells"][number];
 
 const bentoVisualCopy: Record<Locale, { intro: string; illustrationLabel: string }> = {
   en: {
-    intro: "Engineers connect the AI tools. Teammates open it to read and edit. Ask your AI to draw any page as HTML.",
+    intro: "Connect your AI tools, then read and edit the pages yourself. Ask your AI to draw any page as HTML.",
     illustrationLabel: "App captures & capability illustrations · demo content",
   },
   "zh-TW": {
-    intro: "工程師接上 AI 工具，其他人打開就能看、能改。想換個樣子，請 AI 把頁面畫成 HTML。",
+    intro: "接上 AI 工具，頁面打開就能看、能改。想換個樣子，請 AI 把頁面畫成 HTML。",
     illustrationLabel: "App 畫面與能力示意 · 使用示範內容",
   },
   "zh-CN": {
-    intro: "工程师接上 AI 工具，其他人打开就能看、能改。想换个样子，让 AI 把页面画成 HTML。",
+    intro: "接上 AI 工具，页面打开就能看、能改。想换个样子，让 AI 把页面画成 HTML。",
     illustrationLabel: "App 画面与能力示意 · 使用示范内容",
   },
 };

@@ -11,7 +11,7 @@ export const zhTWContent = {
   },
   home: {
     status: "translated",
-    sourceHash: "4601abc1b539e0eeb3fa0d3ec74111a924179a8ff7f76a4721a5f3d92559e21c",
+    sourceHash: "9af493cec86fc2f100544dee6d5592d02968349193c01a1df5e14e94136b501f",
     content: {
       seo: {
         title: "文瀾 Wenlan｜開源的 AI 記憶、技能和知識庫，個人和團隊都能用",
@@ -76,7 +76,7 @@ export const zhTWContent = {
         title:
           "下\u2060載\u2060適\u2060合\u2060你\u2060系\u2060統\u2060的 Wenlan。",
         description:
-          "Wenlan v0.20.2 提供 Windows x64、macOS Apple silicon 與 Linux x64 桌面版，以及 Windows、macOS、Linux 的 headless runtime 套件。",
+          "Wenlan v0.24.1 提供 Windows x64、macOS Apple silicon 與 Linux x64 桌面版，以及 Windows、macOS、Linux 的 headless runtime 套件。",
         stableLabel: "穩定版",
         releaseNotesLabel: "版本說明",
         packageIncludesLabel: "內含 CLI、daemon 與 MCP connector",
@@ -1013,7 +1013,7 @@ export const zhTWContent = {
   },
   about: {
     status: "translated",
-    sourceHash: "840fc8559f644a80ac77b9b3e11e9132ce3784815b9cdbb1e75f42f15c16c673",
+    sourceHash: "bc731bdbf2ce0436f9a0090efd8d4f58e81949d7fd3a95904f2ac585e34457c3",
     content: {
       seo: {
         title: "關於文瀾 Wenlan：開源的 AI 記憶、技能和知識庫",
@@ -1049,7 +1049,7 @@ export const zhTWContent = {
           title: "由 Qi-Xuan Lu 建置",
           paragraphs: [
             "Wenlan 由 Qi-Xuan Lu (GitHub @7xuanlu) 建置與維護。背景涵蓋 AI infrastructure、knowledge graphs 和 local-first systems。",
-            "Wenlan 最先為小團隊設計：工程師和非工程師一起工作。工程師接上 AI 工具，其他人打開就能看、能改。個人也一樣好用。",
+            "Wenlan 最先為小團隊設計：工程師和非工程師一起工作。工程師接上 AI 工具，隊友閱讀團隊分享的內容，也能提議修改。個人也一樣好用。",
             "專案渠道：bugs 和 feature requests 用 GitHub Issues，vulnerabilities 看 SECURITY.md，變更則看 Wenlan release notes。",
           ],
         },
@@ -1058,7 +1058,7 @@ export const zhTWContent = {
           number: "03",
           title: "目前狀態",
           paragraphs: [
-            "Wenlan {release} 提供已公證的 macOS Apple Silicon DMG、Windows x64 桌面安裝檔，以及 macOS、Linux（x86_64、aarch64；glibc）和 Windows（x86_64）的 headless 執行套件。daemon、CLI、MCP server、Claude Code plugin 與 Codex plugin 採 Apache-2.0；桌面 App crate 僅採 AGPL-3.0。",
+            "Wenlan {release} 提供已公證的 macOS Apple Silicon DMG、Windows x64 桌面安裝檔、Linux x64 AppImage 和 .deb，以及 macOS、Linux（x86_64、aarch64；glibc）和 Windows（x86_64）的 headless 執行套件。daemon、CLI、MCP server、Claude Code plugin 與 Codex plugin 採 Apache-2.0；桌面 App crate 僅採 AGPL-3.0。",
           ],
         },
       ],
@@ -1203,7 +1203,7 @@ export const zhTWContent = {
   },
   docs: {
     status: "translated",
-    sourceHash: "805067272ae6a995495ef4b5a191302520e64f40f54c1c4fe8018e52d8771612",
+    sourceHash: "95ddbe61569edb335dc5b946b0c704a18310184a736db1bbf85fe02c36aa5db2",
     content: {
       seo: {
         title: "文瀾 Wenlan 文件：安裝、工作流程與參考",
@@ -1293,6 +1293,15 @@ export const zhTWContent = {
                   "用一個專案例子，認識個別記憶、附來源的 Wiki 頁面與接續工作的 Brief。",
                 meta: "Qi-Xuan Lu · 更新於 2026 年 10 月 26 日 · 3 分鐘閱讀",
               },
+              {
+                id: "rules-and-skills",
+                href: "/docs/rules-and-skills",
+                label: "規則和技能",
+                title: "讓規則和技能保持同步",
+                description:
+                  "在一個 AI 工具裡改規則或加技能，Wenlan 會帶到其他工具。了解哪些會自動同步、哪些會先問你，以及怎麼復原。",
+                meta: "Qi-Xuan Lu · 更新於 2026 年 12 月 23 日 · 4 分鐘閱讀",
+              },
             ],
           },
           {
@@ -1336,7 +1345,7 @@ export const zhTWContent = {
                 title: "Commands 與 Tools",
                 description:
                   "查閱 Wenlan 在 Claude Code、Codex 中的 plugin 指令、CLI 指令和 MCP tools。",
-                meta: "Qi-Xuan Lu · 更新於 2026 年 6 月 24 日 · 5 分鐘閱讀",
+                meta: "Qi-Xuan Lu · 更新於 2026 年 12 月 23 日 · 5 分鐘閱讀",
               },
               {
                 id: "claude-code-plugin",
@@ -1354,7 +1363,7 @@ export const zhTWContent = {
                 title: "Wenlan CLI 指令與 Service 管理",
                 description:
                   "使用 CLI 設定 Wenlan、檢查服務狀態、執行診斷、搜尋記憶或連接 MCP 工具。",
-                meta: "Qi-Xuan Lu · 更新於 2026 年 7 月 10 日 · 5 分鐘閱讀",
+                meta: "Qi-Xuan Lu · 更新於 2026 年 12 月 23 日 · 5 分鐘閱讀",
               },
               {
                 id: "updates-and-uninstall",
@@ -1372,7 +1381,7 @@ export const zhTWContent = {
                 title: "升級注意事項",
                 description:
                   "查看 Wenlan 特定版本的指令與設定變更；一般更新步驟另見更新指南。",
-                meta: "Qi-Xuan Lu · 更新於 2026 年 10 月 27 日 · 2 分鐘閱讀",
+                meta: "Qi-Xuan Lu · 更新於 2026 年 12 月 23 日 · 2 分鐘閱讀",
               },
               {
                 id: "packages-and-registries",
@@ -1390,7 +1399,7 @@ export const zhTWContent = {
                 title: "平台支援",
                 description:
                   "了解 Wenlan 在 macOS、Linux 和 Windows 上的服務管理、資料位置、模型選項，以及 Docker/VM 限制。",
-                meta: "Qi-Xuan Lu · 更新於 2026 年 10 月 27 日 · 5 分鐘閱讀",
+                meta: "Qi-Xuan Lu · 更新於 2026 年 12 月 23 日 · 5 分鐘閱讀",
               },
               {
                 id: "http-api",
@@ -1427,6 +1436,15 @@ export const zhTWContent = {
                 description:
                   "分開工作、個人、客戶和專案的記憶，並了解 Wenlan 如何選擇目前使用的空間。",
                 meta: "Qi-Xuan Lu · 更新於 2026 年 10 月 27 日 · 6 分鐘閱讀",
+              },
+              {
+                id: "teams",
+                href: "/docs/teams",
+                label: "團隊",
+                title: "和團隊共用 Wenlan",
+                description:
+                  "為團隊開一個 Wenlan，選擇要分享的頁面、規則和技能，隊友就能在 Wenlan 或自己的 AI 工具裡閱讀。",
+                meta: "Qi-Xuan Lu · 更新於 2026 年 12 月 23 日 · 4 分鐘閱讀",
               },
               {
                 id: "knowledge-graph",
@@ -1489,7 +1507,7 @@ export const zhTWContent = {
                 title: "實驗功能開關",
                 description:
                   "查詢 Wenlan 部分實驗開關的預設值、作用與停用方式，並用隔離資料測試。",
-                meta: "Qi-Xuan Lu · 更新於 2026 年 10 月 27 日 · 2 分鐘閱讀",
+                meta: "Qi-Xuan Lu · 更新於 2026 年 12 月 23 日 · 2 分鐘閱讀",
               },
               {
                 id: "data-and-privacy",
@@ -1605,7 +1623,7 @@ export const zhTWContent = {
                 title: "使用 Wenlan 桌面 App",
                 description:
                   "在 Wenlan 桌面 App 加入資料、閱讀與編輯 Wiki、查看來源，並審核更新。",
-                meta: "Qi-Xuan Lu · 更新於 2026 年 10 月 27 日 · 3 分鐘閱讀",
+                meta: "Qi-Xuan Lu · 更新於 2026 年 12 月 23 日 · 3 分鐘閱讀",
               },
               {
                 id: "changelog",
@@ -1614,7 +1632,7 @@ export const zhTWContent = {
                 title: "Wenlan Changelog 與版本記錄",
                 description:
                   "查看 Wenlan 目前版本、已發布的改動，以及正式版本和主分支未發布工作的差異。",
-                meta: "Qi-Xuan Lu · 更新於 2026 年 10 月 27 日 · 5 分鐘閱讀",
+                meta: "Qi-Xuan Lu · 更新於 2026 年 12 月 23 日 · 5 分鐘閱讀",
               },
               {
                 id: "releases-and-versioning",
@@ -1702,7 +1720,7 @@ export const zhTWContent = {
   },
   getStarted: {
     status: "translated",
-    sourceHash: "733e141df00b13b7502bc164a79c2a049e0591cad44570ae9373419ecca348c5",
+    sourceHash: "eaa1075c8b41be48e694dd4dd472f6f16016445115bf6fb9f8b9ec12ac1ee920",
     content: {
       seo: {
         title: "安裝文瀾 Wenlan：Claude Code、Codex、ChatGPT 與 MCP",
@@ -1734,25 +1752,25 @@ export const zhTWContent = {
           number: "01",
           title: "安裝並開啟 Wenlan",
           paragraphs: [
-            "下載 macOS Apple silicon 或 Windows x64 桌面版，跟著首次設定引導完成安裝。你的筆記和來源會保存在本機的 Wenlan 知識庫。",
-            "新的知識庫會先打開一份入門清單。選好你想從哪裡開始，再照著步驟做：寫一篇筆記、連接 AI 工具、匯入來源，最後問你的 AI 剛保存的內容。",
-            "Steep 把來源整理成筆記。預設「隨叫」，由已連接的 AI 工具在工作時順手完成，不必設定模型。若要「自動」，請在設定中選擇本地模型，或設定雲端模型服務。使用雲端處理時，相關內容會傳送給該服務商。"
+            "下載 macOS Apple silicon、Windows x64 或 Linux x64 桌面版，跟著首次設定引導完成安裝。你的頁面和來源會保存在本機的 Wenlan 知識庫。",
+            "新的知識庫會先打開一份入門清單。選好你想從哪裡開始，再照著步驟做：寫一個頁面、連接 AI 工具、匯入來源，最後問你的 AI 剛保存的內容。",
+            "Steep 把來源整理成頁面。預設「隨叫」，由已連接的 AI 工具在工作時順手完成，不必設定模型。若要「自動」，請在設定中選擇本地模型，或設定雲端模型服務。使用雲端處理時，相關內容會傳送給該服務商。"
           ],
           commands: [
-            "# macOS Apple silicon\nnpx -y wenlan setup",
-            "# Linux x64 或 ARM64\ncurl -fsSL https://raw.githubusercontent.com/wenlan-app/wenlan/main/install.sh | bash\nwenlan setup --basic\nwenlan background on\nwenlan status",
-            "# Windows x64：解壓 ZIP 並加入 PATH 後\nwenlan setup --basic\nwenlan background on\nwenlan status"
+            "# macOS Apple silicon、Linux 或 Windows x64，需要 Node.js\nnpx -y wenlan setup",
+            "# Linux x64 或 ARM64，沒有 Node.js 時\ncurl -fsSL https://raw.githubusercontent.com/wenlan-app/wenlan/main/install.sh | bash\nwenlan setup --basic\nwenlan background on\nwenlan status",
+            "# Windows x64，沒有 Node.js 時：解壓 ZIP 並加入 PATH 後\nwenlan setup --basic\nwenlan background on\nwenlan status"
           ],
           ctas: [
             {
               id: "windows-download",
-              href: "https://github.com/wenlan-app/wenlan/releases/download/v0.20.2/wenlan-windows-x64.zip",
+              href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.1/wenlan-windows-x64.zip",
               label: "下載 Windows x64"
             },
             {
               id: "all-downloads",
-              href: "https://github.com/wenlan-app/wenlan/releases/tag/v0.20.2",
-              label: "全部 v0.20.2 下載"
+              href: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.1",
+              label: "全部 v0.24.1 下載"
             }
           ]
         },
@@ -1923,11 +1941,11 @@ export const zhTWContent = {
   },
   footer: {
     status: "translated",
-    sourceHash: "d609e0563ea3802525fae21b9fd1ff96653775dc415cf2a01ec626f89b0ad116",
+    sourceHash: "f9eb9df140ea2ab5d50663e14dedda311267c0cb3db9116bb46a1fba9fe0febb",
     content: {
       ariaLabel: "網站頁尾",
       brand: "Wenlan",
-      tagline: "持續更新的個人知識庫。AI 幫你整理，你保有主導權。",
+      tagline: "免費、開源，在你的電腦上執行。",
       groups: [
         {
           id: "product",

@@ -415,3 +415,12 @@ Use the approved README English, Traditional Chinese and Simplified Chinese PNGs
 ### Steep capability motion
 
 Preserve the existing source/memory inputs and three result drawings shown in the user's 2026-10-17 21:51 reference. The process uses mineral blue (#638DA5 light / #8FB1C5 dark), while memory, graph and warning glyphs retain their semantic colors. The center uses the canvas background and three stationary arcs, not a rotating loading indicator. Incoming traces arrive in 850ms; then each arc, branch and result shares a 720ms reveal, with 1400ms between results. Finish in 5.05s and remain still. Selecting a result completes the intro and highlights its relationship without restarting playback or adding a background. Reduced motion shows the finished state. Other cards and the accepted static update illustration are unchanged.
+
+## Rules, team and "Already use Notion or Obsidian?" sections (2026-12-23)
+
+`public/images/home/rules/{locale}-rules.webp` and `-rules-narrow.webp` are
+crops of real screenshots of Wenlan v0.24.1 (Linux release build, web UI) on a
+scratch home with invented rules. The rule was added to `~/.claude/CLAUDE.md`,
+and Wenlan's own sync wrote it to the other three tools before the capture.
+Wide files come from a 1180 px window at 3x, narrow files from a 430 px window
+at 3x. No pixels were edited. Retake all six when the Rules page changes.
