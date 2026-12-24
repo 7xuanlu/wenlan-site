@@ -481,7 +481,7 @@ html:lang(zh-Hans) .brand-wordmark__cjk {
   transform: scaleX(1);
 }
 /* Give the headline room, with a recognizable product view continuing below. */
-.home-page .home-hero { padding-top: clamp(160px, 20svh, 200px); }
+.home-page .home-hero { padding-top: clamp(112px, 14svh, 136px); }
 .home-hero-title { margin-top: 0; }
 .home-hero-title--en { font-size: clamp(29px, 4.4vw, 58px); line-height: 1.1; }
 .home-hero-title--cjk { font-size: clamp(29px, 4.1vw, 52px); line-height: 1.24; word-break: keep-all; }
@@ -498,7 +498,7 @@ html:lang(zh-Hans) .brand-wordmark__cjk {
 .wiki-demo-provenance { min-width: 0; margin-top: 8px; font-size: 12px; color: var(--o-text-secondary); line-height: 1.6; padding-block: 10px; }
 .wiki-demo-touch-hint { display: none; }
 @media (max-width: 639px) {
-  .home-page .home-hero { padding-top: clamp(136px, 18svh, 152px); }
+  .home-page .home-hero { padding-top: clamp(104px, 14svh, 120px); }
   .home-hero-description { max-width: 36ch; margin-top: 20px; font-size: 15px; line-height: 1.65; }
   .home-hero-actions { gap: 10px; margin-top: 24px; }
   .home-hero-actions > a, .home-hero-actions > button { height: 44px; padding-inline: 12px; }

@@ -557,7 +557,7 @@ export const enContent = {
         hero: {
           eyebrow: "",
           headline: { pre: "One brain for you,", emphasis: "your team, and your agents.", post: "" },
-          description: "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
+          description: "It remembers your decisions, keeps docs current with sources, and syncs rules and skills to your agents.",
           worksWithLabel: "Works with",
         },
         fit: {
@@ -927,13 +927,13 @@ export const enContent = {
             },
             {
               id: "repo-wiki",
-              title: "Your code gets pages too",
-              body: "Ask your AI tool for pages about a repository, with diagrams tied to the code lines they rely on. When that code changes, the pages are flagged for an update.",
+              title: "Docs that follow your code",
+              body: "Your AI tool writes pages about a repository and ties them to the code lines they rely on. When that code changes, one pull request can update the pages and fix sentences in your existing docs that no longer match.",
             },
             {
               id: "sources",
-              title: "Bring what you already have",
-              body: "Notes apps, files, AI chats, links, and code. Each source keeps its link, so pages can cite it.",
+              title: "Files, notes, and chats",
+              body: "Each source keeps its link, so pages can cite it.",
             },
             {
               id: "obsidian",

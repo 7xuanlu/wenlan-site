@@ -8,7 +8,6 @@ import { getCoreContent } from "../src/i18n/content/index.ts";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const homeSource = fs.readFileSync(path.join(repoRoot, "src/app/_pages/home.tsx"), "utf8");
-const demoSource = fs.readFileSync(path.join(repoRoot, "src/app/demo-video.tsx"), "utf8");
 const capabilitySource = fs.readFileSync(path.join(repoRoot, "src/components/home/capability-artifacts.tsx"), "utf8");
 const proofSource = fs.existsSync(path.join(repoRoot, "src/components/home/task-proof.tsx"))
   ? fs.readFileSync(path.join(repoRoot, "src/components/home/task-proof.tsx"), "utf8")
@@ -20,23 +19,17 @@ const workflowGuideSource = fs.existsSync(path.join(repoRoot, "src/components/le
 const pipelineSource = fs.readFileSync(path.join(repoRoot, "src/components/home/pipeline.tsx"), "utf8");
 const downloadSource = fs.readFileSync(path.join(repoRoot, "src/components/home/download.tsx"), "utf8");
 
-test("homepage restores core demonstrations without presenting synthetic live proof", () => {
-  assert.match(homeSource, /function MetricBar/);
-  assert.match(homeSource, /redesign\.metrics\.bars\.map/);
-  assert.match(homeSource, /168 \/ 4505 \* 100/);
-  assert.doesNotMatch(homeSource, /HeroLivingPage/);
-  assert.doesNotMatch(homeSource, /UseCasesSection/);
-  assert.doesNotMatch(homeSource, /<PipelineSection\b/);
-  assert.match(homeSource, /<BentoSection\b/);
-  assert.doesNotMatch(homeSource, /<StorageSection\b/);
-  assert.match(homeSource, /<HeroScenarios\b/);
-  assert.match(homeSource, /href="\/docs\/evaluation"/);
+test("homepage tells one story in order: opening, problem, answers, comparison, sources, data, start", () => {
+  const order = ["<StartCommand", 'placement="home-hero"', "<HeroPicture", "<Problem", "<StaysCurrent", "<CheckedSources", "<RulesSync", "<TeamSharing", "<AlreadyUse", "<BentoSection", "<Trust", 'id="get-wenlan"', 'placement="home-footer"'];
+  const positions = order.map((marker) => homeSource.indexOf(marker));
+  assert.ok(positions.every((position) => position >= 0), order.filter((_, index) => positions[index] < 0).join());
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+  // Illustrations and old demos no longer stand in for real product screens.
+  assert.doesNotMatch(homeSource, /<(?:DemoVideo|HeroScenarios|KnowledgeGraph|KnowledgeUpdates|CiteCheck|PipelineSection|UseCasesSection)\b/);
 });
 
 test("homepage keeps shared brand icons without preview or assurance chrome", () => {
   assert.doesNotMatch(homeSource, /^(<<<<<<<|=======|>>>>>>>)/m);
-  assert.match(homeSource, /ArrowRightIcon/);
-  assert.match(homeSource, /GitHubLogoIcon/);
   for (const icon of [
     "ClaudeBrandIcon",
     "CursorBrandIcon",
@@ -47,46 +40,18 @@ test("homepage keeps shared brand icons without preview or assurance chrome", ()
     assert.match(capabilitySource, new RegExp(icon));
   }
   assert.doesNotMatch(homeSource, /previewBadge|hero\.assurances|assuranceAccents/);
-  assert.match(homeSource, /<HeroScenarios\b/);
 });
 
-test("homepage links to the download page without duplicating the platform section", () => {
-  const demoIndex = homeSource.indexOf('<DemoVideo');
-
+test("homepage offers the start command first and links to the download page", () => {
   assert.doesNotMatch(homeSource, /DownloadSection/);
-  assert.notEqual(demoIndex, -1, "video entry remains in the hero");
-  assert.match(demoSource, /id="demo"/);
-  assert.match(homeSource.slice(demoIndex, homeSource.indexOf('id="knowledge-workflows"')), /primaryAction=\{<HomeCta link=\{\{ id: "download", href: "\/download"/);
+  assert.match(homeSource, /id: "download", href: "\/download"/);
+  const command = fs.readFileSync(path.join(repoRoot, "src/components/home/start-command.tsx"), "utf8");
+  assert.match(command, /const COMMAND = "npx -y wenlan setup"/);
   for (const locale of ["en", "zh-TW", "zh-CN"]) {
     const content = getCoreContent(locale).home.content;
     assert.equal(content.hero.primaryCta.href, "/download");
     assert.equal(content.sections.openSourceCta.primaryCta.href, "/download");
   }
-});
-
-test("homepage shows capabilities and retrieval evidence directly while disclosing examples", () => {
-  const order = ['<DemoVideo', '<HomeCta link={{ id: "download"', 'id="knowledge-workflows"', '<ProductMedia locale={locale} slot="wiki"', '<SharedBrain', '<RulesSync', '<CiteCheck', '<KnowledgeConnections', '<KnowledgeUpdates', 'id="ai-recall"', '<ProductMedia locale={locale} slot="ai"', '<HeroScenarios', 'id="capabilities"', '<BentoSection', 'id="integrations"', 'id="retrieval-evidence"', 'placement="home-footer"'];
-  const positions = order.map((marker) => homeSource.indexOf(marker));
-  assert.ok(positions.every((position) => position >= 0));
-  assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
-  assert.doesNotMatch(homeSource, /<KnowledgeWorkflow/);
-  assert.doesNotMatch(homeSource, /<details\s+data-home-features/);
-});
-
-test("rules sync, then the citation check, open the story after the hero, which shows the real refused write", () => {
-  const storySource = fs.readFileSync(path.join(repoRoot, "src/components/home/home-story.tsx"), "utf8");
-  const citeCheck = storySource.slice(storySource.indexOf("export function CiteCheck("), storySource.indexOf("export function KnowledgeConnections("));
-  assert.match(citeCheck, /<section id="cite-check" aria-labelledby="cite-check-heading"/);
-  assert.match(citeCheck, /<StoryIntro[^>]*id="cite-check-heading"/);
-  assert.match(citeCheck, /<EvidenceImage src="\/images\/home\/capabilities\/cite-check\.webp" width=\{1454\} height=\{460\}/);
-  assert.ok(fs.existsSync(path.join(repoRoot, "public/images/home/capabilities/cite-check.webp")));
-  // The section replaced the capability card; the card capture is not duplicated.
-  assert.doesNotMatch(capabilitySource, /cite-check\.webp|updates\.webp/);
-  assert.ok(!fs.existsSync(path.join(repoRoot, "public/images/home/capabilities/updates.webp")), "unused card capture removed");
-  const heroEnd = homeSource.indexOf('id="knowledge-workflows"');
-  const cite = homeSource.indexOf("<CiteCheck");
-  assert.ok(heroEnd < cite && cite < homeSource.indexOf('id="ai-recall"'), "cite-check renders after the hero and before #ai-recall");
-  assert.equal(homeSource.slice(heroEnd, cite).match(/<(?:section|SharedBrain|RulesSync|KnowledgeUpdates|KnowledgeConnections)\b/g)?.join(), "<SharedBrain,<RulesSync", "only the shared-brain and rules stories sit between the hero and cite-check");
 });
 
 test("the preserved worked example remains localized and source-linked", () => {
@@ -229,19 +194,11 @@ test("sources and clients live in capabilities without treating Obsidian as an A
   assert.match(capabilitySource, /href="\/learn\/build-local-ai-knowledge-base-from-documents"/);
   assert.match(capabilitySource, /href="\/docs"/);
   assert.doesNotMatch(homeSource, /data-integration-sources|data-integration-clients/);
-  assert.match(homeSource, /data-knowledge-ownership/);
   const icons = fs.readFileSync(path.join(repoRoot, "src/components/icons.tsx"), "utf8");
   assert.match(icons, /antigravity-icon-monochrome\.png/);
 });
 
-test("homepage exposes retrieval scope and links to the full evaluation", () => {
-  assert.match(homeSource, /data-retrieval-bars/);
-  assert.doesNotMatch(homeSource, /data-retrieval-details|data-home-technical/);
-  assert.match(homeSource, /href="\/docs\/evaluation"/);
-  assert.match(homeSource, /93\.6%/);
-  assert.doesNotMatch(homeSource, /<table/);
-  assert.match(homeSource, /integrations\.recallLimit/);
-  assert.match(homeSource, /integrations\.contextScope/);
+test("the fit section keeps its product showcase out of the homepage", () => {
   const fitSource = fs.readFileSync(path.join(repoRoot, "src/components/home/pains.tsx"), "utf8");
   assert.match(fitSource, /<ProductShowcase locale=\{locale\}/);
   assert.doesNotMatch(homeSource, /<ProductShowcase/);
@@ -373,12 +330,8 @@ test("task proof uses body-sized answers and gives supporting copy its own rows"
   assert.match(proofSource, /mt-5 space-y-3 pt-4 text-sm/);
 });
 
-test("the rules, team and Notion or Obsidian sections keep their order, localized captures and docs links", () => {
+test("homepage pictures and clips exist in every locale and link to their docs", () => {
   const source = fs.readFileSync(path.join(repoRoot, "src/components/home/shared-brain-sections.tsx"), "utf8");
-  const order = ['<SharedBrain', '<RulesSync', '<CiteCheck', '<BentoSection', '<TeamSharing', 'id="integrations"', '<AlreadyUse', 'id="retrieval-evidence"'];
-  const positions = order.map((marker) => homeSource.indexOf(marker));
-  assert.ok(positions.every((position) => position >= 0));
-  assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
   for (const locale of ["en", "zh-TW", "zh-CN"]) {
     for (const suffix of ["rules", "rules-narrow"]) {
       assert.ok(fs.existsSync(path.join(repoRoot, `public/images/home/rules/${locale}-${suffix}.webp`)));
@@ -387,6 +340,18 @@ test("the rules, team and Notion or Obsidian sections keep their order, localize
       assert.ok(fs.existsSync(path.join(repoRoot, `public/images/home/shared-brain/${locale}${suffix}.webp`)));
     }
   }
+  for (const locale of ["en", "zh-TW", "zh-CN"]) {
+    for (const state of ["checked", "weak"]) {
+      assert.ok(fs.existsSync(path.join(repoRoot, `public/images/home/citations/${locale}-${state}.webp`)));
+    }
+  }
+  for (const clip of ["pages-stay-current", "share-with-team"]) {
+    assert.match(source, new RegExp(`name="${clip}"`));
+    for (const file of [`${clip}.mp4`, `${clip}.webp`, `${clip}-narrow.webp`]) {
+      assert.ok(fs.existsSync(path.join(repoRoot, "public/videos/home", file)), file);
+    }
+  }
+  assert.match(source, /\/docs\/source-backed-pages/);
   assert.match(source, /\/docs\/rules-and-skills/);
   assert.match(source, /\/docs\/teams/);
 });

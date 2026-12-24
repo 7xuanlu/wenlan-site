@@ -349,9 +349,6 @@
 }
 /* Repository wiki: a page list, its diagram, and the code lines it relies on. */
 .wc-repoWikiDetail { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; padding: 6px 12px 0; }
-.wc-repoDiagram { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; padding: 0 0 10px; list-style: none; }
-.wc-repoDiagram li { position: relative; padding: 5px 10px; font-size: 13px; color: var(--cap-ink); border: 1px solid var(--cap-line); border-radius: 4px; background: var(--cap-paper); }
-.wc-repoDiagram li + li::before { content: "→"; position: absolute; left: -17px; top: 50%; transform: translateY(-50%); color: var(--cap-muted); font-size: 12px; }
 .wc-repoRefs { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0; list-style: none; }
 .wc-repoRefs code { font-family: var(--font-mono), monospace; font-size: 12.5px; color: var(--cap-ink); overflow-wrap: anywhere; }
 /* Locked page: a suggested AI change waits for Approve or Dismiss. */

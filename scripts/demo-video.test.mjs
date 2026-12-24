@@ -18,11 +18,11 @@ test("every homepage locale plays the English R144 launch film and its poster", 
   }
 });
 
-test("the homepage consumes the locale mapping without the legacy demo", () => {
-  assert.match(homeSource, /import \{ demoVideoForLocale \} from "@\/lib\/demo-video"/);
-  assert.match(homeSource, /const demoVideo = demoVideoForLocale\(locale\)/);
-  assert.match(homeSource, /videoUrl=\{demoVideo\.videoUrl\}/);
-  assert.match(homeSource, /posterUrl=\{demoVideo\.posterUrl\}/);
+test("homepage clips are local, silent and load only when played", async () => {
+  const clip = await readFile(new URL("../src/components/home/product-clip.tsx", import.meta.url), "utf8");
+  assert.match(clip, /muted playsInline preload="none"/);
+  assert.match(clip, /controls=\{started\}/);
+  assert.doesNotMatch(clip, /autoPlay/);
   assert.doesNotMatch(homeSource, /k37gjWVPHwI/);
 });
 

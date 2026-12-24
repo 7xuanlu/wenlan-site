@@ -1,5 +1,26 @@
 # Homepage presentation contract
 
+## Current shape — 2026-12-24 (draft, waiting for the owner's yes)
+
+This replaces the section order, the feature cards, the graph, the interactive
+demos and the retrieval bars described below; those notes stay as history.
+
+Each section answers one question a first-time visitor has, in this order. Cut a
+section that answers none, or that repeats another.
+
+1. What is it, and how do I try it: headline, start command, the README picture.
+2. Why care: the problem, pages that catch up together (clip, then Steep by its
+   benefit first and its name second), checked citations (one good, one weak),
+   rules, team (clip).
+3. Why not what I use: Notion or Obsidian.
+4. Does it fit my files: what to bring in, and pages about code.
+5. Can I trust it: what stays on the computer and what goes online.
+6. Start: the command and two prompts to try.
+
+Pictures and clips are real screens on sample data, and say so. Clips are local,
+silent, and load only when played. Claims match a default install: Wenlan flags
+pages, and the person's AI tool writes the update. Opening lines match the README.
+
 ## Section headings and product evidence — current local preview
 
 The graph and update sections put their primary heading and concise explanation

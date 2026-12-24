@@ -9,18 +9,15 @@ import { homeSectionHeadClass, homeSectionTitleClass } from "@/components/home/s
 
 type BentoCellCopy = HomeContent["redesign"]["bento"]["cells"][number];
 
-const bentoVisualCopy: Record<Locale, { intro: string; illustrationLabel: string }> = {
+const bentoVisualCopy: Record<Locale, { illustrationLabel: string }> = {
   en: {
-    intro: "Connect your AI tools, then read and edit the pages yourself. Ask your AI to draw any page as HTML.",
-    illustrationLabel: "App captures & capability illustrations · demo content",
+    illustrationLabel: "Illustrations with sample data",
   },
   "zh-TW": {
-    intro: "接上 AI 工具，頁面打開就能看、能改。想換個樣子，請 AI 把頁面畫成 HTML。",
-    illustrationLabel: "App 畫面與能力示意 · 使用示範內容",
+    illustrationLabel: "功能示意 · 示範資料",
   },
   "zh-CN": {
-    intro: "接上 AI 工具，页面打开就能看、能改。想换个样子，让 AI 把页面画成 HTML。",
-    illustrationLabel: "App 画面与能力示意 · 使用示范内容",
+    illustrationLabel: "功能示意 · 示范数据",
   },
 };
 
@@ -70,36 +67,27 @@ function BentoCell({
 }
 
 /* Per-cell layout, accent, land order, and artifact. Copy comes from the
-   dictionary and joins by id. Wide desktops use three tracks: three singles,
-   then the full-width sources card (copy beside its wall), then two rows of
-   three singles, so the ten cells leave no holes. Narrower screens pair every
-   cell (two tracks, five rows) or stack them (one). */
+   dictionary and joins by id. Split cards put the copy beside the artifact. */
 type CellLayout = "single" | "split";
 const cellChrome: Record<string, { accent: string; delayMs: number; layout?: CellLayout }> = {
-  steep: { accent: "var(--o-sage)", delayMs: 0 },
-  lock: { accent: "var(--o-sage)", delayMs: 40 },
-  "repo-wiki": { accent: "var(--o-sage)", delayMs: 80 },
-  sources: { accent: "var(--o-warm)", delayMs: 120, layout: "split" },
-  obsidian: { accent: "var(--o-warm)", delayMs: 160 },
-  tools: { accent: "var(--o-warm)", delayMs: 180 },
-  "web-access": { accent: "var(--o-warm)", delayMs: 200 },
-  spaces: { accent: "var(--o-warm)", delayMs: 220 },
-  topics: { accent: "var(--o-warm)", delayMs: 240 },
-  history: { accent: "var(--o-warm)", delayMs: 260 },
+  sources: { accent: "var(--o-warm)", delayMs: 0, layout: "split" },
+  "repo-wiki": { accent: "var(--o-sage)", delayMs: 40, layout: "split" },
 };
 const layoutClass: Record<CellLayout, string> = {
   single: "",
-  split: "wc-cellWide wc-cellSplit xl:col-span-3",
+  split: "wc-cellWide wc-cellSplit md:col-span-2",
 };
 
 export function BentoSection({
   cells,
   locale = "en",
   title,
+  intro,
 }: {
   readonly cells: readonly BentoCellCopy[];
   readonly locale?: Locale;
   readonly title: string;
+  readonly intro: string;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [stage, setStage] = useState<Stage>("final");
@@ -131,17 +119,17 @@ export function BentoSection({
   const delay = (ms: number) => (played ? `${ms}ms` : "0ms");
 
   return (
-    <section ref={sectionRef} data-home-reveal="section" className="px-6 py-20 sm:py-24">
+    <section ref={sectionRef} data-home-reveal="section" className="px-6 py-12 sm:py-16">
       <div className="mx-auto max-w-6xl">
         <div className={homeSectionHeadClass}>
           <h2 className={`max-w-xl ${homeSectionTitleClass}`}>
             <HomeReadableText>{title}</HomeReadableText>
           </h2>
           <p data-capabilities-intro className="max-w-[38ch] text-base leading-7 text-pretty text-[var(--o-text-secondary)]">
-            {visual.intro}
+            {intro}
           </p>
         </div>
-        <div className="wc-capabilityGrid mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
+        <div className="wc-capabilityGrid mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
           {cells.map((cell) => {
             const chrome = cellChrome[cell.id];
             if (!chrome) return null;
