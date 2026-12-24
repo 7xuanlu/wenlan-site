@@ -16,7 +16,7 @@ export const WENLAN_RELEASE = {
       id: "windows-desktop-x64",
       href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/Wenlan_0.24.2_x64-setup.exe`,
       format: "EXE",
-      size: "98.0 MiB",
+      size: "99.1 MiB",
       guideHref:
         "https://github.com/wenlan-app/wenlan/blob/v0.24.2/README.md#desktop-app",
     },
@@ -30,7 +30,7 @@ export const WENLAN_RELEASE = {
       id: "macos-arm64",
       href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/Wenlan_0.24.2_aarch64.dmg`,
       format: "DMG",
-      size: "136.3 MiB",
+      size: "137.5 MiB",
       guideHref:
         "https://github.com/wenlan-app/wenlan/blob/v0.24.2/README.md#desktop-app",
     },
