@@ -52,7 +52,7 @@ export function SharedBrain({ locale }: { readonly locale: Locale }) {
           <EvidenceImage src={wide} width={2240} height={1800} locale={locale} alt={copy.alt} caption={copy.caption}
             showCaption={false} showExpandAction={false} mobileZoomWidth={1120} detailZoomWidth={1680}
             preview={<>
-              <Image src={narrow} width={1160} height={1800} alt={copy.alt} loading="lazy" sizes="calc(100vw - 48px)" className="block h-auto w-full rounded-xl sm:hidden" />
+              <Image src={narrow} width={1160} height={1800} alt={copy.narrowAlt} loading="lazy" sizes="calc(100vw - 48px)" className="block h-auto w-full rounded-xl sm:hidden" />
               <Image src={wide} width={2240} height={1800} alt={copy.alt} loading="lazy" sizes="(max-width: 1199px) calc(100vw - 48px), 1152px" className="hidden h-auto w-full rounded-xl sm:block" />
             </>} />
         </div>

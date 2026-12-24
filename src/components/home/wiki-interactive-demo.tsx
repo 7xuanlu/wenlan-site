@@ -50,6 +50,7 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
   const recentNotes = [...new Set([...[...pageTrail].reverse(), ...notes.map((note) => note.id)])].slice(0, 3).map((id) => notes.find((note) => note.id === id)!);
   // The list a page was opened from, so Back returns there.
   const [openedFrom, setOpenedFrom] = useState<{ destination: DemoDestination; spaceId: string | null; trail: string[] } | null>(null);
+  const [graphFromPages, setGraphFromPages] = useState(false);
   const [opened, setOpened] = useState<string[]>([]);
   const [tag, setTag] = useState<string | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
@@ -212,6 +213,7 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
   const goBack = () => {
     if (current) back();
     else if (destination === "spaces" && spaceId) navigate("spaces");
+    else if (destination === "graph" && graphFromPages) navigate("pages");
     else if (destination !== "note") navigate("note");
     else if (openedFrom) { navigate(openedFrom.destination, openedFrom.spaceId); setPageTrail(openedFrom.trail); setOpenedFrom(null); }
     else if (pageTrail.length > 1) { moved.current = true; dismiss(); setTag(null); setAllSources(false); setPageTrail((trail) => trail.slice(0, -1)); }
@@ -238,7 +240,7 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
         {destination !== "note" ? <div data-demo-collection={destination}>
           {!(destination === "spaces" && selectedSpace) && <div className="mb-7 flex items-center justify-between gap-4">
             <h3 className="font-serif text-[27px] font-semibold">{shell[destination]}</h3>
-            {destination === "pages" && <button type="button" data-demo-open-graph onClick={() => navigate("graph")} className={`${focusClass} flex min-h-9 cursor-pointer items-center gap-1.5 rounded px-2 text-[13px] text-[#586174] hover:bg-[#f1f1f3]`}><NativeRailIcon name="graph" size={16} />{shell.graph}</button>}
+            {destination === "pages" && <button type="button" data-demo-open-graph onClick={() => { setGraphFromPages(true); navigate("graph"); }} className={`${focusClass} flex min-h-9 cursor-pointer items-center gap-1.5 rounded px-2 text-[13px] text-[#586174] hover:bg-[#f1f1f3]`}><NativeRailIcon name="graph" size={16} />{shell.graph}</button>}
           </div>}
           {destination === "search" && <input data-demo-search autoFocus type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={shell.query} aria-label={shell.search} className="mb-5 w-full rounded-md border border-[#e3e7ee] bg-white px-3 py-2 text-sm outline-offset-2 focus:outline-[#5e58c8]" />}
           {destination === "spaces" ? <WikiDemoSpaces locale={locale} spaces={spaces} selected={selectedSpace} onSelect={(id) => navigate("spaces", id)} onOpenNote={selectNote} />
@@ -291,7 +293,7 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
           <div className="wiki-demo-info-body">
             <section><h4>{info.details}</h4><p className="text-xs text-[#586174]">{info.wiki} · v{activeNote.version} · {sourceResources.length} {copy.sources}{memoryResources.length > 0 && <> · {memoryResources.length} {shell.memories}</>}</p></section>
             <section data-demo-local-graph>
-              <div className="flex items-center justify-between"><h4>{info.graph}</h4><button type="button" onClick={() => { setGraphSelection(activeNote.id); navigate("graph"); }} className={`${focusClass} text-[11px] text-[#5e58c8] hover:underline`}>{info.openGraph} ↗</button></div>
+              <div className="flex items-center justify-between"><h4>{info.graph}</h4><button type="button" onClick={() => { setGraphSelection(activeNote.id); setGraphFromPages(false); navigate("graph"); }} className={`${focusClass} text-[11px] text-[#5e58c8] hover:underline`}>{info.openGraph} ↗</button></div>
               <WikiDemoGraph center={activeNote} ids={graphIds} resources={resources} reference={reference} compact />
             </section>
             <section className="wiki-demo-compact-links"><div className="flex items-center justify-between"><h4>{copy.sources} <span className="font-normal text-[#586174]">{filtered.length}</span></h4>{tag && <button data-clear-tag type="button" onClick={() => { setTag(null); setAllSources(false); }} className={`${focusClass} text-[10px] text-[#5e58c8] underline underline-offset-2`}>{copy.all}</button>}</div>
