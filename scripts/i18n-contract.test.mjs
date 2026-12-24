@@ -2561,7 +2561,7 @@ test("home SEO copy and hero present the studio positioning in all locales", asy
     [
       "One brain for you,",
       "your team, and your agents.",
-      "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
+      "It remembers your decisions, keeps docs current with sources, and syncs rules and skills to your agents.",
     ],
   );
 
@@ -2574,7 +2574,7 @@ test("home SEO copy and hero present the studio positioning in all locales", asy
         eyebrow: /^$/,
         pre: /^你、團隊與 AI 代理$/,
         emphasis: /共用一個大腦。/,
-        description: "讓文件保持最新，把規則和技能同步到 AI 代理讀取的檔案。把筆記和記憶整理成可追溯來源的頁面，在下次對話中沿用先前的成果。",
+        description: "它記得你的決定，讓文件保持最新、附上出處，並把規則和技能同步給你的 AI 代理。",
       },
     },
     "zh-CN": {
@@ -2585,7 +2585,7 @@ test("home SEO copy and hero present the studio positioning in all locales", asy
         eyebrow: /^$/,
         pre: /^你、团队和智能体$/,
         emphasis: /共用一个大脑。/,
-        description: "让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。",
+        description: "它记得你的决定，让文档保持最新、附上出处，并把规则和技能同步给你的智能体。",
       },
     },
   };

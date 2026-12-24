@@ -1,5 +1,26 @@
 # Homepage presentation contract
 
+## Current shape — 2026-12-24 (approved 2026-12-24)
+
+This replaces the section order, the feature cards, the graph, the interactive
+demos and the retrieval bars described below; those notes stay as history.
+
+Each section answers one question a first-time visitor has, in this order. Cut a
+section that answers none, or that repeats another.
+
+1. What is it, and how do I try it: headline, start command, the README picture.
+2. Why care: the problem, pages that catch up together (clip, then Steep by its
+   benefit first and its name second), checked citations (one good, one weak),
+   rules, team (clip).
+3. Why not what I use: Notion or Obsidian.
+4. Does it fit my files: what to bring in, and pages about code.
+5. Can I trust it: what stays on the computer and what goes online.
+6. Start: the command and two prompts to try.
+
+Pictures and clips are real screens on sample data, and say so. Clips are local,
+silent, and load only when played. Claims match a default install: Wenlan flags
+pages, and the person's AI tool writes the update. Opening lines match the README.
+
 ## Section headings and product evidence — current local preview
 
 The graph and update sections put their primary heading and concise explanation
@@ -415,6 +436,14 @@ Use the approved README English, Traditional Chinese and Simplified Chinese PNGs
 ### Steep capability motion
 
 Preserve the existing source/memory inputs and three result drawings shown in the user's 2026-10-17 21:51 reference. The process uses mineral blue (#638DA5 light / #8FB1C5 dark), while memory, graph and warning glyphs retain their semantic colors. The center uses the canvas background and three stationary arcs, not a rotating loading indicator. Incoming traces arrive in 850ms; then each arc, branch and result shares a 720ms reveal, with 1400ms between results. Finish in 5.05s and remain still. Selecting a result completes the intro and highlights its relationship without restarting playback or adding a background. Reduced motion shows the finished state. Other cards and the accepted static update illustration are unchanged.
+
+## One-brain picture and the new sidebar (2026-12-23)
+
+`public/images/home/shared-brain/{locale}.webp` is the README's picture, at full size,
+re-encoded only; `{locale}-narrow.webp` stacks its two terminals
+and the cited line for phones. The README and this picture change together.
+The interactive hero demo draws the same left sidebar the app shows from 0.24.2:
+Search, Activity, Pages, Rules, Skills, Recent, Spaces, Settings.
 
 ## Rules, team and "Already use Notion or Obsidian?" sections (2026-12-23)
 

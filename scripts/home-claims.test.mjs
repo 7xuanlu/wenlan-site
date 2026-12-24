@@ -268,9 +268,9 @@ const oldClaims = {
 
 test("hero names the studio and describes knowledge that can be revised without an accuracy guarantee", () => {
   const expected = {
-    en: { eyebrow: "", headline: ["One brain for you,", "your team, and your agents."], description: "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions." },
-    "zh-TW": { eyebrow: "", headline: ["你、團隊與 AI 代理", "共用一個大腦。"], description: "讓文件保持最新，把規則和技能同步到 AI 代理讀取的檔案。把筆記和記憶整理成可追溯來源的頁面，在下次對話中沿用先前的成果。" },
-    "zh-CN": { eyebrow: "", headline: ["你、团队和智能体", "共用一个大脑。"], description: "让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。" },
+    en: { eyebrow: "", headline: ["One brain for you,", "your team, and your agents."], description: "It remembers your decisions, keeps docs current with sources, and syncs rules and skills to your agents." },
+    "zh-TW": { eyebrow: "", headline: ["你、團隊與 AI 代理", "共用一個大腦。"], description: "它記得你的決定，讓文件保持最新、附上出處，並把規則和技能同步給你的 AI 代理。" },
+    "zh-CN": { eyebrow: "", headline: ["你、团队和智能体", "共用一个大脑。"], description: "它记得你的决定，让文档保持最新、附上出处，并把规则和技能同步给你的智能体。" },
   };
   for (const [locale, dictionary] of Object.entries(dictionaryByLocale)) {
     const hero = dictionary.home.content.redesign.hero;
@@ -451,17 +451,32 @@ test("context token figures are not attributed to LongMemEval retrieval quality"
     assert.match(bars.footnote, /LoCoMo/);
     assert.doesNotMatch(JSON.stringify(bars.bars), /500|CE-reranked/);
   }
-  const home = readFileSync(new URL("../src/app/_pages/home.tsx", import.meta.url), "utf8");
-  assert.match(home, /43d905dceb92b7f6f454443c1097f090c3b61170/);
-  assert.match(home, /integrations\.tokenUnit/);
-  assert.match(home, /integrations\.contextScope/);
-  assert.match(home, /integrations\.recallScope/);
 });
 
-test("the ownership section says where files live without the stale model line", () => {
-  const home = readFileSync(new URL("../src/app/_pages/home.tsx", import.meta.url), "utf8");
-  assert.match(home, /title: "Pages are plain files you keep\."/);
-  assert.match(home, /Pages are Markdown files you can open in any editor\./);
-  assert.match(home, /You decide which AI tools can read them\./);
-  assert.doesNotMatch(home, /Cloud models receive|雲端模型會接收|云端模型会接收/);
+test("the data section says what stays local and what goes online in every locale", () => {
+  const expected = {
+    en: { local: /both on your computer/, provider: /may send what it reads from Wenlan to its provider/, online: /search model downloads once/ },
+    "zh-TW": { local: /都在你的電腦上/, provider: /可能會把從 Wenlan 讀到的內容傳給它的服務商/, online: /搜尋模型只下載一次/ },
+    "zh-CN": { local: /都在你的电脑上/, provider: /可能会把从 Wenlan 读到的内容传给它的服务商/, online: /搜索模型只下载一次/ },
+  };
+  for (const [locale, { local, provider, online }] of Object.entries(expected)) {
+    const [saved, cloud, network] = storyCopyByLocale[locale].trust.items;
+    assert.match(saved.body, local, locale);
+    assert.match(cloud.body, provider, locale);
+    assert.match(network.body, online, locale);
+  }
+});
+
+test("homepage claims stay within what a default install does", () => {
+  const { staysCurrent, start } = storyCopyByLocale.en;
+  // New installs flag pages; the person's own AI tool writes the update.
+  assert.match(staysCurrent.body, /Wenlan flags every page that cites it, and your AI tool can update them/);
+  // Setting a memory aside on a disagreement needs automatic Steep, which new installs start without.
+  assert.match(staysCurrent.points.find(({ title }) => title === "Or let it run by itself").body, /^Turn on automatic Steep .* set that memory aside/);
+  // `wenlan setup` does not connect GitHub Copilot.
+  assert.match(start.steps[0].body, /GitHub Copilot connects from the desktop app/);
+  for (const locale of ["en", "zh-TW", "zh-CN"]) {
+    const { trust, bring, team, alreadyUse, staysCurrent: pages } = storyCopyByLocale[locale];
+    assert.doesNotMatch(JSON.stringify([trust, bring, team, alreadyUse, pages]), /guarantee|always correct|never forget|保證正確|保证正确/i, locale);
+  }
 });

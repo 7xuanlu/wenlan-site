@@ -2283,7 +2283,7 @@ export const docPages: DocPage[] = [
         heading: "Inspect connections in the graph",
         aliases: ["quick-answer-what-an-ai-agent-knowledge-graph-adds"],
         body: [
-          "In the desktop sidebar, open Graph. Use Filter nodes to find a person or project, then select a node. The inspector shows its Connections; select a connection or Open details to investigate further. Check the source material before relying on a relationship.",
+          "Open Pages from the left sidebar, then select Graph. Use Filter nodes to find a person or project, then select a node. The inspector shows its Connections; select a connection or Open details to investigate further. Check the source material before relying on a relationship.",
           "For a fictional example, imagine the graph links Maya to the Harbor project. Selecting Maya lets you inspect that connection and follow it to the related item. The relationship is a lead to verify, not proof that Maya currently owns the project.",
         ],
       },
@@ -2859,7 +2859,7 @@ export const docPages: DocPage[] = [
       "deletion controls",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-10-27",
+    updatedAt: "2026-12-24",
     author: DEFAULT_AUTHOR,
     readingTime: "7 min read",
     summary: [
@@ -2916,6 +2916,8 @@ export const docPages: DocPage[] = [
         body: [
           "Wenlan downloads a local search embedding model at first launch. Storage, embedding, deduplication, and hybrid search do not require an additional language model or Anthropic API key.",
           "ANTHROPIC_API_KEY is only used when you explicitly opt into daemon-side Anthropic work with the key setup path. Optional model and API paths can add heavier language features, but they are not required for the basic memory loop.",
+          "Automatic Steep is off on new installs. If you turn it on, Wenlan also reads Claude Code's and Codex's own notes and your conversations with them, and saves points as memories. Any cloud model you choose receives the text it works on. Anthropic receives text from those notes and conversations, through your Anthropic model or your installed Claude Code. Run wenlan steep disable to turn it off.",
+          "When you hand off work, Wenlan can add later messages from that conversation to it, even with automatic Steep off.",
         ],
       },
       {
@@ -2923,6 +2925,7 @@ export const docPages: DocPage[] = [
         body: [
           "If a memory is wrong, capture the correction with why it supersedes the old fact. If a memory should be removed entirely, use /wenlan forget with the memory ID.",
           "Delete and forget operations are separate from service uninstall. For pages, inspect the Markdown directly. User-edited pages are treated carefully so automated distillation does not overwrite human work casually.",
+          "From v0.24.2, deleting a memory for good also removes its text from the shared folder, refused captures, and the delete record. The words of a search are erased after 90 days.",
         ],
       },
       {

@@ -7,10 +7,10 @@ import { getDemoLibrary, libraryCopy } from "./wiki-demo-library";
 import { demoCopy, inspectorCopy, getDemoSourcePreview, type DemoKind, type DemoResource } from "./wiki-demo-data";
 import { WikiDemoGraph } from "./wiki-demo-graph";
 import { WikiReaderContent } from "./wiki-reader-content";
-import { DemoIconRail, NativeRailIcon, ShellIcon, shellCopy, type DemoDestination } from "./wiki-demo-shell";
+import { DemoSidebar, NativeRailIcon, ShellIcon, shellCopy, type DemoDestination } from "./wiki-demo-shell";
 import { WikiDemoSpaces } from "./wiki-demo-spaces";
-import { WikiDemoSources, isDemoSource, type DemoSourceFilter } from "./wiki-demo-sources";
-import { WikiDemoTopics, type TopicFilter } from "./wiki-demo-topics";
+import { isDemoSource } from "./wiki-demo-sources";
+import { WikiDemoSection } from "./wiki-demo-sections";
 import { WikiLibraryGraph } from "./wiki-library-graph";
 import { getDemoGraphEdges, getDemoGraphNeighbors } from "./wiki-library-graph-data";
 
@@ -34,23 +34,23 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
   const shell = shellCopy[locale];
   const info = inspectorCopy[locale];
   const [allSources, setAllSources] = useState(false);
-  const [destination, setDestination] = useState<DemoDestination>("wiki");
+  const [destination, setDestination] = useState<DemoDestination>("note");
   const [query, setQuery] = useState("");
-  const [sourceFilter, setSourceFilter] = useState<DemoSourceFilter>("all");
-  const [sourceQuery, setSourceQuery] = useState("");
-  const [topicFilter, setTopicFilter] = useState<TopicFilter>("all");
-  const [topicQuery, setTopicQuery] = useState("");
   const [library] = useState(() => getDemoLibrary(locale));
   const { resources, notes, groups } = library;
   const labels = libraryCopy[locale];
   const [pageTrail, setPageTrail] = useState(["page-agent-loop"]);
-  const [directoryOpen, setDirectoryOpen] = useState(false);
   const [graphSelection, setGraphSelection] = useState("page-agent-loop");
   const graphInspectorRef = useRef<HTMLElement>(null);
   const [spaceId, setSpaceId] = useState<string | null>(null);
   const spaces = groups.map((group) => ({ id: group.id, title: group.id === "group-project" ? "Lumo 2.0" : group.title, notes: notes.filter((note) => note.groupId === group.id) }));
   const selectedSpace = spaces.find((space) => space.id === spaceId);
   const activeNote = notes.find((note) => note.id === pageTrail.at(-1))!;
+  // The App lists the last three pages opened; the sample starts with its first three.
+  const recentNotes = [...new Set([...[...pageTrail].reverse(), ...notes.map((note) => note.id)])].slice(0, 3).map((id) => notes.find((note) => note.id === id)!);
+  // The list a page was opened from, so Back returns there.
+  const [openedFrom, setOpenedFrom] = useState<{ destination: DemoDestination; spaceId: string | null; trail: string[] } | null>(null);
+  const [graphFromPages, setGraphFromPages] = useState(false);
   const [opened, setOpened] = useState<string[]>([]);
   const [tag, setTag] = useState<string | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
@@ -58,6 +58,8 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
+  const moved = useRef(false);
   const mobileScroll = useRef(0);
   const readerHeading = useRef<HTMLHeadingElement>(null);
   const originRef = useRef<HTMLElement | null>(null);
@@ -99,13 +101,15 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
     const above = window.innerHeight - rect.bottom < 270 && rect.top > 270;
     setPreview({ resource, anchor, width, left: Math.max(12, Math.min(rect.left, window.innerWidth - width - 12)), top: above ? rect.top - 8 : rect.bottom + 8, above });
   };
-  const selectNote = (id: string, remember = true) => {
-    dismiss(); setOpened([]); setTag(null); setAllSources(false); setDestination("wiki"); setQuery(""); setDirectoryOpen(false);
+  const selectNote = (id: string) => {
+    moved.current = true;
+    setOpenedFrom(destination === "note" ? null : { destination, spaceId, trail: pageTrail });
+    dismiss(); setOpened([]); setTag(null); setAllSources(false); setDestination("note"); setQuery("");
     keyboardPreview.current = false;
-    if (remember) setPageTrail((trail) => trail.at(-1) === id ? trail : [...trail, id]);
+    setPageTrail((trail) => trail.at(-1) === id ? trail : [...trail, id]);
   };
   const openResource = (resource: DemoResource, anchor?: HTMLElement) => {
-    if (destination === "wiki" && resource.kind === "page" && notes.some((note) => note.id === resource.id)) { selectNote(resource.id); return; }
+    if (destination === "note" && resource.kind === "page" && notes.some((note) => note.id === resource.id)) { selectNote(resource.id); return; }
     dismiss();
     keyboardPreview.current = false;
     if (!current) {
@@ -136,6 +140,10 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (contentRef.current) contentRef.current.scrollTop = 0;
     mobileScroll.current = 0;
+    // The pressed control can disappear with its screen; keep keyboard focus in the demo.
+    const focused = document.activeElement;
+    if (moved.current && (!focused || focused === document.body || focused.matches(":disabled"))) articleRef.current?.focus({ preventScroll: true });
+    moved.current = false;
   }, [activeNote.id, destination, spaceId]);
   useEffect(() => {
     const content = contentRef.current;
@@ -201,42 +209,48 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
       }
     });
   };
-  const navigate = (next: DemoDestination) => { dismiss(); setOpened([]); setDestination(next); setSpaceId(null); setQuery(""); setDirectoryOpen(false); };
-  const goBack = () => { if (current) back(); else if (destination === "spaces" && spaceId) setSpaceId(null); else if (destination !== "wiki") navigate("wiki"); else if (pageTrail.length > 1) { selectNote(pageTrail[pageTrail.length - 2], false); setPageTrail((trail) => trail.slice(0, -1)); } };
-  const collection = resources.filter((resource) => destination === "memories" ? resource.kind === "memory" : destination === "sources" ? isDemoSource(resource) : destination === "spaces" ? resource.kind === "page" : true).filter((resource) => !query || `${resource.title} ${resource.body}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
+  const navigate = (next: DemoDestination, space: string | null = null) => { moved.current = true; dismiss(); setOpened([]); setDestination(next); setSpaceId(space); setQuery(""); };
+  const goBack = () => {
+    if (current) back();
+    else if (destination === "spaces" && spaceId) navigate("spaces");
+    else if (destination === "graph" && graphFromPages) navigate("pages");
+    else if (destination !== "note") navigate("note");
+    else if (openedFrom) { navigate(openedFrom.destination, openedFrom.spaceId); setPageTrail(openedFrom.trail); setOpenedFrom(null); }
+    else if (pageTrail.length > 1) { moved.current = true; dismiss(); setTag(null); setAllSources(false); setPageTrail((trail) => trail.slice(0, -1)); }
+  };
+  const hasInspector = Boolean(current) || destination === "note" || destination === "graph";
+  const collection = resources.filter((resource) => !query || `${resource.title} ${resource.body}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
 
   return <div ref={rootRef} data-interactive-wiki className="min-w-0" onPointerDownCapture={(event) => { touchInteraction.current = event.pointerType === "touch"; }} onKeyDownCapture={(event) => {
     touchInteraction.current = false;
     if (event.key !== "Escape") return;
-    if (directoryOpen) { event.preventDefault(); event.stopPropagation(); setDirectoryOpen(false); rootRef.current?.querySelector<HTMLButtonElement>("[data-directory-toggle]")?.focus({ preventScroll: true }); }
-    else if (preview) { event.preventDefault(); event.stopPropagation(); dismiss(); }
+    if (preview) { event.preventDefault(); event.stopPropagation(); dismiss(); }
     else if (current) { event.preventDefault(); event.stopPropagation(); back(); }
   }}>
-    <div className="wiki-demo-shell" data-has-reader={Boolean(current)} data-destination={destination}>
+    <div className="wiki-demo-shell" data-has-reader={Boolean(current)} data-destination={destination} data-has-inspector={hasInspector}>
       <header className="wiki-demo-header">
         <span aria-hidden="true" className="hidden shrink-0 gap-1.5 sm:flex"><span className="size-2.5 rounded-full bg-[#d7d7d9]" /><span className="size-2.5 rounded-full bg-[#d7d7d9]" /><span className="size-2.5 rounded-full bg-[#d7d7d9]" /></span>
-        <button type="button" aria-label={shell.back} disabled={!current && destination === "wiki" && pageTrail.length === 1} onClick={goBack} className={`${focusClass} grid size-8 shrink-0 place-items-center rounded text-[#586174] hover:bg-[#f0f0f3] disabled:opacity-35`}><ShellIcon name="back" /></button>
-        <span className="min-w-0 self-stretch rounded-t-lg bg-white px-3 pt-4 text-xs font-medium"><span className="block truncate">{destination === "wiki" ? title : shell[destination]}</span></span>
+        <button type="button" aria-label={shell.back} disabled={!current && destination === "note" && !openedFrom && pageTrail.length === 1} onClick={goBack} className={`${focusClass} grid size-8 shrink-0 place-items-center rounded text-[#586174] hover:bg-[#f0f0f3] disabled:opacity-35`}><ShellIcon name="back" /></button>
+        <span className="min-w-0 self-stretch rounded-t-lg bg-white px-3 pt-4 text-xs font-medium"><span className="block truncate">{destination === "note" ? title : selectedSpace?.title ?? shell[destination]}</span></span>
       </header>
-      <DemoIconRail locale={locale} active={destination} onNavigate={navigate} />
-      <nav className="wiki-demo-directory" aria-label={labels.library}>
-        <div className="wiki-demo-directory-heading"><span>{labels.library}</span><span>{notes.length}</span></div>
-        <button type="button" data-directory-toggle aria-expanded={directoryOpen} aria-controls={`${previewId}-directory`} onClick={() => setDirectoryOpen((value) => !value)} className={focusClass}>{labels.library}<span>{directoryOpen ? "−" : "+"}</span></button>
-        <div id={`${previewId}-directory`} className="wiki-demo-directory-list" data-expanded={directoryOpen}>
-          {groups.map((group) => <section key={group.id}>
-            <button type="button" className={`wiki-demo-group ${focusClass}`} onClick={() => selectNote(notes.find((note) => note.groupId === group.id)!.id)}><TypeIcon kind="topic" />{group.title}</button>
-            {notes.filter((note) => note.groupId === group.id).map((note) => <button key={note.id} type="button" data-demo-note={note.id} aria-current={activeNote.id === note.id && destination === "wiki" ? "page" : undefined} onClick={() => selectNote(note.id)} className={`wiki-demo-note ${focusClass}`}><TypeIcon kind="page" /><span>{note.title}</span></button>)}
-          </section>)}
-        </div>
-      </nav>
+      <DemoSidebar locale={locale} active={destination} activeNoteId={activeNote.id} activeSpaceId={spaceId} recent={recentNotes} spaces={spaces}
+        onNavigate={navigate} onOpenNote={selectNote} onOpenSpace={(id) => navigate("spaces", id)} />
       <div ref={contentRef} className="contents">
-        <article key={`${activeNote.id}:${destination}:${spaceId ?? "all"}`} data-active-note={activeNote.id} aria-label={destination === "wiki" ? title : shell[destination]} className="wiki-demo-document px-4 py-8 text-[14px] leading-[1.85] sm:px-8 sm:py-12 lg:px-8">
-        {destination !== "wiki" ? <div data-demo-collection={destination}>
-          {!(destination === "spaces" && selectedSpace) && <h3 className="mb-7 font-serif text-[27px] font-semibold">{shell[destination]}</h3>}
+        <article ref={articleRef} tabIndex={-1} key={`${activeNote.id}:${destination}:${spaceId ?? "all"}`} data-active-note={activeNote.id} aria-label={destination === "note" ? title : shell[destination]} className="wiki-demo-document outline-none px-4 py-8 text-[14px] leading-[1.85] sm:px-8 sm:py-12 lg:px-8">
+        {destination !== "note" ? <div data-demo-collection={destination}>
+          {!(destination === "spaces" && selectedSpace) && <div className="mb-7 flex items-center justify-between gap-4">
+            <h3 className="font-serif text-[27px] font-semibold">{shell[destination]}</h3>
+            {destination === "pages" && <button type="button" data-demo-open-graph onClick={() => { setGraphFromPages(true); navigate("graph"); }} className={`${focusClass} flex min-h-9 cursor-pointer items-center gap-1.5 rounded px-2 text-[13px] text-[#586174] hover:bg-[#f1f1f3]`}><NativeRailIcon name="graph" size={16} />{shell.graph}</button>}
+          </div>}
           {destination === "search" && <input data-demo-search autoFocus type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={shell.query} aria-label={shell.search} className="mb-5 w-full rounded-md border border-[#e3e7ee] bg-white px-3 py-2 text-sm outline-offset-2 focus:outline-[#5e58c8]" />}
-          {destination === "spaces" ? <WikiDemoSpaces locale={locale} spaces={spaces} selected={selectedSpace} onSelect={setSpaceId} onOpenNote={selectNote} />
-            : destination === "topics" ? <WikiDemoTopics locale={locale} topics={topics} filter={topicFilter} query={topicQuery} onFilterChange={(value) => { dismiss(); setOpened([]); setTopicFilter(value); }} onQueryChange={(value) => { dismiss(); setOpened([]); setTopicQuery(value); }} onOpen={openResource} />
-            : destination === "sources" ? <WikiDemoSources locale={locale} resources={resources} reference={reference} filter={sourceFilter} query={sourceQuery} onFilterChange={(value) => { dismiss(); setOpened([]); setSourceFilter(value); }} onQueryChange={(value) => { dismiss(); setOpened([]); setSourceQuery(value); }} />
+          {destination === "spaces" ? <WikiDemoSpaces locale={locale} spaces={spaces} selected={selectedSpace} onSelect={(id) => navigate("spaces", id)} onOpenNote={selectNote} />
+            : destination === "pages" ? <div className="space-y-6" data-demo-pages>
+              {groups.map((group) => <section key={group.id}>
+                <h4 className="mb-1 text-xs font-semibold text-[#586174]">{group.title}</h4>
+                {notes.filter((note) => note.groupId === group.id).map((note) => <button key={note.id} type="button" data-demo-page={note.id} onClick={() => selectNote(note.id)} className={`wiki-demo-note ${focusClass}`}><TypeIcon kind="page" /><span>{note.title}</span></button>)}
+              </section>)}
+            </div>
+            : destination === "activity" || destination === "rules" || destination === "skills" ? <WikiDemoSection locale={locale} section={destination} onOpenNote={selectNote} />
             : destination === "graph" ? <WikiLibraryGraph locale={locale} resources={resources} notes={notes} selectedId={selectedGraphResource.id} onSelect={selectGraphNode} onPreview={(id, anchor) => { const resource = resources.find((item) => item.id === id); if (resource && !touchInteraction.current) showPreview(resource, anchor); }} onPreviewEnd={scheduleClose} />
             : <ul className="divide-y divide-[#e3e7ee]">{collection.map((resource) => <li key={resource.id}>{reference(resource.id, undefined, true)}</li>)}{collection.length === 0 && <li className="py-6 text-sm text-[#586174]">{shell.none}</li>}</ul>}
         </div> : <>
@@ -244,7 +258,7 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
           <div className="wiki-demo-note-body"><WikiReaderContent body={activeNote.body} title={title} renderReference={(id, label) => reference(id, label)} /></div>
         </>}
         </article>
-        {destination === "spaces" || ((destination === "sources" || destination === "topics") && !current) ? null : current ? <aside data-demo-reader={current.id} className="flex h-[650px] min-w-0 flex-col border-t border-[#e3e7ee] bg-[#fcfcfb] sm:h-[720px] sm:border-t-0 sm:border-l">
+        {!hasInspector ? null : current ? <aside data-demo-reader={current.id} className="flex h-[650px] min-w-0 flex-col border-t border-[#e3e7ee] bg-[#fcfcfb] sm:h-[720px] sm:border-t-0 sm:border-l">
           <header className="flex items-center gap-2 border-b border-[#e3e7ee] px-3 py-2">
             <button type="button" data-reader-back aria-label={copy.back} onClick={back} className={`${focusClass} size-9 shrink-0 rounded hover:bg-[#f1f1f3]`}>←</button>
             <span className="flex flex-1 items-center gap-1.5 text-xs text-[#586174]"><TypeIcon kind={current.kind} />{copy.kind[current.kind]}</span>
@@ -279,7 +293,7 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
           <div className="wiki-demo-info-body">
             <section><h4>{info.details}</h4><p className="text-xs text-[#586174]">{info.wiki} · v{activeNote.version} · {sourceResources.length} {copy.sources}{memoryResources.length > 0 && <> · {memoryResources.length} {shell.memories}</>}</p></section>
             <section data-demo-local-graph>
-              <div className="flex items-center justify-between"><h4>{info.graph}</h4><button type="button" onClick={() => { setGraphSelection(activeNote.id); navigate("graph"); }} className={`${focusClass} text-[11px] text-[#5e58c8] hover:underline`}>{info.openGraph} ↗</button></div>
+              <div className="flex items-center justify-between"><h4>{info.graph}</h4><button type="button" onClick={() => { setGraphSelection(activeNote.id); setGraphFromPages(false); navigate("graph"); }} className={`${focusClass} text-[11px] text-[#5e58c8] hover:underline`}>{info.openGraph} ↗</button></div>
               <WikiDemoGraph center={activeNote} ids={graphIds} resources={resources} reference={reference} compact />
             </section>
             <section className="wiki-demo-compact-links"><div className="flex items-center justify-between"><h4>{copy.sources} <span className="font-normal text-[#586174]">{filtered.length}</span></h4>{tag && <button data-clear-tag type="button" onClick={() => { setTag(null); setAllSources(false); }} className={`${focusClass} text-[10px] text-[#5e58c8] underline underline-offset-2`}>{copy.all}</button>}</div>
@@ -322,5 +336,10 @@ export function WikiInteractiveDemo({ locale }: { locale: Locale }) {
       <div className="line-clamp-5"><WikiReaderContent body={preview.resource.body} title={preview.resource.title} compact /></div>
       <p className="mt-3 border-t border-[#e3e7ee] pt-2 text-[10px] text-[#586174]">{preview.resource.kind === "tag" ? copy.filter : copy.open}</p>
     </div>, document.body)}
+    <p className="wiki-demo-provenance">
+      {copy.sampleLibrary}{" · "}
+      <span className="wiki-demo-pointer-hint">{copy.hint}</span>
+      <span className="wiki-demo-touch-hint">{copy.touchHint}</span>
+    </p>
   </div>;
 }

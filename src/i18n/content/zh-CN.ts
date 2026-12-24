@@ -11,7 +11,7 @@ export const zhCNContent = {
   },
   home: {
     status: "translated",
-    sourceHash: "570c1223cb4ffd5e8dc5bae12e50c4fd3ed52a090b52b914d1e522d74bb2bd45",
+    sourceHash: "1136d1a7db41df9e85678b27613061eda43700882e20ee5e165c6e9022fb0da1",
     content: {
       seo: {
         title: "文澜 Wenlan｜开源的 AI 记忆、技能和知识库，个人和团队都能用",
@@ -552,7 +552,7 @@ export const zhCNContent = {
         hero: {
           eyebrow: "",
           headline: { pre: "你、团队和智能体", emphasis: "共用一个大脑。", post: "" },
-          description: "让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。",
+          description: "它记得你的决定，让文档保持最新、附上出处，并把规则和技能同步给你的智能体。",
           worksWithLabel: "可搭配",
         },
         fit: {
@@ -922,13 +922,13 @@ export const zhCNContent = {
             },
             {
               id: "repo-wiki",
-              title: "代码也有页面",
-              body: "让 AI 工具为代码库写页面，带图表，每篇都连到它依据的代码行。代码一改，页面就会被标出来等着更新。",
+              title: "文档跟着代码走",
+              body: "AI 工具为代码库写页面，每篇都连到它依据的代码行。代码一改，一个 pull request 就能更新页面，并修正现有文档中和代码不再相符的句子。",
             },
             {
               id: "sources",
-              title: "带进你已有的资料",
-              body: "笔记软件、文件、AI 对话、链接和代码。每个来源都保留链接，页面才能引用。",
+              title: "文件、笔记和对话",
+              body: "每个来源都保留链接，页面才能引用。",
             },
             {
               id: "obsidian",

@@ -11,7 +11,7 @@ export const zhTWContent = {
   },
   home: {
     status: "translated",
-    sourceHash: "570c1223cb4ffd5e8dc5bae12e50c4fd3ed52a090b52b914d1e522d74bb2bd45",
+    sourceHash: "1136d1a7db41df9e85678b27613061eda43700882e20ee5e165c6e9022fb0da1",
     content: {
       seo: {
         title: "文瀾 Wenlan｜開源的 AI 記憶、技能和知識庫，個人和團隊都能用",
@@ -552,7 +552,7 @@ export const zhTWContent = {
         hero: {
           eyebrow: "",
           headline: { pre: "你、團隊與 AI 代理", emphasis: "共用一個大腦。", post: "" },
-          description: "讓文件保持最新，把規則和技能同步到 AI 代理讀取的檔案。把筆記和記憶整理成可追溯來源的頁面，在下次對話中沿用先前的成果。",
+          description: "它記得你的決定，讓文件保持最新、附上出處，並把規則和技能同步給你的 AI 代理。",
           worksWithLabel: "可搭配",
         },
         fit: {
@@ -922,13 +922,13 @@ export const zhTWContent = {
             },
             {
               id: "repo-wiki",
-              title: "程式碼也有頁面",
-              body: "請 AI 工具為程式庫寫頁面，附圖表，每篇都連到它依據的程式碼行。程式碼一改，頁面就會被標出來等著更新。",
+              title: "文件跟著程式碼走",
+              body: "AI 工具為程式庫寫頁面，每篇都連到它依據的程式碼行。程式碼一改，一個 pull request 就能更新頁面，並修正現有文件中和程式碼不再相符的句子。",
             },
             {
               id: "sources",
-              title: "帶進你已有的資料",
-              body: "筆記軟體、檔案、AI 對話、連結和程式碼。每個來源都保留連結，頁面才能引用。",
+              title: "檔案、筆記和對話",
+              body: "每個來源都保留連結，頁面才能引用。",
             },
             {
               id: "obsidian",
