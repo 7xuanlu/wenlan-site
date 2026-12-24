@@ -1,6 +1,6 @@
 # Homepage presentation contract
 
-## Current shape — 2026-12-24 (draft, waiting for the owner's yes)
+## Current shape — 2026-12-24 (approved 2026-12-24)
 
 This replaces the section order, the feature cards, the graph, the interactive
 demos and the retrieval bars described below; those notes stay as history.
