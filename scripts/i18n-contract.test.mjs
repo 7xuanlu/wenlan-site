@@ -2549,7 +2549,7 @@ test("home SEO copy and hero present the studio positioning in all locales", asy
   );
   assert.equal(
     content.enContent.home.content.seo.description,
-    "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
+    "Tell one agent, and the others know it. Wenlan remembers your decisions, keeps docs current with sources, and syncs rules and skills to your agents.",
   );
   assert.equal(content.enContent.home.content.redesign.hero.eyebrow, "");
   assert.deepEqual(
@@ -2822,7 +2822,7 @@ test("English core content records the current SEO title and description subset"
   );
   assert.equal(
     content.enContent.home.content.seo.description,
-    "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
+    "Tell one agent, and the others know it. Wenlan remembers your decisions, keeps docs current with sources, and syncs rules and skills to your agents.",
   );
   assert.equal(
     content.enContent.about.content.seo.title,

@@ -14,7 +14,7 @@ export default async function Image() {
             <div>your team, and your agents.</div>
           </div>
         }
-        description="Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions."
+        description="Tell one agent, and the others know it. Wenlan remembers your decisions, keeps docs current with sources, and syncs rules and skills to your agents."
         titleSize={44}
       />
     );
