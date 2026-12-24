@@ -11,12 +11,12 @@ export const zhCNContent = {
   },
   home: {
     status: "translated",
-    sourceHash: "1136d1a7db41df9e85678b27613061eda43700882e20ee5e165c6e9022fb0da1",
+    sourceHash: "042bb921d3d0034d00bd9dd3e4c63171197423d81c334a9381be5ee72ed1df7e",
     content: {
       seo: {
         title: "文澜 Wenlan｜开源的 AI 记忆、技能和知识库，个人和团队都能用",
         description:
-          "文澜 Wenlan · 让文档保持最新，把规则和技能同步到智能体读取的文件。把笔记和记忆整理成可追溯来源的页面，在下次对话中沿用之前的成果。",
+          "文澜 Wenlan · 告诉一个智能体，其他的也都知道。Wenlan 记得你的决定，让文档保持最新、附上出处，并把规则和技能同步给你的智能体。",
       },
       nav: {
         schemaName: "Wenlan 文澜网站导航",

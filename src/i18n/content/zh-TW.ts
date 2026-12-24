@@ -11,12 +11,12 @@ export const zhTWContent = {
   },
   home: {
     status: "translated",
-    sourceHash: "1136d1a7db41df9e85678b27613061eda43700882e20ee5e165c6e9022fb0da1",
+    sourceHash: "042bb921d3d0034d00bd9dd3e4c63171197423d81c334a9381be5ee72ed1df7e",
     content: {
       seo: {
         title: "文瀾 Wenlan｜開源的 AI 記憶、技能和知識庫，個人和團隊都能用",
         description:
-          "文瀾 Wenlan · 讓文件保持最新，把規則和技能同步到 AI 代理讀取的檔案。把筆記和記憶整理成可追溯來源的頁面，在下次對話中沿用先前的成果。",
+          "文瀾 Wenlan · 告訴一個 AI 代理，其他的也都知道。Wenlan 記得你的決定，讓文件保持最新、附上出處，並把規則和技能同步給你的 AI 代理。",
       },
       nav: {
         schemaName: "Wenlan 文瀾網站導覽",

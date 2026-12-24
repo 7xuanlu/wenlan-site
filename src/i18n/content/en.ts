@@ -16,7 +16,7 @@ export const enContent = {
       seo: {
         title: "Wenlan | Open-Source AI Memory, Skills and Knowledge Base",
         description:
-          "Keep docs up to date and sync rules and skills to the files your agents read. Turn notes and memories into source-backed pages and reuse artifacts across sessions.",
+          "Tell one agent, and the others know it. Wenlan remembers your decisions, keeps docs current with sources, and syncs rules and skills to your agents.",
       },
       nav: {
         schemaName: "Wenlan site navigation",
