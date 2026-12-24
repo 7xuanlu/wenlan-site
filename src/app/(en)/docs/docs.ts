@@ -764,7 +764,7 @@ export const docPages: DocPage[] = [
         heading: "Undo a change",
         id: "undo",
         body: [
-          "A change Wenlan made for you shows on the Rules or Skills page with Undo beside it, and you can undo it for 14 days. In the terminal, wenlan activity shows what changed and which tool did it, and wenlan undo lists what you can still take back.",
+          "A change Wenlan made for you shows on the Rules or Skills page with Undo beside it, and you can undo it for 14 days. In the terminal, wenlan activity shows what changed and which tool did it, and wenlan undo lists what you can still take back. From v0.24.3, See what changed on a page offers to put the earlier text back.",
         ],
         code: { label: "See and undo changes", code: undoCommands },
       },
@@ -1657,6 +1657,21 @@ export const docPages: DocPage[] = [
           "If a page builds on a page from another Space, its automatic update waits for you.",
           "Some background jobs, such as night notes and grouping conversations, no longer use Codex. They need Claude Code 2.1.299 or later, or Anthropic chosen as the synthesis model in Settings.",
           "A plain document an AI tool adds to a skill you have goes in without asking. You can undo it.",
+        ],
+        link: {
+          label: "Read the changelog",
+          href: "/docs/changelog",
+        },
+      },
+      {
+        heading: "Changes in v0.24.3",
+        id: "changes-in-v0-24-3",
+        body: [
+          "Clicking Pages opens the page you read last. Graph and Archived pages are now in the folder column there.",
+          "A page that only your AI tool wrote can now update by itself. Locked pages, some older AI pages, and pages you or a teammate edited still wait for you.",
+          "AI tools on this computer can now rename folders, and delete a folder unless it holds pages you wrote. Its pages move to Archived pages.",
+          "In the desktop app, changing an AI tool's trust level now saves. If you changed one before, check it in Settings > Connections.",
+          "A tool or terminal limited to one Space can't import chats, or read sources that belong to no Space.",
         ],
         link: {
           label: "Read the changelog",
@@ -2926,6 +2941,7 @@ export const docPages: DocPage[] = [
           "If a memory is wrong, capture the correction with why it supersedes the old fact. If a memory should be removed entirely, use /wenlan forget with the memory ID.",
           "Delete and forget operations are separate from service uninstall. For pages, inspect the Markdown directly. User-edited pages are treated carefully so automated distillation does not overwrite human work casually.",
           "From v0.24.2, deleting a memory for good also removes its text from the shared folder, refused captures, and the delete record. The words of a search are erased after 90 days.",
+          "From v0.24.3, it also takes the memory's words out of saved page exports and old links between things. Memories you deleted before are cleaned within a day, while Wenlan runs.",
         ],
       },
       {
@@ -4044,7 +4060,27 @@ export const docPages: DocPage[] = [
       {
         heading: "Current stable release",
         body: [
-          "Wenlan v0.24.2 was released on 2026-12-24. Check GitHub Releases for the latest stable version and downloads.",
+          "Wenlan v0.24.3 was released on RELEASE_DATE. Check GitHub Releases for the latest stable version and downloads.",
+        ],
+        bullets: [
+          "Activity lists changes first and says who made each one. What waits for you is at the top, and what your tools only read is under Action > Read.",
+          "Open a change to see it word by word, put the earlier text back, or restore any older version of the page.",
+          "Fix now: select text on a page of your own, say what should change, and your Claude Code rewrites only that part, with Undo beside it. The selected text, its paragraph, and your note go to Claude Code.",
+          "Read and write on one page: click anywhere and type, and the text around your cursor doesn't move.",
+          "Rename or delete a folder, drag a page into one, and make the folder column wider.",
+          "A team opens on its own Activity, in its own color, and shows only what happened in the team's Spaces.",
+          "Search tells your AI tools the day each result last changed and which pages are waiting for an update.",
+          "An AI tool you turned off is now refused when it asks Wenlan to read, not only when it saves.",
+        ],
+        link: {
+          label: "What you may notice after updating",
+          href: "/docs/upgrade-notes#changes-in-v0-24-3",
+        },
+      },
+      {
+        heading: "v0.24.2 highlights",
+        body: [
+          "v0.24.2, dated 2026-12-24, keeps each Space to itself, clears more on a permanent delete, and turns on the new sidebar.",
         ],
         bullets: [
           "An AI tool, a terminal, or a web AI app limited to one Space reads and changes only that Space. Recaps, topics, suggested links, and page updates never mix Spaces.",
