@@ -49,11 +49,11 @@ export function SharedBrain({ locale }: { readonly locale: Locale }) {
       <div className="mx-auto max-w-6xl min-w-0">
         <SectionHead id="shared-brain-heading" title={copy.title} body={copy.body} locale={locale} />
         <div className="mt-8">
-          <EvidenceImage src={wide} width={2240} height={1712} locale={locale} alt={copy.alt} caption={copy.caption}
+          <EvidenceImage src={wide} width={2240} height={1800} locale={locale} alt={copy.alt} caption={copy.caption}
             showCaption={false} showExpandAction={false} mobileZoomWidth={1120} detailZoomWidth={1680}
             preview={<>
-              <Image src={narrow} width={1160} height={1480} alt={copy.alt} loading="lazy" sizes="calc(100vw - 48px)" className="block h-auto w-full rounded-xl sm:hidden" />
-              <Image src={wide} width={2240} height={1712} alt={copy.alt} loading="lazy" sizes="(max-width: 1199px) calc(100vw - 48px), 1152px" className="hidden h-auto w-full rounded-xl sm:block" />
+              <Image src={narrow} width={1160} height={1800} alt={copy.alt} loading="lazy" sizes="calc(100vw - 48px)" className="block h-auto w-full rounded-xl sm:hidden" />
+              <Image src={wide} width={2240} height={1800} alt={copy.alt} loading="lazy" sizes="(max-width: 1199px) calc(100vw - 48px), 1152px" className="hidden h-auto w-full rounded-xl sm:block" />
             </>} />
         </div>
         <p className="mt-3 text-xs leading-relaxed text-[var(--o-text-secondary)]">{copy.caption}</p>

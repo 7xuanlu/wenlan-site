@@ -22,7 +22,7 @@ export const storyCopyByLocale = {
       title: "Save it in one tool. Use it in the next.",
       body: "Claude Code saves a decision. Later, Codex finds it, adds it to the page, and links the source. Your rules and skills stay in sync too, and you choose which pages stay private or go to your team.",
       alt: "Wenlan with a Launch plan page open. The left side shows a Private and Fern team switch, Pages, Rules, Skills, and recent pages. The line about the 30-day free trial has a source card marked source checked. Below it, Claude Code saves that decision, and later Codex adds it to the page and cites it.",
-      caption: "Sample data",
+      caption: "Sample data. Terminal text from real Claude Code and Codex runs, shortened.",
     },
     rulesSync: {
       title: "Change a rule once. Your other AI tools get it.",
@@ -77,8 +77,8 @@ export const storyCopyByLocale = {
     sharedBrain: {
       title: "在一個工具存下，其他工具也能用。",
       body: "Claude Code 存下一個決定。之後 Codex 找到它、寫進頁面，並附上來源。規則和技能也保持同步。哪些頁面自己留著、哪些給團隊，由你決定。",
-      alt: "Wenlan 打開一頁發佈計畫。左側有「私人」和 Fern 團隊的切換、頁面、規則、技能和最近的頁面。免費試用 30 天那一行有來源卡片，標示來源已核對。下方 Claude Code 存下這個決定，之後 Codex 把它寫進頁面並附上來源。",
-      caption: "示範資料",
+      alt: "Wenlan 打開一頁上市計畫。左側有「私人」和 Fern 團隊的切換、頁面、規則、技能和最近的頁面。免費試用 30 天那一行有來源卡片，標示出處核對過。下方 Claude Code 存下這個決定，之後 Codex 把它寫進頁面並附上來源。",
+      caption: "示範資料。終端機文字取自 Claude Code 和 Codex 的實際執行，有刪節。",
     },
     rulesSync: {
       title: "規則改一次，其他 AI 工具都會收到。",
@@ -133,8 +133,8 @@ export const storyCopyByLocale = {
     sharedBrain: {
       title: "在一个工具存下，其他工具也能用。",
       body: "Claude Code 存下一个决定。之后 Codex 找到它、写进页面，并附上来源。规则和技能也保持同步。哪些页面自己留着、哪些给团队，由你决定。",
-      alt: "Wenlan 打开一页发布计划。左侧有“私人”和 Fern 团队的切换、页面、规则、技能和最近的页面。免费试用 30 天那一行有来源卡片，标示来源已核对。下方 Claude Code 存下这个决定，之后 Codex 把它写进页面并附上来源。",
-      caption: "示范数据",
+      alt: "Wenlan 打开一页上市计划。左侧有“私人”和 Fern 团队的切换、页面、规则、技能和最近的页面。免费试用 30 天那一行有来源卡片，标示出处核对过。下方 Claude Code 存下这个决定，之后 Codex 把它写进页面并附上来源。",
+      caption: "示范数据。终端文字取自 Claude Code 和 Codex 的实际运行，有删节。",
     },
     rulesSync: {
       title: "规则改一次，其他 AI 工具都会收到。",
