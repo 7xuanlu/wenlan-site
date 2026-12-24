@@ -11,10 +11,10 @@ export const zhCNContent = {
   },
   home: {
     status: "translated",
-    sourceHash: "042bb921d3d0034d00bd9dd3e4c63171197423d81c334a9381be5ee72ed1df7e",
+    sourceHash: "0a1346ec7206e2ea48403b95eaa0f53b135896b3aa9a6f603247dedaa5ac567d",
     content: {
       seo: {
-        title: "文澜 Wenlan｜开源的 AI 记忆、技能和知识库，个人和团队都能用",
+        title: "文澜 Wenlan｜AI 记忆、技能和知识库，开源，个人和团队都能用",
         description:
           "文澜 Wenlan · 告诉一个智能体，其他的也都知道。Wenlan 记得你的决定，让文档保持最新、附上出处，并把规则和技能同步给你的智能体。",
       },
