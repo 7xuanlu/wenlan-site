@@ -2545,7 +2545,7 @@ test("home SEO copy and hero present the studio positioning in all locales", asy
 
   assert.equal(
     content.enContent.home.content.seo.title,
-    "Wenlan | Open-Source AI Memory, Skills and Knowledge Base",
+    "Wenlan | AI Memory, Skills and Knowledge Base, Open Source",
   );
   assert.equal(
     content.enContent.home.content.seo.description,
@@ -2596,7 +2596,7 @@ test("home SEO copy and hero present the studio positioning in all locales", asy
 
     assert.match(home.seo.title, new RegExp(`^${localeExpected.name} Wenlan｜`), `${locale}.home.seo.title.brand`);
     assert.match(home.seo.title, /知識庫|知识库/, `${locale}.home.seo.title`);
-    assert.match(home.seo.title, /開源的 AI 記憶、技能和知識庫|开源的 AI 记忆、技能和知识库/, `${locale}.home.seo.title.category`);
+    assert.match(home.seo.title, /AI 記憶、技能和知識庫，開源|AI 记忆、技能和知识库，开源/, `${locale}.home.seo.title.category`);
     assert.match(home.seo.description, /你的團隊|团队|AI 代理|智能体/, `${locale}.home.seo.description`);
     assert.match(home.seo.description, new RegExp(localeExpected.name), `${locale}.home.seo.description.name`);
     assert.match(home.redesign.hero.eyebrow, localeExpected.hero.eyebrow, `${locale}.home.hero.category`);
@@ -2818,7 +2818,7 @@ test("English core content records the current SEO title and description subset"
 
   assert.equal(
     content.enContent.home.content.seo.title,
-    "Wenlan | Open-Source AI Memory, Skills and Knowledge Base",
+    "Wenlan | AI Memory, Skills and Knowledge Base, Open Source",
   );
   assert.equal(
     content.enContent.home.content.seo.description,

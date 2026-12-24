@@ -14,7 +14,7 @@ export const enContent = {
     sourceHash: null,
     content: {
       seo: {
-        title: "Wenlan | Open-Source AI Memory, Skills and Knowledge Base",
+        title: "Wenlan | AI Memory, Skills and Knowledge Base, Open Source",
         description:
           "Tell one agent, and the others know it. Wenlan remembers your decisions, keeps docs current with sources, and syncs rules and skills to your agents.",
       },
