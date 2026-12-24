@@ -1578,7 +1578,7 @@ export const docPages: DocPage[] = [
       "Wenlan setup update",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
@@ -1642,6 +1642,25 @@ export const docPages: DocPage[] = [
         link: {
           label: "Keep rules and skills in sync",
           href: "/docs/rules-and-skills",
+        },
+      },
+      {
+        heading: "Changes in v0.24.2",
+        id: "changes-in-v0-24-2",
+        body: [
+          "The new sidebar is on. To use the old one, turn off Settings > Experiments > New sidebar and reload.",
+          "Renaming or deleting a Space disconnects the web AI apps you allowed into it. Connect them again.",
+          "In a terminal limited to one Space, wenlan activity, wenlan undo, and changing Spaces are refused.",
+          "On macOS and Linux, other accounts on the computer can no longer open Wenlan's data folder.",
+          "An AI tool shows you the step for a team change instead of making it. Limiting a teammate to certain Spaces also ends their team-wide access.",
+          "Before you permanently delete a shared page, ask members still on 0.24.0 or older to update.",
+          "If a page builds on a page from another Space, its automatic update waits for you.",
+          "Some background jobs, such as night notes and grouping conversations, no longer use Codex. They need Claude Code 2.1.299 or later, or Anthropic chosen as the synthesis model in Settings.",
+          "A plain document an AI tool adds to a skill you have goes in without asking. You can undo it.",
+        ],
+        link: {
+          label: "Read the changelog",
+          href: "/docs/changelog",
         },
       },
     ],
@@ -2840,7 +2859,7 @@ export const docPages: DocPage[] = [
       "deletion controls",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-10-27",
+    updatedAt: "2026-12-24",
     author: DEFAULT_AUTHOR,
     readingTime: "7 min read",
     summary: [
@@ -2904,6 +2923,7 @@ export const docPages: DocPage[] = [
         body: [
           "If a memory is wrong, capture the correction with why it supersedes the old fact. If a memory should be removed entirely, use /wenlan forget with the memory ID.",
           "Delete and forget operations are separate from service uninstall. For pages, inspect the Markdown directly. User-edited pages are treated carefully so automated distillation does not overwrite human work casually.",
+          "From v0.24.2, deleting a memory for good also removes its text from the shared folder, refused captures, and the delete record. The words of a search are erased after 90 days.",
         ],
       },
       {
