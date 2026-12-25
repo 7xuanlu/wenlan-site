@@ -4065,7 +4065,7 @@ export const docPages: DocPage[] = [
         bullets: [
           "Activity lists changes first and says who made each one. What waits for you is at the top, and what your tools only read is under Action > Read.",
           "Open a change to see it word by word, put the earlier text back, or restore any older version of the page.",
-          "Fix now: select text on a page of your own, say what should change, and your Claude Code rewrites only that part, with Undo beside it. The selected text, its paragraph, and your note go to Claude Code.",
+          "Fix now: select text on a page of your own, say what should change, and your Claude Code rewrites only that part, with Undo beside it. The selected text, its paragraph, and your note go to Claude Code. It needs Claude Code 2.1.299 or newer, signed in on this computer.",
           "Read and write on one page: click anywhere and type, and the text around your cursor doesn't move.",
           "Rename or delete a folder, drag a page into one, and make the folder column wider.",
           "A team opens on its own Activity, in its own color, and shows only what happened in the team's Spaces.",
