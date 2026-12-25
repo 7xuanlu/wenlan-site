@@ -2941,7 +2941,7 @@ export const docPages: DocPage[] = [
           "If a memory is wrong, capture the correction with why it supersedes the old fact. If a memory should be removed entirely, use /wenlan forget with the memory ID.",
           "Delete and forget operations are separate from service uninstall. For pages, inspect the Markdown directly. User-edited pages are treated carefully so automated distillation does not overwrite human work casually.",
           "From v0.24.2, deleting a memory for good also removes its text from the shared folder, refused captures, and the delete record. The words of a search are erased after 90 days.",
-          "From v0.24.3, it also takes the memory's words out of saved page exports and old links between things. Memories you deleted before are cleaned within a day, while Wenlan runs.",
+          "From v0.24.3, it also takes the memory's text out of the source lists of saved page exports and out of old links between things. Memories you deleted before are cleaned within a day, while Wenlan runs.",
         ],
       },
       {
