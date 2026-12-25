@@ -1492,7 +1492,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.2/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1506,7 +1506,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.2/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1544,7 +1544,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read complete removal details",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.2/docs/PRIVACY.md#data-deletion",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/docs/PRIVACY.md#data-deletion",
         },
       },
       {
@@ -1578,7 +1578,7 @@ export const docPages: DocPage[] = [
       "Wenlan setup update",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-25",
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
@@ -2260,7 +2260,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the team server guide",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.2/docs/team-server.md",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/docs/team-server.md",
         },
       },
     ],
@@ -2786,32 +2786,32 @@ export const docPages: DocPage[] = [
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
-      "These selected v0.24.2 switches are experimental.",
+      "These selected v0.24.3 switches are experimental.",
       "Test changes with isolated data and record the configuration; disabling a switch does not reverse earlier writes."
     ],
     sections: [
       {
         heading: "Status first",
         body: [
-          "The switches below are present in released v0.24.2 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
+          "The switches below are present in released v0.24.3 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
         ],
         link: {
           label: "Read the graph gate source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.2/crates/wenlan-core/src/db.rs#L3384",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/crates/wenlan-core/src/db.rs#L3450",
         },
       },
       {
         heading: "Retrieval and context flags",
         body: [
-          "These selected v0.24.2 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
+          "These selected v0.24.3 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
         ],
         bullets: [
           "WENLAN_ENABLE_GRAPH_GATE: when enabled, skips the normally active graph hop for queries without relational or temporal phrasing or an entity anchor. Default off.",
           "WENLAN_ENABLE_CONTEXT_COMPRESS: enables the compression gate when the other configuration permits it. Default off; source warns against use beyond evaluation because coverage safeguards are incomplete.",
         ],
         link: {
-          label: "Read the v0.24.2 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.2/crates/wenlan-core/src/retrieval/compress.rs",
+          label: "Read the v0.24.3 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/crates/wenlan-core/src/retrieval/compress.rs",
         },
       },
       {
@@ -2825,8 +2825,8 @@ export const docPages: DocPage[] = [
           "WENLAN_MERGE_SHRINK_GUARD: the smallest share of its length a page may keep when a model rewrites it. The guard is on by default; set another ratio to change it, or 0 to turn it off.",
         ],
         link: {
-          label: "Read the v0.24.2 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.2/crates/wenlan-core/src/db.rs",
+          label: "Read the v0.24.3 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/crates/wenlan-core/src/db.rs",
         },
       },
       {
@@ -2850,7 +2850,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read the shrink guard source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.2/crates/wenlan-core/src/post_write/page_update.rs#L843",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/crates/wenlan-core/src/post_write/page_update.rs#L845",
         },
       },
     ],
@@ -2874,7 +2874,7 @@ export const docPages: DocPage[] = [
       "deletion controls",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-25",
     author: DEFAULT_AUTHOR,
     readingTime: "7 min read",
     summary: [
@@ -3001,7 +3001,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read backup and legacy folder locations",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.2/docs/setup-and-data.md#backup-and-removal",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/docs/setup-and-data.md#backup-and-removal",
         },
       },
       {
@@ -4026,7 +4026,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the app license",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.2/app/Cargo.toml",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/app/Cargo.toml",
         },
       },
     ],
@@ -4045,11 +4045,11 @@ export const docPages: DocPage[] = [
     keywords: [
       "Wenlan changelog",
       "Wenlan releases",
-      "Wenlan version 0.24.2",
+      "Wenlan version 0.24.3",
       "wenlan-mcp release notes",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-25",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
@@ -4060,7 +4060,7 @@ export const docPages: DocPage[] = [
       {
         heading: "Current stable release",
         body: [
-          "Wenlan v0.24.3 was released on RELEASE_DATE. Check GitHub Releases for the latest stable version and downloads.",
+          "Wenlan v0.24.3 was released on 2026-12-25. Check GitHub Releases for the latest stable version and downloads.",
         ],
         bullets: [
           "Activity lists changes first and says who made each one. What waits for you is at the top, and what your tools only read is under Action > Read.",
