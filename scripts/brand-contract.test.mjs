@@ -1187,7 +1187,7 @@ test("public release surfaces expose the verified current artifacts and release 
         id: "windows-desktop-x64",
         href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.3/Wenlan_0.24.3_x64-setup.exe",
         format: "EXE",
-        size: "99.1 MiB",
+        size: "99.7 MiB",
       },
       {
         id: "windows-x64",
@@ -1199,7 +1199,7 @@ test("public release surfaces expose the verified current artifacts and release 
         id: "macos-arm64",
         href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.3/Wenlan_0.24.3_aarch64.dmg",
         format: "DMG",
-        size: "137.5 MiB",
+        size: "138.3 MiB",
       },
       {
         id: "macos-runtime-arm64",
