@@ -2814,7 +2814,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the graph gate source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/crates/wenlan-core/src/db.rs#L3450",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/crates/wenlan-core/src/db.rs#L3476",
         },
       },
       {
@@ -2867,7 +2867,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read the shrink guard source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/crates/wenlan-core/src/post_write/page_update.rs#L845",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/crates/wenlan-core/src/post_write/page_update.rs#L861",
         },
       },
     ],
