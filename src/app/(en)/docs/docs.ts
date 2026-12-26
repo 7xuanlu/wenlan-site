@@ -4081,7 +4081,7 @@ export const docPages: DocPage[] = [
           "Wenlan v0.24.4 was released on 2026-12-26. Check GitHub Releases for the latest stable version and downloads.",
         ],
         bullets: [
-          "When you replace a decision, Wenlan checks the pages written from it and the few closest to it, and changes only the sentences that contradict the new one. Your own sentences and locked pages get a suggestion instead.",
+          "After you replace a decision, your next Claude Code or Codex conversation checks the pages written from the old one and the few closest to it, and corrects only the sentences the new decision made wrong. Your own sentences and locked pages get a suggestion instead. If automatic Steep writes your pages with Claude, Wenlan does this in the background; with an on-device model, or a model at an address you set, a page that cites the old decision is marked outdated until you run Steep in your AI tool.",
           "With automatic Steep off, your next Claude Code or Codex conversation does that check after your request, and says in one line what changed and how to undo it.",
           "Codex, and claude.ai or ChatGPT when you let them write in your whole library, save a decision you settle in the chat and tell you in one line.",
           "Your next Claude Code or Codex conversation reads the notes both tools keep on this computer, even with automatic Steep off.",
