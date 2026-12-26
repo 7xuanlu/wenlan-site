@@ -7,7 +7,7 @@ const WENLAN_RELEASE_DOWNLOAD_BASE =
 export const WENLAN_RELEASE = {
   version: "0.24.4",
   tag: "v0.24.4",
-  publishedAt: "2026-12-25T05:09:39Z",
+  publishedAt: "2026-12-26T22:13:06Z",
   releaseUrl: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.4",
   setupGuideUrl:
     "https://github.com/wenlan-app/wenlan/blob/v0.24.4/docs/setup-with-ai.md#install-the-runtime",
@@ -30,7 +30,7 @@ export const WENLAN_RELEASE = {
       id: "macos-arm64",
       href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/Wenlan_0.24.4_aarch64.dmg`,
       format: "DMG",
-      size: "138.3 MiB",
+      size: "139.3 MiB",
       guideHref:
         "https://github.com/wenlan-app/wenlan/blob/v0.24.4/README.md#desktop-app",
     },
@@ -38,19 +38,19 @@ export const WENLAN_RELEASE = {
       id: "macos-runtime-arm64",
       href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/wenlan-darwin-arm64.tar.gz`,
       format: "TAR.GZ",
-      size: "105.9 MiB",
+      size: "106.9 MiB",
     },
     {
       id: "linux-x64",
       href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/wenlan-linux-x64.tar.gz`,
       format: "TAR.GZ",
-      size: "125.9 MiB",
+      size: "126.7 MiB",
     },
     {
       id: "linux-arm64",
       href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/wenlan-linux-arm64.tar.gz`,
       format: "TAR.GZ",
-      size: "122.7 MiB",
+      size: "123.8 MiB",
     },
   ],
 } as const;
