@@ -1684,6 +1684,7 @@ export const docPages: DocPage[] = [
         body: [
           "If you set up Codex before this version, run wenlan setup once and answer yes when it asks about the Codex hooks. If Codex asks you to trust them, type /hooks in Codex.",
           "If you use the Claude Code plugin, update it too: type /plugin, open Installed, choose Wenlan, then Update now. Claude Code does this by itself only if you turned on auto-update for it.",
+          "A sentence Wenlan corrects after a changed decision loses its source number for now. The page's source list still names the new decision.",
           "Many sentences go back to \"source not checked yet\". No text changed: the old check only compared words, and now an AI has to read the source.",
           "If automatic Steep is on and your Mac or Linux computer never had Claude Code, Wenlan can now use your signed-in Codex for background work. OpenAI then receives parts of your conversations and notes. wenlan steep disable turns automatic Steep off.",
           "Notes Codex wrote can be read by Claude Code, and the other way round, so the company behind that tool receives them. wenlan sources ai-memory stop turns this off and also removes what came in from those notes, except what you edited.",
@@ -4082,7 +4083,7 @@ export const docPages: DocPage[] = [
         ],
         bullets: [
           "With automatic Steep off (where new installs start), your next Claude Code or Codex conversation after you replace a decision checks the pages written from the old one and the few closest to it in the same Space, and corrects only the sentences the new decision made wrong. Your own sentences and locked pages get a suggestion instead. With automatic Steep on and Claude writing your pages, Wenlan does this in the background; if an on-device model writes them, or a model at an address you set, a page that cites the old decision is marked outdated until you run Steep in your AI tool.",
-          "With automatic Steep off, your next Claude Code or Codex conversation does that check after your request, and says in one line what changed and how to undo it.",
+          "With automatic Steep off, your next Claude Code or Codex conversation does that check after your request, and says in one line what changed and how to undo it. A chat with only one short question may end before this happens; a later chat then does it.",
           "Codex, and claude.ai or ChatGPT when you let them write in your whole library, save a decision you settle in the chat and tell you in one line.",
           "Your next Claude Code or Codex conversation reads the notes both tools keep on this computer, even with automatic Steep off.",
           "\"Source checked\" now means an AI read the source, not only that the words were similar.",
