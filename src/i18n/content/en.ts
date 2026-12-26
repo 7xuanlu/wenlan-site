@@ -75,7 +75,7 @@ export const enContent = {
         eyebrow: "Download",
         title: "Download Wenlan for your system.",
         description:
-          "Wenlan v0.24.3 ships desktop apps for Windows x64, macOS Apple silicon, and Linux x64, plus headless runtime builds for Windows, macOS, and Linux.",
+          "Wenlan v0.24.4 ships desktop apps for Windows x64, macOS Apple silicon, and Linux x64, plus headless runtime builds for Windows, macOS, and Linux.",
         stableLabel: "Stable",
         releaseNotesLabel: "Release notes",
         packageIncludesLabel: "CLI · daemon · MCP connector",
@@ -1769,13 +1769,13 @@ export const enContent = {
           ctas: [
             {
               id: "windows-download",
-              href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.3/wenlan-windows-x64.zip",
+              href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.4/wenlan-windows-x64.zip",
               label: "Download Windows x64"
             },
             {
               id: "all-downloads",
-              href: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.3",
-              label: "All v0.24.3 downloads"
+              href: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.4",
+              label: "All v0.24.4 downloads"
             }
           ]
         },
