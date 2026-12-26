@@ -76,7 +76,7 @@ export const zhTWContent = {
         title:
           "下\u2060載\u2060適\u2060合\u2060你\u2060系\u2060統\u2060的 Wenlan。",
         description:
-          "Wenlan v0.24.3 提供 Windows x64、macOS Apple silicon 與 Linux x64 桌面版，以及 Windows、macOS、Linux 的 headless runtime 套件。",
+          "Wenlan v0.24.4 提供 Windows x64、macOS Apple silicon 與 Linux x64 桌面版，以及 Windows、macOS、Linux 的 headless runtime 套件。",
         stableLabel: "穩定版",
         releaseNotesLabel: "版本說明",
         packageIncludesLabel: "內含 CLI、daemon 與 MCP connector",
@@ -1764,13 +1764,13 @@ export const zhTWContent = {
           ctas: [
             {
               id: "windows-download",
-              href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.3/wenlan-windows-x64.zip",
+              href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.4/wenlan-windows-x64.zip",
               label: "下載 Windows x64"
             },
             {
               id: "all-downloads",
-              href: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.3",
-              label: "全部 v0.24.3 下載"
+              href: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.4",
+              label: "全部 v0.24.4 下載"
             }
           ]
         },

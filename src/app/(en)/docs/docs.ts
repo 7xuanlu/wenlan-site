@@ -1492,7 +1492,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1506,7 +1506,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1544,7 +1544,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read complete removal details",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/docs/PRIVACY.md#data-deletion",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/docs/PRIVACY.md#data-deletion",
         },
       },
       {
@@ -1578,7 +1578,7 @@ export const docPages: DocPage[] = [
       "Wenlan setup update",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-26",
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
@@ -1672,6 +1672,22 @@ export const docPages: DocPage[] = [
           "AI tools on this computer can now rename folders, and delete a folder unless it holds pages you wrote. Its pages move to Archived pages.",
           "In the desktop app, changing an AI tool's trust level now saves. If you changed one before, check it in Settings > Connections.",
           "A tool or terminal limited to one Space can't import chats, or read sources that belong to no Space.",
+        ],
+        link: {
+          label: "Read the changelog",
+          href: "/docs/changelog",
+        },
+      },
+      {
+        heading: "Changes in v0.24.4",
+        id: "changes-in-v0-24-4",
+        body: [
+          "If you set up Codex before this version, run wenlan setup once and answer yes when it asks about the Codex hooks. If Codex asks you to trust them, type /hooks in Codex.",
+          "Many sentences go back to \"source not checked yet\". No text changed: the old check only compared words, and now an AI has to read the source.",
+          "If automatic Steep is on and your Mac or Linux computer never had Claude Code, Wenlan can now use your signed-in Codex for background work. OpenAI then receives parts of your conversations and notes. wenlan steep disable turns automatic Steep off.",
+          "Notes Codex wrote can be read by Claude Code, and the other way round, so the company behind that tool receives them. wenlan sources ai-memory stop turns this off and also removes what came in from those notes, except what you edited.",
+          "When a conversation checks your pages against a changed decision, the company behind that tool receives sentences of those pages, from any of your Spaces. To stop conversations from correcting or writing pages by themselves, run wenlan steep in-chat off.",
+          "An edit to a skill in one AI tool reaches your other tools that have it by itself within a few minutes, and you can undo it. An edit that adds something that can run still asks you first.",
         ],
         link: {
           label: "Read the changelog",
@@ -2260,7 +2276,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the team server guide",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/docs/team-server.md",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/docs/team-server.md",
         },
       },
     ],
@@ -2786,32 +2802,32 @@ export const docPages: DocPage[] = [
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
-      "These selected v0.24.3 switches are experimental.",
+      "These selected v0.24.4 switches are experimental.",
       "Test changes with isolated data and record the configuration; disabling a switch does not reverse earlier writes."
     ],
     sections: [
       {
         heading: "Status first",
         body: [
-          "The switches below are present in released v0.24.3 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
+          "The switches below are present in released v0.24.4 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
         ],
         link: {
           label: "Read the graph gate source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/crates/wenlan-core/src/db.rs#L3450",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/crates/wenlan-core/src/db.rs#L3450",
         },
       },
       {
         heading: "Retrieval and context flags",
         body: [
-          "These selected v0.24.3 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
+          "These selected v0.24.4 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
         ],
         bullets: [
           "WENLAN_ENABLE_GRAPH_GATE: when enabled, skips the normally active graph hop for queries without relational or temporal phrasing or an entity anchor. Default off.",
           "WENLAN_ENABLE_CONTEXT_COMPRESS: enables the compression gate when the other configuration permits it. Default off; source warns against use beyond evaluation because coverage safeguards are incomplete.",
         ],
         link: {
-          label: "Read the v0.24.3 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/crates/wenlan-core/src/retrieval/compress.rs",
+          label: "Read the v0.24.4 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/crates/wenlan-core/src/retrieval/compress.rs",
         },
       },
       {
@@ -2825,8 +2841,8 @@ export const docPages: DocPage[] = [
           "WENLAN_MERGE_SHRINK_GUARD: the smallest share of its length a page may keep when a model rewrites it. The guard is on by default; set another ratio to change it, or 0 to turn it off.",
         ],
         link: {
-          label: "Read the v0.24.3 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/crates/wenlan-core/src/db.rs",
+          label: "Read the v0.24.4 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/crates/wenlan-core/src/db.rs",
         },
       },
       {
@@ -2850,7 +2866,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read the shrink guard source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/crates/wenlan-core/src/post_write/page_update.rs#L845",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/crates/wenlan-core/src/post_write/page_update.rs#L845",
         },
       },
     ],
@@ -2874,7 +2890,7 @@ export const docPages: DocPage[] = [
       "deletion controls",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-26",
     author: DEFAULT_AUTHOR,
     readingTime: "7 min read",
     summary: [
@@ -2942,6 +2958,7 @@ export const docPages: DocPage[] = [
           "Delete and forget operations are separate from service uninstall. For pages, inspect the Markdown directly. User-edited pages are treated carefully so automated distillation does not overwrite human work casually.",
           "From v0.24.2, deleting a memory for good also removes its text from the shared folder, refused captures, and the delete record. The words of a search are erased after 90 days.",
           "From v0.24.3, it also takes the memory's text out of the source lists of saved page exports and out of old links between things. Memories you deleted before are cleaned within a day, while Wenlan runs.",
+          "From v0.24.4, Wenlan makes daily backups on the same disk. Something you delete for good stays in earlier backups until seven newer ones replace them. You can delete any backup yourself in the wenlan-backups folder.",
         ],
       },
       {
@@ -3001,7 +3018,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read backup and legacy folder locations",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/docs/setup-and-data.md#backup-and-removal",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/docs/setup-and-data.md#backup-and-removal",
         },
       },
       {
@@ -4026,7 +4043,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the app license",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.3/app/Cargo.toml",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/app/Cargo.toml",
         },
       },
     ],
@@ -4045,11 +4062,11 @@ export const docPages: DocPage[] = [
     keywords: [
       "Wenlan changelog",
       "Wenlan releases",
-      "Wenlan version 0.24.3",
+      "Wenlan version 0.24.4",
       "wenlan-mcp release notes",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-26",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
@@ -4060,7 +4077,28 @@ export const docPages: DocPage[] = [
       {
         heading: "Current stable release",
         body: [
-          "Wenlan v0.24.3 was released on 2026-12-25. Check GitHub Releases for the latest stable version and downloads.",
+          "Wenlan v0.24.4 was released on 2026-12-26. Check GitHub Releases for the latest stable version and downloads.",
+        ],
+        bullets: [
+          "When you replace a decision, Wenlan checks the pages written from it and the few closest to it, and changes only the sentences that contradict the new one. Your own sentences and locked pages get a suggestion instead.",
+          "With automatic Steep off, your next Claude Code or Codex conversation does that check after your request, and says in one line what changed and how to undo it.",
+          "Codex, and claude.ai or ChatGPT when you let them write in your whole library, save a decision you settle in the chat and tell you in one line.",
+          "Your next Claude Code or Codex conversation reads the notes both tools keep on this computer, even with automatic Steep off.",
+          "\"Source checked\" now means an AI read the source, not only that the words were similar.",
+          "Wenlan makes a daily backup when something changed and keeps the last seven. wenlan backup lists them, and wenlan backup restore goes back.",
+          "Type right in a table's cells, and format selected text from a small bar over it.",
+          "Fix now works with Codex on a Mac or Linux computer that never had Claude Code, and from the terminal with wenlan fix.",
+          "Running wenlan setup again keeps your saved key, model and Steep choices.",
+        ],
+        link: {
+          label: "What you may notice after updating",
+          href: "/docs/upgrade-notes#changes-in-v0-24-4",
+        },
+      },
+      {
+        heading: "v0.24.3 highlights",
+        body: [
+          "v0.24.3, dated 2026-12-25, shows what your AI tools changed, lets you put it back, and puts reading and writing on one page.",
         ],
         bullets: [
           "Activity lists changes first and says who made each one. What waits for you is at the top, and what your tools only read is under Action > Read.",
