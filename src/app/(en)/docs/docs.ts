@@ -1687,7 +1687,7 @@ export const docPages: DocPage[] = [
           "Many sentences go back to \"source not checked yet\". No text changed: the old check only compared words, and now an AI has to read the source.",
           "If automatic Steep is on and your Mac or Linux computer never had Claude Code, Wenlan can now use your signed-in Codex for background work. OpenAI then receives parts of your conversations and notes. wenlan steep disable turns automatic Steep off.",
           "Notes Codex wrote can be read by Claude Code, and the other way round, so the company behind that tool receives them. wenlan sources ai-memory stop turns this off and also removes what came in from those notes, except what you edited.",
-          "When a conversation checks your pages against a changed decision, the company behind that tool receives sentences of those pages, from any of your Spaces. To stop conversations from correcting or writing pages by themselves, run wenlan steep in-chat off.",
+          "When a conversation checks your pages against a changed decision, the company behind that tool receives sentences of those pages, from any of your Spaces. To stop conversations from correcting or writing pages by themselves, turn off \"Chats keep pages up to date\" in Settings > Intelligence (shown when Steep is On demand), or run wenlan steep in-chat off.",
           "An edit to a skill in one AI tool reaches your other tools that have it by itself within a few minutes, and you can undo it. An edit that adds something that can run still asks you first.",
         ],
         link: {
