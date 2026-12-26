@@ -1683,6 +1683,7 @@ export const docPages: DocPage[] = [
         id: "changes-in-v0-24-4",
         body: [
           "If you set up Codex before this version, run wenlan setup once and answer yes when it asks about the Codex hooks. If Codex asks you to trust them, type /hooks in Codex.",
+          "If you use the Claude Code plugin, update it too: type /plugin, open Installed, choose Wenlan, then Update now. Claude Code does this by itself only if you turned on auto-update for it.",
           "Many sentences go back to \"source not checked yet\". No text changed: the old check only compared words, and now an AI has to read the source.",
           "If automatic Steep is on and your Mac or Linux computer never had Claude Code, Wenlan can now use your signed-in Codex for background work. OpenAI then receives parts of your conversations and notes. wenlan steep disable turns automatic Steep off.",
           "Notes Codex wrote can be read by Claude Code, and the other way round, so the company behind that tool receives them. wenlan sources ai-memory stop turns this off and also removes what came in from those notes, except what you edited.",
