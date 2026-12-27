@@ -2964,7 +2964,8 @@ export const docPages: DocPage[] = [
         body: [
           "Wenlan downloads a local search embedding model at first launch. Storage, embedding, deduplication, and hybrid search do not require an additional language model or Anthropic API key.",
           "ANTHROPIC_API_KEY is only used when you explicitly opt into daemon-side Anthropic work with the key setup path. Optional model and API paths can add heavier language features, but they are not required for the basic memory loop.",
-          "Automatic Steep is off on new installs. If you turn it on, Wenlan also reads Claude Code's and Codex's own notes and your conversations with them, and saves points as memories. Any cloud model you choose receives the text it works on. Anthropic receives text from those notes and conversations, through your Anthropic model or your installed Claude Code. Run wenlan steep disable to turn it off.",
+          "Wenlan reads the notes Claude Code and Codex keep on this computer, even with automatic Steep off, and saves points as memories. Your next conversation with either tool then receives them. Automatic Steep is off on new installs. If you turn it on, Wenlan also reads your conversations with those tools.",
+          "Parts of this text, and some of your pages, can go to Anthropic or OpenAI, and to any cloud model you choose. To stop this, run wenlan steep disable, then wenlan steep in-chat off and wenlan sources ai-memory stop. The last one also removes what came from those notes, except what you edited.",
           "When you hand off work, Wenlan can add later messages from that conversation to it, even with automatic Steep off.",
         ],
       },
