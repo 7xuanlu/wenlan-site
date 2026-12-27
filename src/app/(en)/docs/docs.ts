@@ -1492,7 +1492,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.5/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1506,7 +1506,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.5/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1544,7 +1544,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read complete removal details",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/docs/PRIVACY.md#data-deletion",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.5/docs/PRIVACY.md#data-deletion",
         },
       },
       {
@@ -1578,7 +1578,7 @@ export const docPages: DocPage[] = [
       "Wenlan setup update",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
@@ -1690,6 +1690,21 @@ export const docPages: DocPage[] = [
           "Notes Codex wrote can be read by Claude Code, and the other way round, so the company behind that tool receives them. wenlan sources ai-memory stop turns this off and also removes what came in from those notes, except what you edited.",
           "When a conversation checks your pages against a changed decision, the company behind that tool receives sentences of those pages, from any of your Spaces. To stop conversations from correcting or writing pages by themselves, turn off \"Chats keep pages up to date\" in Settings > Intelligence (shown when Steep is On demand), or run wenlan steep in-chat off.",
           "An edit to a skill in one AI tool reaches your other tools that have it by itself within a few minutes, and you can undo it. An edit that adds something that can run still asks you first.",
+        ],
+        link: {
+          label: "Read the changelog",
+          href: "/docs/changelog",
+        },
+      },
+      {
+        heading: "Changes in v0.24.5",
+        id: "changes-in-v0-24-5",
+        body: [
+          "If automatic Steep is on and Claude is not the AI you chose for pages, conversations correct pages only if you turn that on: \"Let chats correct pages\" in Settings > Intelligence, or wenlan steep in-chat on. The pages they check then go to Anthropic or OpenAI. If you had chosen no AI for pages, conversations corrected them by default in v0.24.4; now they don't until you turn it on.",
+          "Settings used to say \"Everything stays on this computer\" when automatic Steep ran with on-device AI. That was wrong. Even then, Wenlan can send your Claude Code and Codex chats and memories, and some of your pages, to Anthropic or OpenAI. Settings now says so; what Wenlan sends for this did not change. To stop this, run wenlan steep disable, then wenlan steep in-chat off and wenlan sources ai-memory stop, which also removes what came from AI tools' notes, except what you edited.",
+          "To have Codex correct pages before it answers, run wenlan setup once and answer yes when it asks about the Codex hooks. If Codex asks you to trust them, type /hooks in Codex.",
+          "If you use the Claude Code plugin, update it too: type /plugin, open Installed, choose Wenlan, then Update now. Claude Code does this by itself only if you turned on auto-update for it.",
+          "If you link one Obsidian vault on two computers, update both. Until then, the older one's pages of the same notes wait.",
         ],
         link: {
           label: "Read the changelog",
@@ -2278,7 +2293,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the team server guide",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/docs/team-server.md",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.5/docs/team-server.md",
         },
       },
     ],
@@ -2804,32 +2819,32 @@ export const docPages: DocPage[] = [
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
-      "These selected v0.24.4 switches are experimental.",
+      "These selected v0.24.5 switches are experimental.",
       "Test changes with isolated data and record the configuration; disabling a switch does not reverse earlier writes."
     ],
     sections: [
       {
         heading: "Status first",
         body: [
-          "The switches below are present in released v0.24.4 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
+          "The switches below are present in released v0.24.5 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
         ],
         link: {
           label: "Read the graph gate source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/crates/wenlan-core/src/db.rs#L3476",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.5/crates/wenlan-core/src/db.rs#L3478",
         },
       },
       {
         heading: "Retrieval and context flags",
         body: [
-          "These selected v0.24.4 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
+          "These selected v0.24.5 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
         ],
         bullets: [
           "WENLAN_ENABLE_GRAPH_GATE: when enabled, skips the normally active graph hop for queries without relational or temporal phrasing or an entity anchor. Default off.",
           "WENLAN_ENABLE_CONTEXT_COMPRESS: enables the compression gate when the other configuration permits it. Default off; source warns against use beyond evaluation because coverage safeguards are incomplete.",
         ],
         link: {
-          label: "Read the v0.24.4 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/crates/wenlan-core/src/retrieval/compress.rs",
+          label: "Read the v0.24.5 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.5/crates/wenlan-core/src/retrieval/compress.rs",
         },
       },
       {
@@ -2843,8 +2858,8 @@ export const docPages: DocPage[] = [
           "WENLAN_MERGE_SHRINK_GUARD: the smallest share of its length a page may keep when a model rewrites it. The guard is on by default; set another ratio to change it, or 0 to turn it off.",
         ],
         link: {
-          label: "Read the v0.24.4 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/crates/wenlan-core/src/db.rs",
+          label: "Read the v0.24.5 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.5/crates/wenlan-core/src/db.rs",
         },
       },
       {
@@ -2868,7 +2883,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read the shrink guard source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/crates/wenlan-core/src/post_write/page_update.rs#L861",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.5/crates/wenlan-core/src/post_write/page_update.rs#L867",
         },
       },
     ],
@@ -2892,7 +2907,7 @@ export const docPages: DocPage[] = [
       "deletion controls",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     author: DEFAULT_AUTHOR,
     readingTime: "7 min read",
     summary: [
@@ -2949,7 +2964,8 @@ export const docPages: DocPage[] = [
         body: [
           "Wenlan downloads a local search embedding model at first launch. Storage, embedding, deduplication, and hybrid search do not require an additional language model or Anthropic API key.",
           "ANTHROPIC_API_KEY is only used when you explicitly opt into daemon-side Anthropic work with the key setup path. Optional model and API paths can add heavier language features, but they are not required for the basic memory loop.",
-          "Automatic Steep is off on new installs. If you turn it on, Wenlan also reads Claude Code's and Codex's own notes and your conversations with them, and saves points as memories. Any cloud model you choose receives the text it works on. Anthropic receives text from those notes and conversations, through your Anthropic model or your installed Claude Code. Run wenlan steep disable to turn it off.",
+          "Wenlan reads the notes Claude Code and Codex keep on this computer, even with automatic Steep off, and saves points as memories. Your next conversation with either tool then receives them. Automatic Steep is off on new installs. If you turn it on, Wenlan also reads your conversations with those tools.",
+          "Parts of this text, and some of your pages, can go to Anthropic or OpenAI, and to any cloud model you choose. To stop this, run wenlan steep disable, then wenlan steep in-chat off and wenlan sources ai-memory stop. The last one also removes what came from those notes, except what you edited.",
           "When you hand off work, Wenlan can add later messages from that conversation to it, even with automatic Steep off.",
         ],
       },
@@ -3020,7 +3036,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read backup and legacy folder locations",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/docs/setup-and-data.md#backup-and-removal",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.5/docs/setup-and-data.md#backup-and-removal",
         },
       },
       {
@@ -4045,7 +4061,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the app license",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.4/app/Cargo.toml",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.5/app/Cargo.toml",
         },
       },
     ],
@@ -4064,11 +4080,11 @@ export const docPages: DocPage[] = [
     keywords: [
       "Wenlan changelog",
       "Wenlan releases",
-      "Wenlan version 0.24.4",
+      "Wenlan version 0.24.5",
       "wenlan-mcp release notes",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
@@ -4079,7 +4095,28 @@ export const docPages: DocPage[] = [
       {
         heading: "Current stable release",
         body: [
-          "Wenlan v0.24.4 was released on 2026-12-26. Check GitHub Releases for the latest stable version and downloads.",
+          "Wenlan v0.24.5 was released on 2026-12-27. Check GitHub Releases for the latest stable version and downloads.",
+        ],
+        bullets: [
+          "With automatic Steep off (where new installs start), your next Claude Code or Codex conversation after you replace a decision corrects the sentences it made wrong just before it answers your first request. Short conversations often skipped this before.",
+          "A corrected sentence points to the new decision, except in a few places, such as tables. In v0.24.4 it lost its source number.",
+          "If two computers sync one Wenlan library and both link the same Obsidian vault, each note no longer becomes two pages.",
+          "A linked vault's note with an open Git conflict waits, and its page stays as it was, until you settle the conflict.",
+          "AI tools see a question you only asked as open, not as a saved fact.",
+          "When an AI tool hands Codex a task through acpx, Wenlan no longer reads the text as your decision.",
+          "If you turned off reading AI tools' notes, going back to an earlier backup keeps that off.",
+          "PDFs that don't bring their own Chinese font show their text instead of an empty page.",
+          "If automatic Steep is on but stuck for a day, the menu bar panel says since when no page has changed, with See why.",
+        ],
+        link: {
+          label: "What you may notice after updating",
+          href: "/docs/upgrade-notes#changes-in-v0-24-5",
+        },
+      },
+      {
+        heading: "v0.24.4 highlights",
+        body: [
+          "v0.24.4, dated 2026-12-26, corrects pages after a changed decision, saves decisions as you make them, and makes a daily backup.",
         ],
         bullets: [
           "With automatic Steep off (where new installs start), your next Claude Code or Codex conversation after you replace a decision checks the pages written from the old one and the few closest to it in the same Space, and corrects only the sentences the new decision made wrong. Your own sentences and locked pages get a suggestion instead. With automatic Steep on and Claude writing your pages, Wenlan does this in the background; if an on-device model writes them, or a model at an address you set, a page that cites the old decision is marked outdated until you run Steep in your AI tool.",

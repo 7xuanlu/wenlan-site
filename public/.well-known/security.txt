@@ -3,4 +3,4 @@ Contact: mailto:security@wenlan.app
 Expires: 2027-05-24T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://wenlan.app/.well-known/security.txt
-Policy: https://github.com/wenlan-app/wenlan/blob/main/SECURITY.md
+Policy: https://github.com/wenlan-app/wenlan/blob/main/.github/SECURITY.md
