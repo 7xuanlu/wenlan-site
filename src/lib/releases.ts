@@ -7,7 +7,7 @@ const WENLAN_RELEASE_DOWNLOAD_BASE =
 export const WENLAN_RELEASE = {
   version: "0.24.5",
   tag: "v0.24.5",
-  publishedAt: "2026-12-27T20:00:00Z",
+  publishedAt: "2026-12-27T16:09:51Z",
   releaseUrl: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.5",
   setupGuideUrl:
     "https://github.com/wenlan-app/wenlan/blob/v0.24.5/docs/setup-with-ai.md#install-the-runtime",
@@ -16,7 +16,7 @@ export const WENLAN_RELEASE = {
       id: "windows-desktop-x64",
       href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/Wenlan_0.24.5_x64-setup.exe`,
       format: "EXE",
-      size: "99.7 MiB",
+      size: "100.1 MiB",
       guideHref:
         "https://github.com/wenlan-app/wenlan/blob/v0.24.5/README.md#desktop-app",
     },
@@ -30,7 +30,7 @@ export const WENLAN_RELEASE = {
       id: "macos-arm64",
       href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/Wenlan_0.24.5_aarch64.dmg`,
       format: "DMG",
-      size: "139.3 MiB",
+      size: "139.5 MiB",
       guideHref:
         "https://github.com/wenlan-app/wenlan/blob/v0.24.5/README.md#desktop-app",
     },
@@ -38,19 +38,19 @@ export const WENLAN_RELEASE = {
       id: "macos-runtime-arm64",
       href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/wenlan-darwin-arm64.tar.gz`,
       format: "TAR.GZ",
-      size: "106.9 MiB",
+      size: "107.1 MiB",
     },
     {
       id: "linux-x64",
       href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/wenlan-linux-x64.tar.gz`,
       format: "TAR.GZ",
-      size: "126.7 MiB",
+      size: "126.9 MiB",
     },
     {
       id: "linux-arm64",
       href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/wenlan-linux-arm64.tar.gz`,
       format: "TAR.GZ",
-      size: "123.8 MiB",
+      size: "124.0 MiB",
     },
   ],
 } as const;
