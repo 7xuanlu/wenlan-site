@@ -1701,6 +1701,7 @@ export const docPages: DocPage[] = [
         id: "changes-in-v0-24-5",
         body: [
           "If automatic Steep is on and Claude is not the AI you chose for pages, conversations correct pages only if you turn that on: \"Let chats correct pages\" in Settings > Intelligence, or wenlan steep in-chat on. The pages they check then go to Anthropic or OpenAI. If you had chosen no AI for pages, conversations corrected them by default in v0.24.4; now they don't until you turn it on.",
+          "Settings used to say \"Everything stays on this computer\" when automatic Steep ran with on-device AI. That was wrong. Even then, Wenlan can send your Claude Code and Codex chats and memories, and some of your pages, to Anthropic or OpenAI. Settings now says so; what Wenlan sends for this did not change. wenlan steep disable turns automatic Steep off.",
           "To have Codex correct pages before it answers, run wenlan setup once and answer yes when it asks about the Codex hooks. If Codex asks you to trust them, type /hooks in Codex.",
           "If you use the Claude Code plugin, update it too: type /plugin, open Installed, choose Wenlan, then Update now. Claude Code does this by itself only if you turned on auto-update for it.",
           "If you link one Obsidian vault on two computers, update both. Until then, the older one's pages of the same notes wait.",
