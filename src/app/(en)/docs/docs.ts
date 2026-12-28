@@ -2847,7 +2847,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the graph gate source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.6/crates/wenlan-core/src/db.rs#L3478",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.6/crates/wenlan-core/src/db.rs#L3480",
         },
       },
       {
