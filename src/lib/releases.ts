@@ -2,23 +2,23 @@
 // Live download UI resolves the latest complete stable release in release-server.ts.
 // Updating this snapshot is NOT required for publishing future App releases.
 const WENLAN_RELEASE_DOWNLOAD_BASE =
-  "https://github.com/wenlan-app/wenlan/releases/download/v0.24.6";
+  "https://github.com/wenlan-app/wenlan/releases/download/v0.24.7";
 
 export const WENLAN_RELEASE = {
-  version: "0.24.6",
-  tag: "v0.24.6",
+  version: "0.24.7",
+  tag: "v0.24.7",
   publishedAt: "2026-12-28T15:51:31Z",
-  releaseUrl: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.6",
+  releaseUrl: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.7",
   setupGuideUrl:
-    "https://github.com/wenlan-app/wenlan/blob/v0.24.6/docs/setup-with-ai.md#install-the-runtime",
+    "https://github.com/wenlan-app/wenlan/blob/v0.24.7/docs/setup-with-ai.md#install-the-runtime",
   assets: [
     {
       id: "windows-desktop-x64",
-      href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/Wenlan_0.24.6_x64-setup.exe`,
+      href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/Wenlan_0.24.7_x64-setup.exe`,
       format: "EXE",
       size: "100.2 MiB",
       guideHref:
-        "https://github.com/wenlan-app/wenlan/blob/v0.24.6/README.md#desktop-app",
+        "https://github.com/wenlan-app/wenlan/blob/v0.24.7/README.md#desktop-app",
     },
     {
       id: "windows-x64",
@@ -28,11 +28,11 @@ export const WENLAN_RELEASE = {
     },
     {
       id: "macos-arm64",
-      href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/Wenlan_0.24.6_aarch64.dmg`,
+      href: `${WENLAN_RELEASE_DOWNLOAD_BASE}/Wenlan_0.24.7_aarch64.dmg`,
       format: "DMG",
       size: "139.8 MiB",
       guideHref:
-        "https://github.com/wenlan-app/wenlan/blob/v0.24.6/README.md#desktop-app",
+        "https://github.com/wenlan-app/wenlan/blob/v0.24.7/README.md#desktop-app",
     },
     {
       id: "macos-runtime-arm64",
