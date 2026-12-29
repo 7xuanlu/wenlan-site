@@ -1279,7 +1279,7 @@ export const docPages: DocPage[] = [
       "Claude Code MCP memory",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-29",
+    updatedAt: "2026-10-27",
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
@@ -1296,12 +1296,6 @@ export const docPages: DocPage[] = [
           label: "Claude Code",
           code: "/plugin marketplace add wenlan-app/wenlan\n/plugin install wenlan@7xuanlu-wenlan\n/wenlan",
         },
-      },
-      {
-        heading: "From Claude's plugin directory",
-        body: [
-          "Use Claude? Find Wenlan in Claude's plugin directory. It needs the Wenlan app open on your computer, with Web access on.",
-        ],
       },
       {
         heading: "What the plugin adds",
