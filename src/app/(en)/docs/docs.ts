@@ -1492,7 +1492,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.6/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1506,7 +1506,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.6/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1544,7 +1544,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read complete removal details",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.6/docs/PRIVACY.md#data-deletion",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/docs/PRIVACY.md#data-deletion",
         },
       },
       {
@@ -1720,7 +1720,23 @@ export const docPages: DocPage[] = [
           "A rule change that doesn't fit your AI tool's question box waits in Wenlan instead: on the Rules screen, or with wenlan rules review. Longer edits you make by hand to a tool's rules file can wait there too. Your AI tool tells you where.",
           "A rule change you approved with Yes has no Undo button. To go back, run wenlan rules history list, then wenlan rules history restore with the ID of the version just before that change, and confirm. This also takes back rule changes made after that version.",
           "After you pick Yes, Claude Code may still say that no question came up, because it can't see the box. The change is made.",
-          "Known problem, also in v0.24.5: with automatic Steep on, the background can still write a page again when its sources changed, and text can get lost. The page's older versions keep it, and you can restore them. To stop this until it is fixed, run wenlan steep disable.",
+          "Fixed in v0.24.7: with automatic Steep on, the background could write a page again when its sources changed, and text could get lost. The page's older versions keep it, and you can restore them.",
+          "If you use the Claude Code plugin, update it too: type /plugin, open Installed, choose Wenlan, then Update now. Claude Code does this by itself only if you turned on auto-update for it.",
+        ],
+        link: {
+          label: "Read the changelog",
+          href: "/docs/changelog",
+        },
+      },
+      {
+        heading: "Changes in v0.24.7",
+        id: "changes-in-v0-24-7",
+        body: [
+          "An update no longer rewrites a page. When a source changes, Wenlan adds a short passage, or corrects a sentence a source contradicts. Every other sentence and every source that still exists stays. Update from sources does the same.",
+          "Only Claude changes a page that way. With another background model, an outdated page stays as it is and says so. Such a model no longer adds new memories to pages you already have either; it still writes new pages. Ask your AI tool to update the others.",
+          "Text a page lost before this update isn't put back by itself. The page's older versions still have it, and you can restore them.",
+          "After you delete a memory, a page may still say what it said, and Update from sources no longer takes that out. Ask your AI tool to update the page.",
+          "A page made only from files can still be written again. It never gets shorter, but its wording can change. For a locked page, or one that follows other pages, you decide on a card first.",
           "If you use the Claude Code plugin, update it too: type /plugin, open Installed, choose Wenlan, then Update now. Claude Code does this by itself only if you turned on auto-update for it.",
         ],
         link: {
@@ -2310,7 +2326,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the team server guide",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.6/docs/team-server.md",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/docs/team-server.md",
         },
       },
     ],
@@ -2836,32 +2852,32 @@ export const docPages: DocPage[] = [
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
-      "These selected v0.24.6 switches are experimental.",
+      "These selected v0.24.7 switches are experimental.",
       "Test changes with isolated data and record the configuration; disabling a switch does not reverse earlier writes."
     ],
     sections: [
       {
         heading: "Status first",
         body: [
-          "The switches below are present in released v0.24.6 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
+          "The switches below are present in released v0.24.7 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
         ],
         link: {
           label: "Read the graph gate source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.6/crates/wenlan-core/src/db.rs#L3480",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/crates/wenlan-core/src/db.rs#L3480",
         },
       },
       {
         heading: "Retrieval and context flags",
         body: [
-          "These selected v0.24.6 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
+          "These selected v0.24.7 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
         ],
         bullets: [
           "WENLAN_ENABLE_GRAPH_GATE: when enabled, skips the normally active graph hop for queries without relational or temporal phrasing or an entity anchor. Default off.",
           "WENLAN_ENABLE_CONTEXT_COMPRESS: enables the compression gate when the other configuration permits it. Default off; source warns against use beyond evaluation because coverage safeguards are incomplete.",
         ],
         link: {
-          label: "Read the v0.24.6 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.6/crates/wenlan-core/src/retrieval/compress.rs",
+          label: "Read the v0.24.7 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/crates/wenlan-core/src/retrieval/compress.rs",
         },
       },
       {
@@ -2875,8 +2891,8 @@ export const docPages: DocPage[] = [
           "WENLAN_MERGE_SHRINK_GUARD: the smallest share of its length a page may keep when a model rewrites it. The guard is on by default; set another ratio to change it, or 0 to turn it off.",
         ],
         link: {
-          label: "Read the v0.24.6 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.6/crates/wenlan-core/src/db.rs",
+          label: "Read the v0.24.7 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/crates/wenlan-core/src/db.rs",
         },
       },
       {
@@ -2900,7 +2916,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read the shrink guard source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.6/crates/wenlan-core/src/post_write/page_update.rs#L867",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/crates/wenlan-core/src/post_write/page_update.rs#L870",
         },
       },
     ],
@@ -3053,7 +3069,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read backup and legacy folder locations",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.6/docs/setup-and-data.md#backup-and-removal",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/docs/setup-and-data.md#backup-and-removal",
         },
       },
       {
@@ -4078,7 +4094,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the app license",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.6/app/Cargo.toml",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/app/Cargo.toml",
         },
       },
     ],
@@ -4097,7 +4113,7 @@ export const docPages: DocPage[] = [
     keywords: [
       "Wenlan changelog",
       "Wenlan releases",
-      "Wenlan version 0.24.6",
+      "Wenlan version 0.24.7",
       "wenlan-mcp release notes",
     ],
     publishedAt: "2026-10-23",
@@ -4112,21 +4128,40 @@ export const docPages: DocPage[] = [
       {
         heading: "Current stable release",
         body: [
-          "Wenlan v0.24.6 was released on 2026-12-28. Check GitHub Releases for the latest stable version and downloads.",
+          "Wenlan v0.24.7 was released on 2026-12-28. Check GitHub Releases for the latest stable version and downloads.",
+        ],
+        bullets: [
+          "An update no longer rewrites a page that draws on your memories. When a source changes, Claude adds a short passage or corrects a sentence a source contradicts, and Wenlan keeps the rest.",
+          "Adding a memory to a page no longer cuts its links to sources in your other Spaces. Links that are already lost don't come back by themselves.",
+          "Shared rules no longer get stuck after you reword or delete a rule you added by hand.",
+          "An AI tool asks you before it gives a rule you kept to some tools to all of them, and the question says who would get it.",
+          "Claude Code asks about your small hand edits in its question box again.",
+          "An AI tool connected from another computer sees only names, not full folder paths, for the files and code a page relies on.",
+          "Clicking a page on Wenlan's card in an AI app on the same computer opens it in your browser.",
+        ],
+        link: {
+          label: "What you may notice after updating",
+          href: "/docs/upgrade-notes#changes-in-v0-24-7",
+        },
+      },
+      {
+        heading: "v0.24.6 highlights",
+        body: [
+          "v0.24.6, dated 2026-12-28, starts every rule question on the answer that changes nothing, and shows videos, pictures and sounds on pages.",
         ],
         bullets: [
           "Enter alone approves no rule change. In v0.24.5, Claude Code could hide part of a change, and one Enter approved it all. Now every question starts on the answer that changes nothing.",
           "A rule change that doesn't fit the question box waits in Wenlan, and your AI tool tells you where.",
           "A library that didn't open again after Wenlan stopped before its search model had loaded now opens. Nothing was lost.",
           "A tab in a rule no longer makes all your saved rules unreadable. If that happened to you, they can be read again after the update.",
-          "A new memory only adds text to a page. It no longer rewrites what is there, except sentences that a new decision makes wrong. In our small tests, 2 of 13 off-topic memories still got in; Undo takes the text out. With automatic Steep on, a page can still be rewritten when its sources change; see the upgrade notes.",
+          "A new memory only adds text to a page. It no longer rewrites what is there, except sentences that a new decision makes wrong. In our small tests, 2 of 13 off-topic memories still got in; Undo takes the text out. With automatic Steep on, a page could still be rewritten when its sources changed; v0.24.7 fixes this.",
           "Something you only wondered about no longer takes the place of what you had settled.",
           "A card on a page can show a video, picture or sound by its name and preview, and says when the original changed or is gone.",
           "Drop in or attach an mp3, m4a, wav, flac, ogg or aac file and play it on the page.",
           "Removing a skill leaves your own copy in its tool alone, and a removed skill can be shared again under the same name.",
         ],
         link: {
-          label: "What you may notice after updating",
+          label: "What changed in v0.24.6",
           href: "/docs/upgrade-notes#changes-in-v0-24-6",
         },
       },
