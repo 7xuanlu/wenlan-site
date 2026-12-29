@@ -1812,6 +1812,7 @@ export const enContent = {
           number: "04",
           title: "ChatGPT, Claude.ai or Muse (advanced)",
           paragraphs: [
+            "Use Claude? Find Wenlan in Claude's plugin directory. It needs the Wenlan app open on your computer, with Web access on.",
             "In the Wenlan desktop app, open Settings > Connections > Web access and turn on the switch. If you have Spaces, choose whether to share the whole library or one Space. Then use Add to Claude or Add to ChatGPT, or for Muse and other apps, add https://relay.wenlan.app/mcp as a custom OAuth MCP connector.",
             "Return to Wenlan and click Allow to approve the pairing request. If you share one Space, other and future Spaces remain private. Keep Wenlan online during use, and revoke access in the app when no longer needed.",
             "Remote queries pass through the relay and your AI provider; local access activity is recorded. This is a custom connection, not a public ChatGPT Apps Directory listing."

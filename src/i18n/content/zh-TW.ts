@@ -1720,7 +1720,7 @@ export const zhTWContent = {
   },
   getStarted: {
     status: "translated",
-    sourceHash: "071c4ad1582cb5eb9b333da0eeaa80c33b3d9630271330234237e2fe446ab3b6",
+    sourceHash: "5d8813e460f5c65da3a37e403c28ffcfcbb667d11b9a15a101212918135022dc",
     content: {
       seo: {
         title: "安裝文瀾 Wenlan：Claude Code、Codex、ChatGPT 與 MCP",
@@ -1807,6 +1807,7 @@ export const zhTWContent = {
           number: "04",
           title: "ChatGPT、Claude.ai 或 Muse（進階連線）",
           paragraphs: [
+            "使用 Claude？在 Claude 的外掛目錄中就能找到 Wenlan。使用時，電腦上的 Wenlan 要保持開啟，並打開「網頁存取」。",
             "在 Wenlan 桌面版的設定中找到「網頁存取」（Web access），打開開關。如果你有 Space，可以選擇分享整個資料庫或只分享一個 Space。接著點「新增到 Claude」或「新增到 ChatGPT」；Muse 等其他 App 則把 https://relay.wenlan.app/mcp 加為自訂的 OAuth MCP 連接器。",
             "回到 Wenlan 點「允許」，批准配對請求。如果只分享一個 Space，其他與之後新增的 Space 不會自動分享。使用時請保持 Wenlan 在線；不再需要時，可在 App 中撤銷存取。",
             "遠端查詢會經過中繼服務與 AI 服務商，本機也會記錄存取活動。這是自訂連線，並非公開 ChatGPT Apps Directory 上架項目。"
