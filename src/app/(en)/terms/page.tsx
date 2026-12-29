@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Wenlan",
-  description: "Terms for Wenlan's website and hosted query connector, including content ownership, acceptable use, and software license boundaries.",
+  description: "Terms for Wenlan's website and hosted connector, including content ownership, acceptable use, and software license boundaries.",
   alternates: { canonical: "https://wenlan.app/terms" },
   robots: { index: false, follow: true },
 };
@@ -13,14 +13,14 @@ const sections = [
   {
     title: "Who provides Wenlan",
     paragraphs: [
-      "Wenlan is independently developed by Qi-Xuan Lu (QIXUAN LU), not by OpenAI. These terms cover the wenlan.app website and any Wenlan-operated query connector made available to you. They do not state that a connector is currently available in every AI client, region, or plugin directory, or that a directory operator endorses Wenlan.",
+      "Wenlan is independently developed by Qi-Xuan Lu (QIXUAN LU), not by OpenAI. These terms cover the wenlan.app website and any Wenlan-operated connector made available to you. They do not state that a connector is currently available in every AI client, region, or plugin directory, or that a directory operator endorses Wenlan.",
       "Using the website or a Wenlan-operated connector means accepting these terms for that service. Downloadable software remains governed by its own license. These terms do not replace the agreement between you and your AI client or model provider.",
     ],
   },
   {
-    title: "The query connector",
+    title: "The connector",
     paragraphs: [
-      "The query connector retrieves saved knowledge, existing project Briefs, and sources supporting knowledge pages from a connected Wenlan library. It does not provide tools to create, edit, or delete that knowledge. Searches may record local activity as described in the Privacy Policy.",
+      "The connector lets an AI client you allow work with a connected Wenlan library. You choose what it may do. Search only retrieves saved knowledge, existing project Briefs, and sources supporting knowledge pages. Search and write also lets the client create, edit, and delete memories, pages, and Briefs in what you share. With Search and write on the whole library, the client can also read your own rules and skills, change your rules, and suggest skill changes. A plain rule change applies at once and you can undo it; other rule changes and skill changes wait for your yes. Searches and changes may record local activity as described in the Privacy Policy.",
       "You are responsible for configuring your Wenlan installation and connecting only content you are authorized to share. A local connection may be unavailable when your device, daemon, or network is offline. Local storage does not mean that results returned to a remote AI client stay on your device.",
     ],
   },
