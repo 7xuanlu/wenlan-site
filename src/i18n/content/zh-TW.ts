@@ -11,7 +11,7 @@ export const zhTWContent = {
   },
   home: {
     status: "translated",
-    sourceHash: "bfd348b142571e8dbc707c2b60f71863845298fcbb1607e384f84218c44a473b",
+    sourceHash: "18306c5773031f680e6a2109a866e5a6ba779afe3ff5172530010f9e111b8d1e",
     content: {
       seo: {
         title: "文瀾 Wenlan｜AI 記憶、技能和知識庫，開源，個人和團隊都能用",
@@ -1720,7 +1720,7 @@ export const zhTWContent = {
   },
   getStarted: {
     status: "translated",
-    sourceHash: "0383004b88f6e88a6be212784cb1ebd5c9f13d0afb62c8708d8f3e3a79f9df83",
+    sourceHash: "071c4ad1582cb5eb9b333da0eeaa80c33b3d9630271330234237e2fe446ab3b6",
     content: {
       seo: {
         title: "安裝文瀾 Wenlan：Claude Code、Codex、ChatGPT 與 MCP",
