@@ -11,7 +11,7 @@ export const zhTWContent = {
   },
   home: {
     status: "translated",
-    sourceHash: "18306c5773031f680e6a2109a866e5a6ba779afe3ff5172530010f9e111b8d1e",
+    sourceHash: "7821198b4ee3af0573d1356801975d23759828d360aa68d7c2f591727cf13292",
     content: {
       seo: {
         title: "文瀾 Wenlan｜AI 記憶、技能和知識庫，開源，個人和團隊都能用",
@@ -76,7 +76,7 @@ export const zhTWContent = {
         title:
           "下\u2060載\u2060適\u2060合\u2060你\u2060系\u2060統\u2060的 Wenlan。",
         description:
-          "Wenlan v0.24.7 提供 Windows x64、macOS Apple silicon 與 Linux x64 桌面版，以及 Windows、macOS、Linux 的 headless runtime 套件。",
+          "Wenlan v0.24.8 提供 Windows x64、macOS Apple silicon 與 Linux x64 桌面版，以及 Windows、macOS、Linux 的 headless runtime 套件。",
         stableLabel: "穩定版",
         releaseNotesLabel: "版本說明",
         packageIncludesLabel: "內含 CLI、daemon 與 MCP connector",
@@ -1720,7 +1720,7 @@ export const zhTWContent = {
   },
   getStarted: {
     status: "translated",
-    sourceHash: "43cabaf1cb9e1e31cdfcd288330cde79e7fd8bdfbc91a0f55ea37ba0287acfee",
+    sourceHash: "0c904e48c535ff00bab310d656421e5745684c2d10c8ff766f3568709d5dfd59",
     content: {
       seo: {
         title: "安裝文瀾 Wenlan：Claude Code、Codex、ChatGPT 與 MCP",
@@ -1764,13 +1764,13 @@ export const zhTWContent = {
           ctas: [
             {
               id: "windows-download",
-              href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.7/wenlan-windows-x64.zip",
+              href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.8/wenlan-windows-x64.zip",
               label: "下載 Windows x64"
             },
             {
               id: "all-downloads",
-              href: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.7",
-              label: "全部 v0.24.7 下載"
+              href: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.8",
+              label: "全部 v0.24.8 下載"
             }
           ]
         },

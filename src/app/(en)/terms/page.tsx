@@ -20,7 +20,7 @@ const sections = [
   {
     title: "The connector",
     paragraphs: [
-      "The connector lets an AI client you allow work with a connected Wenlan library. You choose what it may do. Search only retrieves saved knowledge, existing project Briefs, and sources supporting knowledge pages. Search and write also lets the client create, edit, and delete memories, pages, and Briefs in what you share. With Search and write on the whole library, the client can also read your own rules and skills, change your rules, and suggest skill changes. A plain rule change applies at once and you can undo it; other rule changes and skill changes wait for your yes. Searches and changes may record local activity as described in the Privacy Policy.",
+      "The connector lets an AI client you allow work with a connected Wenlan library. You choose what it may do. Search only retrieves saved knowledge, existing project Briefs, and sources supporting knowledge pages. Search and write also lets the client create, edit, and delete memories, pages, and Briefs in what you share. With Search and write on the whole library, the client can also read your own rules and skills, change your rules, suggest skill changes, and read and change your About you page. A plain rule change applies at once and you can undo it; other rule changes and skill changes wait for your yes. Searches and changes may record local activity as described in the Privacy Policy.",
       "You are responsible for configuring your Wenlan installation and connecting only content you are authorized to share. A local connection may be unavailable when your device, daemon, or network is offline. Local storage does not mean that results returned to a remote AI client stay on your device.",
     ],
   },
