@@ -1492,7 +1492,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.8/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1506,7 +1506,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.8/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1544,7 +1544,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read complete removal details",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/docs/PRIVACY.md#data-deletion",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.8/docs/PRIVACY.md#data-deletion",
         },
       },
       {
@@ -1578,7 +1578,7 @@ export const docPages: DocPage[] = [
       "Wenlan setup update",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-28",
+    updatedAt: "2026-12-29",
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
@@ -1737,6 +1737,22 @@ export const docPages: DocPage[] = [
           "Text a page lost before this update isn't put back by itself. The page's older versions still have it, and you can restore them.",
           "After you delete a memory, a page may still say what it said, and Update from sources no longer takes that out. Ask your AI tool to update the page.",
           "A page made only from files can still be written again. It never gets shorter, but its wording can change. For a locked page, or one that follows other pages, you decide on a card first.",
+          "If you use the Claude Code plugin, update it too: type /plugin, open Installed, choose Wenlan, then Update now. Claude Code does this by itself only if you turned on auto-update for it.",
+        ],
+        link: {
+          label: "Read the changelog",
+          href: "/docs/changelog",
+        },
+      },
+      {
+        heading: "Changes in v0.24.8",
+        id: "changes-in-v0-24-8",
+        body: [
+          "The folder column is gone. Spaces, folders and pages are in one sidebar, and you can drag the rows into your own order.",
+          "The first time something is saved in a project, the project gets its own Space, with Undo.",
+          "Fewer things wait for your yes: a memory waits only when two sentences really disagree. Two things now do wait: an update to someone else's skill that lets your AI tools do more, and an AI tool taking out one of your limits.",
+          "Rule changes, skills and memories that wait for you can be answered in your AI tool's own question box. A long rule change comes as a summary, or with a link that opens it.",
+          "Sync is in Settings, where it was.",
           "If you use the Claude Code plugin, update it too: type /plugin, open Installed, choose Wenlan, then Update now. Claude Code does this by itself only if you turned on auto-update for it.",
         ],
         link: {
@@ -2326,7 +2342,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the team server guide",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/docs/team-server.md",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.8/docs/team-server.md",
         },
       },
     ],
@@ -2852,32 +2868,32 @@ export const docPages: DocPage[] = [
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
-      "These selected v0.24.7 switches are experimental.",
+      "These selected v0.24.8 switches are experimental.",
       "Test changes with isolated data and record the configuration; disabling a switch does not reverse earlier writes."
     ],
     sections: [
       {
         heading: "Status first",
         body: [
-          "The switches below are present in released v0.24.7 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
+          "The switches below are present in released v0.24.8 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
         ],
         link: {
           label: "Read the graph gate source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/crates/wenlan-core/src/db.rs#L3480",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.8/crates/wenlan-core/src/db.rs#L3481",
         },
       },
       {
         heading: "Retrieval and context flags",
         body: [
-          "These selected v0.24.7 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
+          "These selected v0.24.8 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
         ],
         bullets: [
           "WENLAN_ENABLE_GRAPH_GATE: when enabled, skips the normally active graph hop for queries without relational or temporal phrasing or an entity anchor. Default off.",
           "WENLAN_ENABLE_CONTEXT_COMPRESS: enables the compression gate when the other configuration permits it. Default off; source warns against use beyond evaluation because coverage safeguards are incomplete.",
         ],
         link: {
-          label: "Read the v0.24.7 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/crates/wenlan-core/src/retrieval/compress.rs",
+          label: "Read the v0.24.8 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.8/crates/wenlan-core/src/retrieval/compress.rs",
         },
       },
       {
@@ -2891,8 +2907,8 @@ export const docPages: DocPage[] = [
           "WENLAN_MERGE_SHRINK_GUARD: the smallest share of its length a page may keep when a model rewrites it. The guard is on by default; set another ratio to change it, or 0 to turn it off.",
         ],
         link: {
-          label: "Read the v0.24.7 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/crates/wenlan-core/src/db.rs",
+          label: "Read the v0.24.8 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.8/crates/wenlan-core/src/db.rs",
         },
       },
       {
@@ -2916,7 +2932,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read the shrink guard source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/crates/wenlan-core/src/post_write/page_update.rs#L870",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.8/crates/wenlan-core/src/post_write/page_update.rs#L870",
         },
       },
     ],
@@ -3069,7 +3085,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read backup and legacy folder locations",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/docs/setup-and-data.md#backup-and-removal",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.8/docs/setup-and-data.md#backup-and-removal",
         },
       },
       {
@@ -4094,7 +4110,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the app license",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.7/app/Cargo.toml",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.8/app/Cargo.toml",
         },
       },
     ],
@@ -4113,11 +4129,11 @@ export const docPages: DocPage[] = [
     keywords: [
       "Wenlan changelog",
       "Wenlan releases",
-      "Wenlan version 0.24.7",
+      "Wenlan version 0.24.8",
       "wenlan-mcp release notes",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-28",
+    updatedAt: "2026-12-29",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
@@ -4128,7 +4144,29 @@ export const docPages: DocPage[] = [
       {
         heading: "Current stable release",
         body: [
-          "Wenlan v0.24.7 was released on 2026-12-28. Check GitHub Releases for the latest stable version and downloads.",
+          "Wenlan v0.24.8 was released on 2026-12-29. Check GitHub Releases for the latest stable version and downloads.",
+        ],
+        bullets: [
+          "Spaces, folders and pages are in one sidebar. Recent holds your last three pages, and you can drag rows into your own order.",
+          "About you: one short page of facts about you that every one of your AI tools starts with, so you say them once. It is never shared with a team or put in a search or export.",
+          "When an AI tool changes something in Wenlan, its chat can show one short card with what changed and Undo. A terminal shows no card; the AI tool says there what changed.",
+          "Rule changes, skills and memories that wait for your yes can be answered in your AI tool's own question box, and fewer of them ask.",
+          "AI tools say where an answer comes from, for example \"(saved from Claude Code)\".",
+          "Your last words in a page are kept when you close the tab, and changes to different paragraphs both stay. Known problem: if an AI tool changes the page you are typing in, click back into the text and wait two seconds before closing the tab, or the last words can be lost.",
+          "A project gets its own Space the first time something is saved there.",
+          "Setup ends with Wenlan running, and reinstalling no longer doubles your rules.",
+          "Sync keeps going when your computer is warm or short of memory.",
+          "Very long pages no longer slow every search.",
+        ],
+        link: {
+          label: "What you may notice after updating",
+          href: "/docs/upgrade-notes#changes-in-v0-24-8",
+        },
+      },
+      {
+        heading: "v0.24.7 highlights",
+        body: [
+          "v0.24.7, dated 2026-12-28, stops updates from rewriting your pages, and lets shared rules carry on after you change one by hand.",
         ],
         bullets: [
           "An update no longer rewrites a page that draws on your memories. When a source changes, Claude adds a short passage or corrects a sentence a source contradicts, and Wenlan keeps the rest.",
@@ -4140,7 +4178,7 @@ export const docPages: DocPage[] = [
           "Clicking a page on Wenlan's card in an AI app on the same computer opens it in your browser.",
         ],
         link: {
-          label: "What you may notice after updating",
+          label: "What changed in v0.24.7",
           href: "/docs/upgrade-notes#changes-in-v0-24-7",
         },
       },
