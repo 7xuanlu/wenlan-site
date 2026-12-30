@@ -4148,7 +4148,7 @@ export const docPages: DocPage[] = [
         ],
         bullets: [
           "Spaces, folders and pages are in one sidebar. Recent holds your last three pages, and you can drag rows into your own order.",
-          "About you: one short page of facts about you that your connected AI tools start with, so you say them once. Web apps get it only with Search and write on your whole library. It is never shared with a team or put in a search or export, and it stays on this computer.",
+          "About you: one short page of facts about you that your connected AI tools start with, so you say them once. The AI tools you connect receive it, web apps only with Search and write on your whole library. It is never shared with a team, synced to your other computers, or put in a search or export.",
           "When an AI tool changes something in Wenlan, its chat can show one short card with what changed and Undo. A terminal shows no card; the AI tool says there what changed.",
           "Rule changes, skills and memories that wait for your yes can be answered in your AI tool's own question box, and fewer of them ask.",
           "AI tools say where an answer comes from, for example \"(saved from Claude Code)\".",
