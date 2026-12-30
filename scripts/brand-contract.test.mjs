@@ -226,7 +226,7 @@ test("knowledge graph docs answer the AI-agent knowledge-base job without replac
   assert.match(knowledgeGraph, /citations/);
   assert.match(knowledgeGraph, /source material/);
   assert.match(knowledgeGraph, /publishedAt:\s*"2026-07-09"/);
-  assert.match(knowledgeGraph, /updatedAt:\s*"2026-10-27"/);
+  assert.match(knowledgeGraph, /updatedAt:\s*"2026-12-29"/);
   assert.doesNotMatch(knowledgeGraph, /graph context (?:is|becomes) (?:the )?authority/i);
 });
 
