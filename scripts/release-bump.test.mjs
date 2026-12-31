@@ -152,11 +152,14 @@ test("prose plan covers every mechanical surface", () => {
   assert.ok(files.has("src/i18n/content/zh-TW.ts"));
   assert.ok(files.has("src/app/(en)/docs/docs.ts"));
   assert.ok(files.has("src/app/sitemap.ts"));
+  assert.ok(files.has("public/llms.txt"));
+  assert.ok(files.has("src/app/(en)/llms-full.txt/route.ts"));
+  assert.ok(files.has("src/app/structured-data.ts"));
   assert.ok(!files.has("scripts/seo-github-fetch.test.mjs"));
   const quickAnswer = rules.find((rule) =>
-    rule.find.includes("dated 2026-08-01"),
+    rule.find.includes("released on 2026-08-01"),
   );
-  assert.equal(quickAnswer.replace, "is v0.18.0, dated 2026-09-04");
+  assert.equal(quickAnswer.replace, "Wenlan v0.18.0 was released on 2026-09-04");
 });
 
 test("release file rewrite bumps pin, URLs, and real asset sizes", () => {
