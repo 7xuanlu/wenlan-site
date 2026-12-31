@@ -18,6 +18,11 @@ const SITE_FILES = {
   ],
   docs: "src/app/(en)/docs/docs.ts",
   sitemap: "src/app/sitemap.ts",
+  appSource: [
+    "public/llms.txt",
+    "src/app/(en)/llms-full.txt/route.ts",
+    "src/app/structured-data.ts",
+  ],
 };
 
 const GH_REPOSITORY = "wenlan-app/wenlan";
@@ -139,13 +144,8 @@ async function fetchReleaseFacts(tag) {
   let parsed;
   try {
     const { stdout } = await execFileAsync("gh", [
-      "release",
-      "view",
-      tag,
-      "--repo",
-      GH_REPOSITORY,
-      "--json",
-      "assets,publishedAt",
+      "api",
+      `repos/${GH_REPOSITORY}/releases/tags/${tag}`,
     ]);
     parsed = JSON.parse(stdout);
   } catch (error) {
@@ -153,14 +153,14 @@ async function fetchReleaseFacts(tag) {
       `Could not read GitHub release facts for ${tag} (gh CLI required): ${error.message}`,
     );
   }
-  if (!parsed.publishedAt) {
+  if (!parsed.published_at) {
     throw new Error(`GitHub release ${tag} has no publishedAt timestamp`);
   }
   const sizes = {};
   for (const asset of parsed.assets ?? []) {
     sizes[asset.name] = asset.size;
   }
-  return { sizes, publishedAt: parsed.publishedAt };
+  return { sizes, publishedAt: parsed.published_at };
 }
 
 function sizeForAssetHref(hrefBasename, sizes) {
@@ -195,22 +195,24 @@ export function planProseEdits({ oldVersion, newVersion, oldDate, date }) {
     },
     {
       file: SITE_FILES.docs,
-      find: `is v${oldVersion}, dated ${oldDate}`,
-      replace: `is v${newVersion}, dated ${date}`,
+      find: `Wenlan v${oldVersion} was released on ${oldDate}`,
+      replace: `Wenlan v${newVersion} was released on ${date}`,
       minMatches: 1,
     },
-    {
+    // Source links and the switches read from that source. Lines about what an
+    // older version did ("Changes in v…", "v… highlights") stay as they are.
+    ...["wenlan/blob/v", "selected v", "released v", "Read the v"].map((before) => ({
       file: SITE_FILES.docs,
-      find: `current stable ${oldVersion} line`,
-      replace: `current stable ${newVersion} line`,
+      find: `${before}${oldVersion}`,
+      replace: `${before}${newVersion}`,
       minMatches: 1,
-    },
-    {
-      file: SITE_FILES.docs,
-      find: `After v${oldVersion}, main-branch`,
-      replace: `After v${newVersion}, main-branch`,
+    })),
+    ...SITE_FILES.appSource.map((file) => ({
+      file,
+      find: `wenlan/tree/v${oldVersion}/app`,
+      replace: `wenlan/tree/v${newVersion}/app`,
       minMatches: 1,
-    },
+    })),
     {
       file: SITE_FILES.sitemap,
       find: `ABOUT_UPDATED_AT = "${oldDate}"`,
@@ -412,6 +414,7 @@ async function main(argv) {
     ...SITE_FILES.i18n,
     SITE_FILES.docs,
     SITE_FILES.sitemap,
+    ...SITE_FILES.appSource,
   ];
   if (!args.force) {
     const { stdout } = await execFileAsync("git", [
