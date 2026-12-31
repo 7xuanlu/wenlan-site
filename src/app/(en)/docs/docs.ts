@@ -1768,6 +1768,7 @@ export const docPages: DocPage[] = [
           "When you improve one of your own skills in one AI tool, Wenlan now gives it to your other tools without asking, tells you once, and you can undo it. It still asks when two tools changed the same skill differently, or when the skill can run something on your computer.",
           "Only you can unlock a page you locked. Before an AI tool deletes a page, Wenlan asks you in the chat, where the tool can show such a question. If the pages in a folder change while you're deciding about deleting it, nothing is deleted and you're asked again.",
           "You can archive a page you wrote with wenlan pages delete and undo it. Run it in a terminal you opened yourself and answer there.",
+          "When a saved decision may change a sentence you wrote, the AI tool that checks the page can now receive the one line you typed that the decision comes from, also from the other tool. wenlan steep in-chat off stops this.",
           "A closing tab keeps unsaved words in that browser for 30 days. If you both changed the same paragraph, Wenlan asks which text to keep. A crash can still lose words, and a large rewrite or a change to the word you're typing can still move the cursor.",
           "New pages in a shared Space or a Rules or Skills folder stay unfinished until you leave them. So does a page without a name or without text. If you rename or move a note, text you asked Wenlan to forget can come in again as new.",
           "If you use the Claude Code plugin, update it too: type /plugin, open Installed, choose wenlan, then Update now. If you use Codex, run wenlan setup again and say yes to updating Wenlan's hooks, or it won't get your facts as a chat starts.",
@@ -2973,7 +2974,7 @@ export const docPages: DocPage[] = [
       "deletion controls",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-29",
+    updatedAt: "2026-12-31",
     author: DEFAULT_AUTHOR,
     readingTime: "7 min read",
     summary: [
@@ -3032,6 +3033,7 @@ export const docPages: DocPage[] = [
           "ANTHROPIC_API_KEY is only used when you explicitly opt into daemon-side Anthropic work with the key setup path. Optional model and API paths can add heavier language features, but they are not required for the basic memory loop.",
           "Wenlan reads the notes Claude Code and Codex keep on this computer, even with automatic Steep off, and saves points as memories. Your next conversation with either tool then receives them. Automatic Steep is off on new installs. If you turn it on, Wenlan also reads your conversations with those tools.",
           "Parts of this text, and some of your pages, can go to Anthropic or OpenAI, and to any cloud model you choose. To stop this, run wenlan steep disable, then wenlan steep in-chat off and wenlan sources ai-memory stop. The last one also removes what came from those notes, except what you edited.",
+          "From v0.24.9, while automatic Steep does not update your pages, your next Claude Code or Codex conversation can also receive one line you typed earlier in either tool, when a saved decision may change a sentence you wrote. So a line typed in one tool can reach the other one's provider. Lines that look like they hold a password, key or personal details are left out, though not every form is caught. wenlan steep in-chat off stops this.",
           "When you hand off work, Wenlan can add later messages from that conversation to it, even with automatic Steep off.",
         ],
       },
@@ -4165,7 +4167,7 @@ export const docPages: DocPage[] = [
         ],
         bullets: [
           "Your last words come back. If you close a tab while an AI tool is changing the page, reopen the page in the same browser to get back what wasn't saved yet. The cursor usually stays where you left it.",
-          "What you forget stays forgotten. Background AI no longer brings back a memory you asked Wenlan to forget, also when its note, file or chat is read again.",
+          "What you forget stays forgotten. Background AI no longer brings back a memory you asked Wenlan to forget, also when its note, file or chat is read again. If you rename or move a note, its text can still come in as new.",
           "A new page is ready while you write. Once it has a name and some text, your AI tools can find it without you leaving the page.",
           "About you is in Settings too, and Claude Code and Codex can get your facts as a chat starts. When an older memory disagrees about you, they're told to go by this page.",
           "Chinese words are easier to find, and on a long page Wenlan shows the AI tool the passage around the words it found.",
