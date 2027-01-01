@@ -465,7 +465,7 @@ export const docPages: DocPage[] = [
       "memory correction",
       "Claude Code capture",
     ],
-    updatedAt: "2026-10-23",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
@@ -507,7 +507,7 @@ export const docPages: DocPage[] = [
         heading: "Corrections and supersession",
         body: [
           "When a fact changes, capture the correction instead of silently editing history in your head. Name what it supersedes and why the new fact should replace the old one.",
-          "For sensitive or wrong records that should not remain at all, use /wenlan forget with the memory ID. Forget is destructive, so prefer correction when the history is still useful.",
+          "For a wrong record, use /wenlan forget with the memory ID. It leaves search and pages, its text is kept, and you can restore it. For a sensitive record that should not remain at all, delete the memory permanently in the app, which only you can do.",
         ],
       },
       {
@@ -537,7 +537,7 @@ export const docPages: DocPage[] = [
       "memory revisions",
       "AI memory contradictions",
     ],
-    updatedAt: "2026-10-23",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
@@ -598,7 +598,7 @@ export const docPages: DocPage[] = [
       {
         heading: "When to forget",
         body: [
-          "Use forget when a memory should not remain in the local record at all: sensitive accidental capture, wrong private fact, or data that should not be retained.",
+          "Use forget when a memory should no longer be found or used. Its text is kept, and you can restore it. For a sensitive capture or data that should not be retained, delete the memory permanently in the app. An AI tool can't do that.",
           "For ordinary changes, prefer a correction with supersession. That keeps the reasoning trail visible while steering future context toward the newer fact.",
         ],
         link: {
@@ -909,7 +909,7 @@ export const docPages: DocPage[] = [
       "AI memory vocabulary",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-10-27",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
@@ -964,7 +964,7 @@ export const docPages: DocPage[] = [
           "Revision: a proposed update to an existing memory or page.",
           "Contradiction: two memories conflict and need human or daemon-side resolution.",
           "Quality-gate rejection: a capture attempt discarded before storage because it was duplicate, low-signal, or otherwise not useful memory.",
-          "Forget: delete a memory by ID when it should not remain in the local record.",
+          "Forget: take a memory out of search and pages by ID. It can be restored.",
         ],
       },
       {
@@ -1198,7 +1198,7 @@ export const docPages: DocPage[] = [
       "capture handoff recall",
       "distill review",
     ],
-    updatedAt: "2026-12-23",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
@@ -1233,7 +1233,7 @@ export const docPages: DocPage[] = [
           "/wenlan pages: list recent pages or open a matching page in your editor.",
           "/wenlan lint: run the canonical read-only memory and page health report.",
           "/wenlan docs: read the repository, plan the pages a newcomer needs, and write the missing ones, each tied to the code lines it relies on. /wenlan steep keeps them current. The earlier name, /wenlan wiki, still works.",
-          "/wenlan forget: delete a memory by ID when it should not remain in Wenlan.",
+          "/wenlan forget: take a memory out of search and pages by ID. It can be restored.",
           "/wenlan theme: design a custom look for the app, with its own colors, fonts, and images.",
         ],
       },
@@ -1249,7 +1249,7 @@ export const docPages: DocPage[] = [
           "distill: organize or refresh pages.",
           "steep: list the pages waiting for steep and the material no page uses yet, then claim and commit each rewrite.",
           "list_pending and confirm_memory: inspect and accept pending captures.",
-          "forget: delete a memory.",
+          "forget: take a memory out of search and pages. It can be restored.",
           "doctor: diagnose daemon and setup state.",
         ],
       },
@@ -1468,7 +1468,7 @@ export const docPages: DocPage[] = [
       "Wenlan MCP update",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-10-27",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "3 min read",
     summary: [
@@ -1580,7 +1580,7 @@ export const docPages: DocPage[] = [
       "Wenlan setup update",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
@@ -1768,8 +1768,8 @@ export const docPages: DocPage[] = [
           "More ways of deleting for good, and of writing over a memory's words where the old ones are not kept, are now yours alone. AI tools can still forget a memory and archive a page, both with a way back.",
           "wenlan steep run does not start on a computer that is hot or short of memory, and stops between pages when it becomes so. It says which of the two stopped it. On Linux and Windows only memory is checked.",
           "If you removed an AI tool that Wenlan still counted as connected, a skill change saved by another AI tool now goes to the tools that are there, and the reply names the one left out. An edit you make by hand in one tool's folder can still wait.",
-          "A conversation with a single typed message is now kept as a piece of work when the AI changed a file for it. Before, Wenlan left those out as quick questions.",
-          "A page's history no longer lists renames and moves, and opening an older change shows what was added and removed. A Space's Brief is two sentences at most, and shows when the last handoff was.",
+          "A conversation with a single typed message is no longer dropped as a quick question when the AI changed a file for it.",
+          "In the app, a page's history no longer lists renames and moves, and opening an older change shows what was added and removed. On a Space's page, the summary of where the work stands is two sentences at most, and the time of the last handoff shows.",
           "If you use the Claude Code plugin, update it too: type /plugin, open Installed, choose wenlan, then Update now.",
         ],
         link: {
@@ -2317,7 +2317,7 @@ export const docPages: DocPage[] = [
       "Wenlan team server",
     ],
     publishedAt: "2026-12-23",
-    updatedAt: "2026-12-23",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "4 min read",
     summary: [
@@ -2898,7 +2898,7 @@ export const docPages: DocPage[] = [
       "Wenlan main branch experiments",
     ],
     publishedAt: "2026-07-09",
-    updatedAt: "2026-12-23",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
@@ -2990,7 +2990,7 @@ export const docPages: DocPage[] = [
       "deletion controls",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "7 min read",
     summary: [
@@ -3056,7 +3056,7 @@ export const docPages: DocPage[] = [
       {
         heading: "Correction and deletion",
         body: [
-          "If a memory is wrong, capture the correction with why it supersedes the old fact. If a memory should be removed entirely, use /wenlan forget with the memory ID.",
+          "If a memory is wrong, capture the correction with why it supersedes the old fact. /wenlan forget takes a memory out of search and pages but keeps its text, so you can restore it. To remove it entirely, delete the memory permanently in the app.",
           "Delete and forget operations are separate from service uninstall. For pages, inspect the Markdown directly. User-edited pages are treated carefully so automated distillation does not overwrite human work casually.",
           "From v0.24.2, deleting a memory for good also removes its text from the shared folder, refused captures, and the delete record. The words of a search are erased after 90 days.",
           "From v0.24.3, it also takes the memory's text out of the source lists of saved page exports and out of old links between things. Memories you deleted before are cleaned within a day, while Wenlan runs.",
@@ -3100,7 +3100,7 @@ export const docPages: DocPage[] = [
       "Wenlan data directory",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-10-27",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
@@ -4046,7 +4046,7 @@ export const docPages: DocPage[] = [
       "Wenlan desktop status",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-23",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "3 min read",
     summary: [
@@ -4168,7 +4168,7 @@ export const docPages: DocPage[] = [
       "wenlan-mcp release notes",
     ],
     publishedAt: "2026-10-23",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     summary: [
@@ -4183,10 +4183,10 @@ export const docPages: DocPage[] = [
         ],
         bullets: [
           "A yes to a rule change no longer vanishes without a word. If your rules or AI tools changed since it was suggested, the change keeps waiting and its row says why. A suggestion that came from one of your pages can still leave the list.",
-          "An AI tool you removed no longer blocks your skills. A change saved by another AI tool goes to the tools that are there, and the reply names the one left out.",
+          "An AI tool you removed no longer blocks a skill change saved by another AI tool. It goes to the tools that are there, and the reply names the one left out. An edit you make by hand in one tool's folder can still wait.",
           "A reply says what actually changed. wenlan handoff no longer says \"saved\" when every change was refused, and your AI tool is told which details were not saved.",
           "Forgetting a chat or file while Wenlan is still taking it in holds more often. Some of the ways it could come back are closed; others are still open.",
-          "Your library comes back by itself after signing in again, also when the internet dropped or Wenlan restarted.",
+          "Your library comes back by itself after signing in again, also when the internet dropped or Wenlan restarted. Steps only you can do, such as allowing the repository, still wait for you.",
           "An edited memory is saved when you close its tab.",
           "Opening an older change in a page's history shows what was added and removed.",
         ],

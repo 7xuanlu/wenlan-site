@@ -1006,7 +1006,7 @@ test("stale AI agent memory page exposes a source-backed diagnostic workflow", a
   assert.notEqual(end, -1);
   assert.match(article, /title: "How to Fix Stale AI Agent Memory"/);
   assert.match(article, /metaTitle: "Fix Stale AI Agent Memory: Diagnose & Correct \| Wenlan"/);
-  assert.match(article, /updatedAt: "2026-07-24"/);
+  assert.match(article, /updatedAt: "2027-01-01"/);
   assert.match(article, /stale AI agent memory/);
   assert.match(article, /contradictory agent memory/);
   assert.match(article, /\/recall <stale topic>/);
@@ -1014,7 +1014,7 @@ test("stale AI agent memory page exposes a source-backed diagnostic workflow", a
   assert.match(article, /\/capture <current fact \+ why>/);
   assert.match(article, /\/wenlan curate revisions/);
   assert.match(article, /\/wenlan forget <source_id>/);
-  assert.match(article, /Destructive; cannot be undone/);
+  assert.match(article, /Takes it out of search and pages; can be restored/);
   assert.match(article, /Plain \/wenlan lint and \/wenlan lint deep are read-only/);
   assert.match(article, /href: "https:\/\/wenlan\.app\/docs\/review-and-trust"/);
   assert.match(
