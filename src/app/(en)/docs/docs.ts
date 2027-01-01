@@ -1494,7 +1494,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.9/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.10/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1508,7 +1508,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read installation and update instructions",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.9/docs/setup-and-data.md#installation",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.10/docs/setup-and-data.md#installation",
         },
       },
       {
@@ -1546,7 +1546,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read complete removal details",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.9/docs/PRIVACY.md#data-deletion",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.10/docs/PRIVACY.md#data-deletion",
         },
       },
       {
@@ -1755,6 +1755,22 @@ export const docPages: DocPage[] = [
           "Fewer notes wait for you: a note from your AI tools is held as a conflict only when two sentences really disagree. Preferences, tool problems and lessons still wait for your yes. Two more things now wait: an update to someone else's skill that lets your AI tools do more, and an AI tool taking out one of your limits.",
           "Rule changes, skills and memories that wait for you can be answered in your AI tool's own question box. A long rule change comes as a summary, or with a link that opens it.",
           "If you use the Claude Code plugin, update it too: type /plugin, open Installed, choose Wenlan, then Update now. Claude Code does this by itself only if you turned on auto-update for it.",
+        ],
+        link: {
+          label: "Read the changelog",
+          href: "/docs/changelog",
+        },
+      },
+      {
+        heading: "Changes in v0.24.10",
+        id: "changes-in-v0-24-10",
+        body: [
+          "More ways of deleting for good, and of writing over a memory's words where the old ones are not kept, are now yours alone. AI tools can still forget a memory and archive a page, both with a way back.",
+          "wenlan steep run does not start on a computer that is hot or short of memory, and stops between pages when it becomes so. It says which of the two stopped it. On Linux and Windows only memory is checked.",
+          "If you removed an AI tool that Wenlan still counted as connected, a skill change saved by another AI tool now goes to the tools that are there, and the reply names the one left out. An edit you make by hand in one tool's folder can still wait.",
+          "A conversation with a single typed message is now kept as a piece of work when the AI changed a file for it. Before, Wenlan left those out as quick questions.",
+          "A page's history no longer lists renames and moves, and opening an older change shows what was added and removed. A Space's Brief is two sentences at most, and shows when the last handoff was.",
+          "If you use the Claude Code plugin, update it too: type /plugin, open Installed, choose wenlan, then Update now.",
         ],
         link: {
           label: "Read the changelog",
@@ -2360,7 +2376,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the team server guide",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.9/docs/team-server.md",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.10/docs/team-server.md",
         },
       },
     ],
@@ -2886,32 +2902,32 @@ export const docPages: DocPage[] = [
     author: DEFAULT_AUTHOR,
     readingTime: "2 min read",
     summary: [
-      "These selected v0.24.9 switches are experimental.",
+      "These selected v0.24.10 switches are experimental.",
       "Test changes with isolated data and record the configuration; disabling a switch does not reverse earlier writes."
     ],
     sections: [
       {
         heading: "Status first",
         body: [
-          "The switches below are present in released v0.24.9 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
+          "The switches below are present in released v0.24.10 source. They are experimental controls, not a promise of better retrieval or a substitute for evaluating your own use. Set an environment variable for the process that reads it.",
         ],
         link: {
           label: "Read the graph gate source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.9/crates/wenlan-core/src/db.rs#L3483",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.10/crates/wenlan-core/src/db.rs#L3483",
         },
       },
       {
         heading: "Retrieval and context flags",
         body: [
-          "These selected v0.24.9 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
+          "These selected v0.24.10 flags default off. For either flag, 1, true, or yes enables it; unset, 0, false, or no disables it. Restart the process after changing the environment.",
         ],
         bullets: [
           "WENLAN_ENABLE_GRAPH_GATE: when enabled, skips the normally active graph hop for queries without relational or temporal phrasing or an entity anchor. Default off.",
           "WENLAN_ENABLE_CONTEXT_COMPRESS: enables the compression gate when the other configuration permits it. Default off; source warns against use beyond evaluation because coverage safeguards are incomplete.",
         ],
         link: {
-          label: "Read the v0.24.9 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.9/crates/wenlan-core/src/retrieval/compress.rs",
+          label: "Read the v0.24.10 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.10/crates/wenlan-core/src/retrieval/compress.rs",
         },
       },
       {
@@ -2925,8 +2941,8 @@ export const docPages: DocPage[] = [
           "WENLAN_MERGE_SHRINK_GUARD: the smallest share of its length a page may keep when a model rewrites it. The guard is on by default; set another ratio to change it, or 0 to turn it off.",
         ],
         link: {
-          label: "Read the v0.24.9 flag source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.9/crates/wenlan-core/src/db.rs",
+          label: "Read the v0.24.10 flag source",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.10/crates/wenlan-core/src/db.rs",
         },
       },
       {
@@ -2950,7 +2966,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read the shrink guard source",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.9/crates/wenlan-core/src/post_write/page_update.rs#L870",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.10/crates/wenlan-core/src/post_write/page_update.rs#L870",
         },
       },
     ],
@@ -3104,7 +3120,7 @@ export const docPages: DocPage[] = [
         },
         link: {
           label: "Read backup and legacy folder locations",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.9/docs/setup-and-data.md#backup-and-removal",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.10/docs/setup-and-data.md#backup-and-removal",
         },
       },
       {
@@ -4129,7 +4145,7 @@ export const docPages: DocPage[] = [
         ],
         link: {
           label: "Read the app license",
-          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.9/app/Cargo.toml",
+          href: "https://github.com/wenlan-app/wenlan/blob/v0.24.10/app/Cargo.toml",
         },
       },
     ],
@@ -4148,7 +4164,7 @@ export const docPages: DocPage[] = [
     keywords: [
       "Wenlan changelog",
       "Wenlan releases",
-      "Wenlan version 0.24.9",
+      "Wenlan version 0.24.10",
       "wenlan-mcp release notes",
     ],
     publishedAt: "2026-10-23",
@@ -4163,7 +4179,26 @@ export const docPages: DocPage[] = [
       {
         heading: "Current stable release",
         body: [
-          "Wenlan v0.24.9 was released on 2026-12-31. Check GitHub Releases for the latest stable version and downloads.",
+          "Wenlan v0.24.10 was released on 2027-01-01. Check GitHub Releases for the latest stable version and downloads.",
+        ],
+        bullets: [
+          "A yes to a rule change no longer vanishes without a word. If your rules or AI tools changed since it was suggested, the change keeps waiting and its row says why. A suggestion that came from one of your pages can still leave the list.",
+          "An AI tool you removed no longer blocks your skills. A change saved by another AI tool goes to the tools that are there, and the reply names the one left out.",
+          "A reply says what actually changed. wenlan handoff no longer says \"saved\" when every change was refused, and your AI tool is told which details were not saved.",
+          "Forgetting a chat or file while Wenlan is still taking it in holds more often. Some of the ways it could come back are closed; others are still open.",
+          "Your library comes back by itself after signing in again, also when the internet dropped or Wenlan restarted.",
+          "An edited memory is saved when you close its tab.",
+          "Opening an older change in a page's history shows what was added and removed.",
+        ],
+        link: {
+          label: "What you may notice after updating",
+          href: "/docs/upgrade-notes#changes-in-v0-24-10",
+        },
+      },
+      {
+        heading: "v0.24.9 highlights",
+        body: [
+          "v0.24.9, dated 2026-12-31, brings back the last words you typed in a page, and keeps what you forget forgotten when its source is read again.",
         ],
         bullets: [
           "Your last words come back. If you close a tab while an AI tool is changing the page, reopen the page in the same browser to get back what wasn't saved yet. The cursor usually stays where you left it.",
@@ -4176,7 +4211,7 @@ export const docPages: DocPage[] = [
           "wenlan setup is shorter. It tells you which AI tools it connected and what each got from the others, and running it again puts back a missing Wenlan connection in Claude Code or Codex.",
         ],
         link: {
-          label: "What you may notice after updating",
+          label: "What changed in v0.24.9",
           href: "/docs/upgrade-notes#changes-in-v0-24-9",
         },
       },
