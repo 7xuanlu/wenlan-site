@@ -2279,7 +2279,7 @@ const trustArticles: BaseSpec[] = [
       "AI memory debugging",
       "AI memory drift",
     ],
-    updatedAt: "2026-07-24",
+    updatedAt: "2027-01-01",
     audience: "AI-agent users debugging stale, conflicting, or wrong recalled context",
     heroBullets: [
       "Reproduce the bad recall before changing stored memory.",
@@ -2291,7 +2291,7 @@ const trustArticles: BaseSpec[] = [
     problem:
       "The failure is not always forgetting. An agent can confidently retrieve an old decision, mix facts from two projects, surface duplicate rules, or return both sides of a changed fact. That stale or contradictory agent memory can steer new work in the wrong direction while still looking plausible.",
     wenlanFit:
-      "Wenlan keeps this workflow inspectable: /recall finds matching memories and source IDs, /wenlan lint deep can surface semantic contradiction candidates without changing data, and /wenlan curate revisions lets you accept or dismiss staged updates. /wenlan forget permanently deletes one explicit source ID and cannot be undone.",
+      "Wenlan keeps this workflow inspectable: /recall finds matching memories and source IDs, /wenlan lint deep can surface semantic contradiction candidates without changing data, and /wenlan curate revisions lets you accept or dismiss staged updates. /wenlan forget takes one explicit source ID out of search and pages, and it can be restored. Only you can delete a memory permanently, in the app.",
     actionHeading: "Diagnose before you delete",
     actionIntro:
       "Treat stale memory like a debugging problem: reproduce it, trace it, correct it, and verify the same retrieval again.",
@@ -2302,11 +2302,11 @@ const trustArticles: BaseSpec[] = [
       "Run /wenlan lint deep when you need a read-only pass over possible contradictions or duplicates.",
       "Capture the corrected current fact; if Wenlan stages a revision, inspect it with /wenlan curate revisions before accepting or dismissing it.",
       "Repeat the original recall and verify that current context now ranks ahead of obsolete context.",
-      "Use /wenlan forget only for an explicit record that is wrong, sensitive, or should not remain in local history.",
+      "Use /wenlan forget only for an explicit record that is wrong. Its text is kept and can be restored. For a sensitive record that should not remain, delete the memory permanently in the app.",
     ],
     code: {
       label: "Stale-memory diagnostic",
-      code: "/recall <stale topic>\n/wenlan lint deep\n/capture <current fact + why>\n/wenlan curate revisions\n/recall <same topic>\n# Destructive; cannot be undone:\n/wenlan forget <source_id>",
+      code: "/recall <stale topic>\n/wenlan lint deep\n/capture <current fact + why>\n/wenlan curate revisions\n/recall <same topic>\n# Takes it out of search and pages; can be restored:\n/wenlan forget <source_id>",
     },
     caution:
       "Do not delete every contradiction. It may show that a decision changed or that two contexts were mixed. Plain /wenlan lint and /wenlan lint deep are read-only; repair is a separate approval-gated workflow. Verify the source and scope before changing any record.",
@@ -2314,7 +2314,7 @@ const trustArticles: BaseSpec[] = [
       "Should I delete every stale or contradictory memory?",
       "No. Preserve ordinary changes as corrections or accepted revisions so the history remains inspectable. Delete only records that are wrong, sensitive, or should not be retained.",
       "Does /wenlan lint deep fix stale memory automatically?",
-      "No. It is a read-only diagnostic. Review the evidence first, then use an explicit correction, revision decision, or destructive forget action.",
+      "No. It is a read-only diagnostic. Review the evidence first, then use an explicit correction, revision decision, or forget action.",
     ],
     relatedSlugs: ["ai-work-memory", "local-first-ai-memory", "source-backed-wiki-pages-ai-work"],
     officialReferences: [

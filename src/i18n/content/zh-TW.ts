@@ -11,7 +11,7 @@ export const zhTWContent = {
   },
   home: {
     status: "translated",
-    sourceHash: "24cac5d585d8c53a66bd4fc2e66354a8d84849903f683aa5a12f1e732de2333c",
+    sourceHash: "e2279b6796aa89482c1647feb177c292cdc0a1ae3e224cf3851f5a4aa7a62bae",
     content: {
       seo: {
         title: "文瀾 Wenlan｜AI 記憶、技能和知識庫，開源，個人和團隊都能用",
@@ -76,7 +76,7 @@ export const zhTWContent = {
         title:
           "下\u2060載\u2060適\u2060合\u2060你\u2060系\u2060統\u2060的 Wenlan。",
         description:
-          "Wenlan v0.24.9 提供 Windows x64、macOS Apple silicon 與 Linux x64 桌面版，以及 Windows、macOS、Linux 的 headless runtime 套件。",
+          "Wenlan v0.24.10 提供 Windows x64、macOS Apple silicon 與 Linux x64 桌面版，以及 Windows、macOS、Linux 的 headless runtime 套件。",
         stableLabel: "穩定版",
         releaseNotesLabel: "版本說明",
         packageIncludesLabel: "內含 CLI、daemon 與 MCP connector",
@@ -1281,7 +1281,7 @@ export const zhTWContent = {
                 label: "信任",
                 title: "檢視與信任",
                 description:
-                  "查看 Wenlan 中待確認或彼此矛盾的內容，並了解如何確認、拒絕或刪除記錄。",
+                  "查看 Wenlan 中待確認或彼此矛盾的內容，並了解如何確認、拒絕或請 Wenlan 忘記記錄。",
                 meta: "Qi-Xuan Lu · 更新於 2026 年 6 月 24 日 · 5 分鐘閱讀",
               },
               {
@@ -1720,7 +1720,7 @@ export const zhTWContent = {
   },
   getStarted: {
     status: "translated",
-    sourceHash: "18c4cddb4177c1b9aa7f21030efba30e9ebf1d5ee1438d623e56d274a021e718",
+    sourceHash: "4d542a3fdcb862374074f868e9c26b94c3b797bb7a3c6ae4a66440cb90f1765d",
     content: {
       seo: {
         title: "安裝文瀾 Wenlan：Claude Code、Codex、ChatGPT 與 MCP",
@@ -1764,13 +1764,13 @@ export const zhTWContent = {
           ctas: [
             {
               id: "windows-download",
-              href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.9/wenlan-windows-x64.zip",
+              href: "https://github.com/wenlan-app/wenlan/releases/download/v0.24.10/wenlan-windows-x64.zip",
               label: "下載 Windows x64"
             },
             {
               id: "all-downloads",
-              href: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.9",
-              label: "全部 v0.24.9 下載"
+              href: "https://github.com/wenlan-app/wenlan/releases/tag/v0.24.10",
+              label: "全部 v0.24.10 下載"
             }
           ]
         },
