@@ -507,7 +507,7 @@ export const docPages: DocPage[] = [
         heading: "Corrections and supersession",
         body: [
           "When a fact changes, capture the correction instead of silently editing history in your head. Name what it supersedes and why the new fact should replace the old one.",
-          "For a wrong record, use /wenlan forget with the memory ID. It leaves search and pages, its text is kept, and you can restore it. For a sensitive record that should not remain at all, delete the memory permanently in the app, which only you can do.",
+          "For a wrong record, use /wenlan forget with the memory ID. It leaves search and pages, its text is kept, and you can restore it. For a sensitive record you want deleted for good, delete the memory permanently in the app, which only you can do.",
         ],
       },
       {
@@ -598,7 +598,7 @@ export const docPages: DocPage[] = [
       {
         heading: "When to forget",
         body: [
-          "Use forget when a memory should no longer be found or used. Its text is kept, and you can restore it. For a sensitive capture or data that should not be retained, delete the memory permanently in the app. An AI tool can't do that.",
+          "Use forget when a memory should no longer be found or used. Its text is kept, and you can restore it. For a sensitive capture you want deleted for good, delete the memory permanently in the app. An AI tool can't do that.",
           "For ordinary changes, prefer a correction with supersession. That keeps the reasoning trail visible while steering future context toward the newer fact.",
         ],
         link: {
@@ -3056,7 +3056,7 @@ export const docPages: DocPage[] = [
       {
         heading: "Correction and deletion",
         body: [
-          "If a memory is wrong, capture the correction with why it supersedes the old fact. /wenlan forget takes a memory out of search and pages but keeps its text, so you can restore it. To remove it entirely, delete the memory permanently in the app.",
+          "If a memory is wrong, capture the correction with why it supersedes the old fact. /wenlan forget takes a memory out of search and pages but keeps its text, so you can restore it. To delete it for good, delete the memory permanently in the app. Earlier backups, and pages that quote it, can still hold the text.",
           "Delete and forget operations are separate from service uninstall. For pages, inspect the Markdown directly. User-edited pages are treated carefully so automated distillation does not overwrite human work casually.",
           "From v0.24.2, deleting a memory for good also removes its text from the shared folder, refused captures, and the delete record. The words of a search are erased after 90 days.",
           "From v0.24.3, it also takes the memory's text out of the source lists of saved page exports and out of old links between things. Memories you deleted before are cleaned within a day, while Wenlan runs.",

@@ -1281,7 +1281,7 @@ export const zhCNContent = {
                 label: "信任",
                 title: "检查与信任",
                 description:
-                  "查看 Wenlan 中待确认或彼此矛盾的内容，并了解如何确认、拒绝或删除记录。",
+                  "查看 Wenlan 中待确认或彼此矛盾的内容，并了解如何确认、拒绝或让 Wenlan 忘记记录。",
                 meta: "Qi-Xuan Lu · 更新于 2026 年 6 月 24 日 · 5 分钟阅读",
               },
               {

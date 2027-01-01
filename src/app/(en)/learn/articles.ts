@@ -154,7 +154,7 @@ const baseArticles: LearnArticle[] = [
       "durable AI work context",
       "Wenlan AI work",
     ],
-    updatedAt: "2026-10-07",
+    updatedAt: "2027-01-01",
     author: DEFAULT_AUTHOR,
     readingTime: "5 min read",
     audience: "AI power users, knowledge workers, and developers",
@@ -243,7 +243,7 @@ const baseArticles: LearnArticle[] = [
       {
         question: "What if I captured the wrong thing?",
         answer:
-          "Recall the old memory, capture a corrected self-contained statement, and name what it supersedes. Use forget only when the old record should not remain.",
+          "Recall the old memory, capture a corrected self-contained statement, and name what it supersedes. Use forget only when the old record should no longer be found or used. It can be restored. To delete it for good, use the app.",
       },
     ],
     relatedSlugs: ["mcp-memory-server", "local-first-ai-memory", "wenlan-vs-basic-memory", "ai-work-memory-vs-knowledge-base", "review-before-trust-ai-memory", "source-backed-wiki-pages-ai-work"],
